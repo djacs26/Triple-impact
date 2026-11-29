@@ -31,7 +31,7 @@ Ce document décrit les règles de jeu retenues comme base pour TRIPLE IMPACT. I
 - En Straight Out, dépasser le restant ou terminer sous zéro annule la volée ; laisser 1 n'est pas en soi un BUST.
 - Dès qu'une sortie valide est réalisée, le leg s'arrête immédiatement.
 - Un match en legs se joue au nombre de legs gagnants configuré. Le départ du leg suivant doit suivre une règle explicite et stable ; la rotation du joueur qui commence doit être contrôlée.
-- Le score annoncé est le total de la volée, puis le restant à faire lorsque celui-ci est inférieur ou égal au seuil vocal défini (200 points ou plus), puis le joueur suivant.
+- Les statistiques X01 comptent chaque visite et le nombre de fléchettes réellement lancées jusqu'au BUST ou à la sortie. Une visite BUST n'ajoute aucun point au cumul des points marqués.
 
 ## 3. Cricket — Standard
 
@@ -71,7 +71,7 @@ Variante de loisir : progression de 1 à 20, puis Bull.
 - Chaque joueur doit toucher la cible demandée pour passer à la suivante.
 - La configuration choisit une variante : Simple uniquement, Double uniquement ou Triple uniquement.
 - Les autres zones ne font pas progresser le joueur.
-- Après le 20, la cible finale est le Bull ; le Bull extérieur ou intérieur valide la cible selon la règle retenue (à préciser dans l'interface).
+- Après le 20, la cible finale est le Bull ; le Bull extérieur ou intérieur valide la cible, quel que soit le réglage Simple, Double ou Triple appliqué aux numéros 1 à 20.
 - Le premier joueur qui valide la cible finale gagne.
 - Chaque joueur conserve sa propre progression ; un tour ne doit jamais modifier la progression d'un autre joueur.
 
@@ -98,11 +98,12 @@ Variante de loisir à numéro de manche.
 
 ## 9. Halve-It
 
-Variante de loisir à cibles successives : 20, 19, 18, 17, 16, 15 et Bull.
+Variante de loisir retenue : 20, 16, tout double, 17, tout triple, 18 et Bull.
 
 - Tous les joueurs jouent la même cible pendant une manche.
-- Seules les fléchettes touchant la cible de la manche rapportent des points.
-- Les zones simples, doubles et triples rapportent leur valeur réelle ; pour le Bull, le barème doit être défini sans ambiguïté (25 et 50).
+- Aux manches 20, 16, 17 et 18, seules les zones du numéro demandé rapportent leur valeur réelle.
+- À la manche « tout double », tout double des numéros 1 à 20 rapporte sa valeur réelle ; à la manche « tout triple », tout triple des numéros 1 à 20 rapporte sa valeur réelle.
+- À la manche Bull, le Bull extérieur vaut 25 et le Bull intérieur vaut 50.
 - Si le joueur ne touche pas une seule fois la cible pendant sa volée, son total est divisé par deux.
 - La règle d'arrondi doit être identique pour tous les joueurs et explicitée. La version actuelle prévue utilise l'arrondi inférieur.
 - Après la dernière cible, le total le plus élevé gagne ; une égalité est affichée comme telle.
@@ -123,7 +124,7 @@ Variante de loisir en neuf manches.
 Variante de loisir ; les règles de Killer varient fortement selon les groupes.
 
 Variante retenue à documenter dans l'application :
-- Chaque joueur reçoit un numéro unique de 1 à 20. L'attribution doit être visible et vérifiable avant le départ ; un numéro ne peut pas être attribué à deux joueurs.
+- Chaque joueur reçoit aléatoirement un numéro unique de 1 à 20 au démarrage. Le numéro est affiché sur son tableau de score avant sa première volée ; un numéro ne peut pas être attribué à deux joueurs.
 - Chaque joueur commence avec le nombre de vies configuré.
 - Un joueur devient Killer en touchant le double de son propre numéro.
 - Une fois Killer, il retire une vie à un adversaire en touchant le double du numéro de cet adversaire.
@@ -132,7 +133,13 @@ Variante retenue à documenter dans l'application :
 - Le dernier joueur encore en vie gagne.
 - L'application doit empêcher qu'un joueur éliminé rejoue et doit conserver exactement les vies après annulation.
 
-## 12. Contrôles qualité obligatoires avant validation
+## 12. Statistiques et égalités
+
+- Une victoire est enregistrée séparément d'une égalité.
+- Une égalité à la fin d'un jeu à score est conservée dans l'historique et incrémente le compteur d'égalités ; elle ne crédite aucune victoire individuelle.
+- Les statistiques d'un X01 distinguent les visites, les fléchettes réellement lancées et les points effectivement marqués. Une visite BUST compte comme visite, mais ajoute zéro point au cumul des points marqués.
+
+## 13. Contrôles qualité obligatoires avant validation
 
 Pour chaque mode, tester au minimum :
 1. Partie à deux joueurs et partie avec le nombre maximal autorisé.
@@ -148,6 +155,7 @@ Pour chaque mode, tester au minimum :
 
 ## Sources de référence
 
-- World Darts Federation, *Playing and Tournament Rules*, 20e édition révisée : https://www.dartswdf.com/rules/
-- WDF, règles de jeu 2.01 à 2.05 : départ direct, sortie double, valeur du Bull et BUST.
-- Pour les variantes de loisir (Cricket, Shanghai, Halve-It, Baseball, Killer et Autour de l'horloge), les règles peuvent varier selon les ligues et les groupes ; le présent document identifie explicitement la variante retenue pour TRIPLE IMPACT.
+- World Darts Federation, *Playing and Tournament Rules* : https://www.dartswdf.com/rules/ . Les formats WDF classés utilisent le 501, Straight In, Double Out, sauf dérogation publiée.
+- WDF, *Playing and Tournament Rules*, édition révisée 2018 : https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf . Référence pour le comptage, le BUST, la sortie et l'arrêt du leg après une sortie valide.
+- CountDarts, règles des jeux de groupe : https://countdarts.com/en/help/party-games . Source de la variante Halve-It (20, 16, tout double, 17, tout triple, 18, Bull) et d'une variante de Killer avec numéros uniques de 1 à 20.
+- Les variantes de loisir n'ont pas toutes un règlement mondial unique. TRIPLE IMPACT nomme donc explicitement les variantes retenues ; elles ne doivent pas être présentées comme un règlement officiel WDF.
