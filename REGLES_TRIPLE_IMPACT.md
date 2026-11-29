@@ -44,7 +44,7 @@ Variante de Cricket utilisant les cibles 20, 19, 18, 17, 16, 15 et Bull.
 - En Standard, les marques excédentaires rapportent la valeur de la cible pour chaque marque excédentaire tant qu'au moins un adversaire n'a pas fermé cette cible.
 - Les points sont ajoutés au score du joueur qui marque.
 - Pour gagner, un joueur doit avoir fermé les sept cibles et avoir un score au moins égal à celui de chaque adversaire.
-- Une égalité de score ne doit pas être déclarée victoire tant que les conditions de fermeture et de classement ne sont pas toutes satisfaites.
+- Une égalité de score est acceptable uniquement si le joueur a fermé les sept cibles et que son score est égal ou supérieur à celui de chaque adversaire ; la fermeture des sept cibles reste obligatoire.
 
 ## 4. Cricket — Cut-Throat
 
