@@ -43,6 +43,25 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
 .update-btn{background:#172838;border-color:#496176;color:#d5e6ef;border-radius:11px;font-size:11px}
 @media(max-width:700px){.app{padding:12px 12px 35px}.top{align-items:flex-start}.hero{min-height:0;flex-direction:column;gap:22px;padding:25px 21px}.hero-visual{width:100%;min-width:0;flex-basis:auto}.hero h2{font-size:clamp(38px,11vw,56px)}.hero-meta{gap:8px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{min-height:136px;padding:14px}.tile .ico{margin-bottom:13px}}
 @media(max-width:390px){.brand small{font-size:8px}.top-actions{max-width:145px}.update-btn{font-size:10px}.grid{grid-template-columns:1fr 1fr}.tile{padding:12px;min-height:130px}.tile small{font-size:11px}}
+
+/* Cricket mobile : tableau complet sans balayage horizontal */
+.cricket-wrap{overflow-x:hidden;width:100%;max-width:100%}
+.cricket-table{width:100%;min-width:0;grid-template-columns:clamp(42px,14vw,62px) repeat(var(--players),minmax(0,1fr))}
+.cricket-cell{min-width:0;padding:8px 3px;overflow-wrap:anywhere}
+.cricket-player-name{font-size:clamp(9px,2.8vw,12px);line-height:1.15}
+.cricket-player-score{font-size:clamp(16px,5vw,23px)}
+.cricket-target{font-size:clamp(11px,3.2vw,14px)}
+.cricket-mark{font-size:clamp(17px,5vw,22px)}
+@media(max-width:420px){
+ .cricket-table{grid-template-columns:44px repeat(var(--players),minmax(0,1fr))}
+ .cricket-cell{min-height:50px;padding:6px 2px}
+ .cricket-head{min-height:72px}
+ .cricket-player-name{font-size:9px}
+ .cricket-player-score{font-size:17px}
+ .cricket-target{font-size:11px}
+ .cricket-mark{font-size:18px}
+ .cricket-turn{font-size:7px;letter-spacing:0}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
