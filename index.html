@@ -245,10 +245,14 @@ function playPlayerSound(name,event){
   try{selected[1].currentTime=0;const playing=selected[1].play();if(playing&&playing.catch)playing.catch(()=>{})}catch(err){console.warn('Lecture audio impossible :',err)}
 }
 function offerScoreMusic(name,event){
- if(!event||!gameSoundsEnabled)return;const key=playerSoundKey(name,event);
+ if(!event||!gameSoundsEnabled)return;
+ const key=playerSoundKey(name,event);
  if(![...playerSoundCache.keys()].some(k=>k.startsWith(key+'::')))return;
- const el=$('#gameNotice');if(!el)return;
- el.innerHTML='<div class="notice gold">Musique spéciale — '+esc(name)+' : <button type="button" class="btn smallbtn" data-score-music="play" data-player="'+esc(name)+'" data-event="'+event+'">Jouer</button> <button type="button" class="btn secondary smallbtn" data-score-music="skip">Passer</button></div>';
+ stopPlayerSounds();
+ stopEntryMusic();
+ playPlayerSound(name,event);
+ const el=$('#gameNotice');
+ if(el)el.innerHTML='<div class="notice gold">♫ Musique '+(event==='180'?'180':'petit score')+' lancée automatiquement pour '+esc(name)+'. Pour la couper à tout moment, appuie sur « Sons OFF ».</div>';
 }
 
 function openPlayerPhotoDB(){
