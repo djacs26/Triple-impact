@@ -193,7 +193,7 @@ async async function preloadPlayerSound(name,event){
   const key=playerSoundKey(name,event);
   clearCachedPlayerSound(name,event);
   const record=await getPlayerSound(name,event);
-  if(!record||!record.blob)return false;
+  if(!record||!record.blob)return null;
   const url=URL.createObjectURL(record.blob),audio=new Audio();
   audio.preload='auto';audio.src=url;audio.load();
   playerSoundCache.set(key,audio);playerSoundUrls.push({key,url});
@@ -298,7 +298,7 @@ $('#infoContent').addEventListener('change',async e=>{
   const i=Number(picker.dataset.playerSoundPlayer),name=savedNames[i],event=picker.dataset.playerSound,file=picker.files[0];
   if(!name||!file.type.startsWith('audio/')){showPlayerFeedback('Choisis un fichier audio compatible.');picker.value='';return}
   if(file.size>30*1024*1024){showPlayerFeedback('Fichier trop volumineux (30 Mo maximum).');picker.value='';return}
-  try{await savePlayerSound(name,event,file,file.name);const ready=await preloadPlayerSound(name,event);showPlayerFeedback(ready?'Son enregistré et préparé pour '+name+' : '+file.name:'Son enregistré, mais le navigateur ne l’a pas encore préparé. Essaie un fichier audio plus léger.')}
+  try{await savePlayerSound(name,event,file,file.name);const ready=await preloadPlayerSound(name,event),status=$('[data-player-sound-status="'+event+'-'+i+'"]');if(status)status.textContent=file.name;showPlayerFeedback(ready?'Son enregistré et préparé pour '+name+' : '+file.name:'Son enregistré, mais le navigateur ne l’a pas encore préparé. Essaie un fichier audio plus léger.')}
   catch(err){showPlayerFeedback('Impossible d’enregistrer ce son : '+(err.message||'erreur de stockage.'))}
   picker.value='';
 });
@@ -306,7 +306,7 @@ $('#infoContent').addEventListener('click',async e=>{
   const remove=e.target.closest('[data-player-sound-remove]');
   if(!remove)return;
   const i=Number(remove.dataset.playerSoundPlayer),name=savedNames[i],event=remove.dataset.playerSoundRemove;
-  try{await deletePlayerSound(name,event);clearCachedPlayerSound(name,event);showPlayerFeedback('Son retiré pour '+name+'.')}
+  try{await deletePlayerSound(name,event);clearCachedPlayerSound(name,event);const status=$('[data-player-sound-status="'+event+'-'+i+'"]');if(status)status.textContent='Aucun son sélectionné';showPlayerFeedback('Son retiré pour '+name+'.')}
   catch(err){showPlayerFeedback('Impossible de retirer le son : '+(err.message||''))}
 });
 $('#infoContent').addEventListener('change',async e=>{
