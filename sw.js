@@ -1,4 +1,4 @@
-const CACHE='triple-impact-v27';;
+const CACHE='triple-impact-v28';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
@@ -17,6 +17,7 @@ self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET')return;
   const url=new URL(request.url);
+  if(url.origin!==self.location.origin){event.respondWith(fetch(request));return;}
   const isAppPage=request.mode==='navigate'||url.pathname.endsWith('/index.html')||url.pathname.endsWith('/');
   if(isAppPage){
     event.respondWith(
