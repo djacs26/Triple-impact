@@ -154,8 +154,9 @@ function showPlayerPresentation(names){
     started=true;
     const name=names[index];
     if('speechSynthesis'in window)speechSynthesis.cancel();
-    say('Voici '+name+'. Joueur '+(index+1)+'.');
+    stopEntryMusic();
     const result=playPlayerSound(name,'entry');
+    say('Voici '+name+'. Joueur '+(index+1)+'.');
     const status=overlay.querySelector('#presentationStatus');
     if(result&&typeof result.then==='function'){
       status.textContent='Présentation en cours : '+name+' — musique lancée.';
@@ -290,7 +291,7 @@ function playPlayerSound(name,event){
   if(!event||!gameSoundsEnabled)return false;
   if(event==='win'){playerSoundCache.forEach(audio=>{if(!audio.paused)audio.pause()})}
   const audio=playerSoundCache.get(playerSoundKey(name,event));
-  if(!audio||audio.readyState<2||playerSoundEnabled.get(playerSoundKey(name,event))===false)return false;
+  if(!audio||playerSoundEnabled.get(playerSoundKey(name,event))===false)return false;
   try{audio.currentTime=0;const playing=audio.play();if(playing&&typeof playing.then==='function')return playing.then(()=>true).catch(err=>{console.warn('Lecture audio impossible :',err);return false});return true}catch(err){console.warn('Lecture audio impossible :',err);return false}
 }
 
