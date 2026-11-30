@@ -197,11 +197,18 @@ async function preloadPlayerSound(name,event){
   const url=URL.createObjectURL(record.blob),audio=new Audio();
   audio.preload='auto';audio.src=url;audio.load();
   playerSoundCache.set(key,audio);playerSoundUrls.push({key,url});
-  return true;
+  return await new Promise(resolve=>{
+    if(audio.readyState>=2){resolve(true);return}
+    const done=value=>resolve(value);
+    audio.addEventListener('canplay',()=>done(true),{once:true});
+    audio.addEventListener('error',()=>done(false),{once:true});
+    setTimeout(()=>done(audio.readyState>=2),7000);
+  });
 }
 async function preloadPlayerSounds(names){
   for(const name of names){for(const event of playerSoundEvents){try{await preloadPlayerSound(name,event)}catch(err){console.warn('Préchargement audio impossible :',name,event,err)}}}
 }
+window.addEventListener('load',()=>{preloadPlayerSounds(savedNames)});
 function playPlayerSound(name,event){
   if(event==='win'){playerSoundCache.forEach(audio=>{if(!audio.paused)audio.pause()})}
   const audio=playerSoundCache.get(playerSoundKey(name,event));
@@ -241,6 +248,26 @@ async function renamePlayerPhoto(oldName,newName){
   const db=await openPlayerPhotoDB();
   return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readwrite'),store=tx.objectStore('photos');store.put(blob,newKey);store.delete(oldKey);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Modification de photo interrompue.'))});
 }
+async function renamePlayerAssets(oldName,newName){
+  const oldKey=playerPhotoKey(oldName),newKey=playerPhotoKey(newName);if(oldKey===newKey)return;
+  const db=await openPlayerPhotoDB();
+  await new Promise((resolve,reject)=>{
+    const tx=db.transaction(['photos','sounds'],'readwrite'),photos=tx.objectStore('photos'),sounds=tx.objectStore('sounds');
+    const photoReq=photos.get(oldKey);photoReq.onsuccess=()=>{if(photoReq.result){photos.put(photoReq.result,newKey);photos.delete(oldKey)}};
+    playerSoundEvents.forEach(event=>{const from=playerSoundKey(oldName,event),to=playerSoundKey(newName,event),req=sounds.get(from);req.onsuccess=()=>{if(req.result){sounds.put(req.result,to);sounds.delete(from)}}});
+    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Transfert des fichiers du joueur interrompu.'));
+  });
+  playerSoundEvents.forEach(event=>clearCachedPlayerSound(oldName,event));await preloadPlayerSounds([newName]);
+}
+async function deletePlayerAssets(name){
+  const db=await openPlayerPhotoDB();
+  await new Promise((resolve,reject)=>{
+    const tx=db.transaction(['photos','sounds'],'readwrite'),photos=tx.objectStore('photos'),sounds=tx.objectStore('sounds');
+    photos.delete(playerPhotoKey(name));playerSoundEvents.forEach(event=>sounds.delete(playerSoundKey(name,event)));
+    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Suppression des fichiers du joueur interrompue.'));
+  });
+  playerSoundEvents.forEach(event=>clearCachedPlayerSound(name,event));
+}
 async function preparePlayerPhoto(file){
   if(!file||!file.type.startsWith('image/'))throw new Error('Choisis un fichier image.');
   if(file.size>12*1024*1024)throw new Error('Image trop volumineuse (12 Mo maximum).');
@@ -255,10 +282,11 @@ async function preparePlayerPhoto(file){
 function showPlayerFeedback(message){const el=$('#playerFeedback');if(el)el.textContent=message}
 function renderPlayers(){
   playerPhotoUrls.forEach(url=>URL.revokeObjectURL(url));playerPhotoUrls=[];
-  const rows=savedNames.map((name,i)=>'<div class="player" data-player-row="'+i+'"><img class="player-photo player-photo-empty" alt="Photo de '+esc(name)+'" data-player-photo-preview="'+i+'" src=""><input aria-label="Nom du joueur" maxlength="24" value="'+esc(name)+'" data-player-edit="'+i+'"><label class="photo-upload">Ajouter / changer la photo<input type="file" accept="image/*" data-player-photo="'+i+'"></label><button class="btn secondary smallbtn" data-player-photo-remove="'+i+'" hidden>Retirer la photo</button><button class="btn secondary smallbtn" data-player-save="'+i+'">Enregistrer</button><button class="btn danger smallbtn" data-player-delete="'+i+'">Supprimer</button><details class="player-sounds"><summary>Sons personnalisés</summary><div class="player-sound-list"><label>Victoire <input type="file" accept="audio/*" data-player-sound="win" data-player-sound-player="'+i+'"></label><button class="btn secondary smallbtn" data-player-sound-remove="win" data-player-sound-player="'+i+'">Retirer</button><label>180 points <input type="file" accept="audio/*" data-player-sound="180" data-player-sound-player="'+i+'"></label><button class="btn secondary smallbtn" data-player-sound-remove="180" data-player-sound-player="'+i+'">Retirer</button><label>Gros score (100 à 179) <input type="file" accept="audio/*" data-player-sound="big" data-player-sound-player="'+i+'"></label><button class="btn secondary smallbtn" data-player-sound-remove="big" data-player-sound-player="'+i+'">Retirer</button><p class="muted">Fichiers audio enregistrés sur cet appareil. Préparation avant la partie.</p></div></details></div>').join('');
+  const rows=savedNames.map((name,i)=>'<div class="player" data-player-row="'+i+'"><img class="player-photo player-photo-empty" alt="Photo de '+esc(name)+'" data-player-photo-preview="'+i+'" src=""><input aria-label="Nom du joueur" maxlength="24" value="'+esc(name)+'" data-player-edit="'+i+'"><label class="photo-upload">Ajouter / changer la photo<input type="file" accept="image/*" data-player-photo="'+i+'"></label><button class="btn secondary smallbtn" data-player-photo-remove="'+i+'" hidden>Retirer la photo</button><button class="btn secondary smallbtn" data-player-save="'+i+'">Enregistrer</button><button class="btn danger smallbtn" data-player-delete="'+i+'">Supprimer</button><details class="player-sounds"><summary>Sons personnalisés</summary><div class="player-sound-list"><label>Victoire <input type="file" accept="audio/*" data-player-sound="win" data-player-sound-player="'+i+'"></label><span class="muted" data-player-sound-status="win-'+i+'">Aucun son sélectionné</span><button class="btn secondary smallbtn" data-player-sound-remove="win" data-player-sound-player="'+i+'">Retirer</button><label>180 points <input type="file" accept="audio/*" data-player-sound="180" data-player-sound-player="'+i+'"></label><span class="muted" data-player-sound-status="180-'+i+'">Aucun son sélectionné</span><button class="btn secondary smallbtn" data-player-sound-remove="180" data-player-sound-player="'+i+'">Retirer</button><label>Gros score (100 à 179) <input type="file" accept="audio/*" data-player-sound="big" data-player-sound-player="'+i+'"></label><span class="muted" data-player-sound-status="big-'+i+'">Aucun son sélectionné</span><button class="btn secondary smallbtn" data-player-sound-remove="big" data-player-sound-player="'+i+'">Retirer</button><p class="muted">Fichiers audio enregistrés sur cet appareil. Préparation avant la partie.</p></div></details></div>').join('');
   info('Gestion des joueurs','<p class="rules">Crée et gère les joueurs enregistrés sur cet appareil. Ajoute une photo depuis la galerie ; elle reste associée au joueur sur cet appareil. Les anciens résultats et statistiques sont conservés.</p><div class="row"><div class="field"><label for="newPlayerName">Nom ou surnom</label><input id="newPlayerName" maxlength="24" placeholder="Ex. Alex"></div><button class="btn" id="createPlayer">+ Créer le joueur</button></div><div class="player-list" id="savedPlayerList">'+(rows||'<p class="muted">Aucun joueur enregistré pour le moment.</p>')+'</div><p class="muted" id="playerFeedback" aria-live="polite"></p>');
   savedNames.forEach(async(name,i)=>{
-    try{const blob=await getPlayerPhoto(name),img=$('[data-player-photo-preview="'+i+'"]');if(blob&&img&&img.isConnected){const url=URL.createObjectURL(blob);playerPhotoUrls.push(url);img.src=url;img.classList.remove('player-photo-empty');const removeBtn=$('[data-player-photo-remove="'+i+'"]');if(removeBtn)removeBtn.hidden=false}}
+    try{for(const event of playerSoundEvents){try{const record=await getPlayerSound(name,event),status=$('[data-player-sound-status="'+event+'-'+i+'"]');if(record&&status)status.textContent=record.filename||'Son enregistré'}catch(err){}}
+    const blob=await getPlayerPhoto(name),img=$('[data-player-photo-preview="'+i+'"]');if(blob&&img&&img.isConnected){const url=URL.createObjectURL(blob);playerPhotoUrls.push(url);img.src=url;img.classList.remove('player-photo-empty');const removeBtn=$('[data-player-photo-remove="'+i+'"]');if(removeBtn)removeBtn.hidden=false}}
     catch(err){showPlayerFeedback('Lecture des photos indisponible : '+(err.message||'erreur de stockage.'))}
   });
 }
@@ -268,7 +296,7 @@ $('#infoContent').addEventListener('change',async e=>{
   const i=Number(picker.dataset.playerSoundPlayer),name=savedNames[i],event=picker.dataset.playerSound,file=picker.files[0];
   if(!name||!file.type.startsWith('audio/')){showPlayerFeedback('Choisis un fichier audio compatible.');picker.value='';return}
   if(file.size>30*1024*1024){showPlayerFeedback('Fichier trop volumineux (30 Mo maximum).');picker.value='';return}
-  try{await savePlayerSound(name,event,file,file.name);await preloadPlayerSound(name,event);showPlayerFeedback('Son enregistré pour '+name+' : '+file.name)}
+  try{await savePlayerSound(name,event,file,file.name);const ready=await preloadPlayerSound(name,event);showPlayerFeedback(ready?'Son enregistré et préparé pour '+name+' : '+file.name:'Son enregistré, mais le navigateur ne l’a pas encore préparé. Essaie un fichier audio plus léger.')}
   catch(err){showPlayerFeedback('Impossible d’enregistrer ce son : '+(err.message||'erreur de stockage.'))}
   picker.value='';
 });
@@ -291,11 +319,11 @@ $('#infoContent').addEventListener('click',async e=>{
   const create=e.target.closest('#createPlayer');
   if(create){const input=$('#newPlayerName'),name=input.value.trim();if(!name){showPlayerFeedback('Saisis un nom avant de créer le joueur.');return}if(savedNames.some(n=>n.toLocaleLowerCase()===name.toLocaleLowerCase())){showPlayerFeedback('Ce joueur existe déjà.');return}savedNames.push(name);save('ti_players',savedNames);renderPlayers();showPlayerFeedback('Joueur créé. Tu peux lui ajouter une photo.');return}
   const saveBtn=e.target.closest('[data-player-save]');
-  if(saveBtn){const i=Number(saveBtn.dataset.playerSave),input=$('[data-player-edit="'+i+'"]'),oldName=savedNames[i],name=input.value.trim();if(!name){showPlayerFeedback('Le nom ne peut pas être vide.');return}if(savedNames.some((n,j)=>j!==i&&n.toLocaleLowerCase()===name.toLocaleLowerCase())){showPlayerFeedback('Un joueur porte déjà ce nom.');return}try{await renamePlayerPhoto(oldName,name)}catch(err){showPlayerFeedback('Nom non modifié : la photo n’a pas pu être déplacée. '+(err.message||''));return}savedNames[i]=name;save('ti_players',savedNames);renderPlayers();showPlayerFeedback('Joueur modifié.');return}
+  if(saveBtn){const i=Number(saveBtn.dataset.playerSave),input=$('[data-player-edit="'+i+'"]'),oldName=savedNames[i],name=input.value.trim();if(!name){showPlayerFeedback('Le nom ne peut pas être vide.');return}if(savedNames.some((n,j)=>j!==i&&n.toLocaleLowerCase()===name.toLocaleLowerCase())){showPlayerFeedback('Un joueur porte déjà ce nom.');return}try{await renamePlayerAssets(oldName,name)}catch(err){showPlayerFeedback('Nom non modifié : la photo n’a pas pu être déplacée. '+(err.message||''));return}savedNames[i]=name;save('ti_players',savedNames);renderPlayers();showPlayerFeedback('Joueur modifié.');return}
   const removePhoto=e.target.closest('[data-player-photo-remove]');
   if(removePhoto){const i=Number(removePhoto.dataset.playerPhotoRemove),name=savedNames[i];try{await deletePlayerPhoto(name);renderPlayers();showPlayerFeedback('Photo retirée pour '+name+'.')}catch(err){showPlayerFeedback('Impossible de retirer la photo : '+(err.message||''))}return}
   const del=e.target.closest('[data-player-delete]');
-  if(del){const i=Number(del.dataset.playerDelete),name=savedNames[i];if(!confirm('Supprimer le joueur « '+name+' » de la liste ? Les anciens résultats resteront dans les statistiques.'))return;savedNames.splice(i,1);save('ti_players',savedNames);try{await deletePlayerPhoto(name)}catch(err){showPlayerFeedback('Joueur supprimé, mais sa photo n’a pas pu être effacée.')}renderPlayers();showPlayerFeedback('Joueur supprimé de la liste ; les statistiques sont conservées.')}
+  if(del){const i=Number(del.dataset.playerDelete),name=savedNames[i];if(!confirm('Supprimer le joueur « '+name+' » de la liste ? Les anciens résultats resteront dans les statistiques.'))return;savedNames.splice(i,1);save('ti_players',savedNames);try{await deletePlayerAssets(name)}catch(err){showPlayerFeedback('Joueur supprimé, mais ses fichiers associés n’ont pas pu être effacés.')}renderPlayers();showPlayerFeedback('Joueur supprimé de la liste ; les statistiques sont conservées.')}
 });
 $('#rulesBtn').onclick=()=>info('Règles & aide',Object.entries(rules).map(([k,v])=>`<h3>${modes[k]}</h3><p class="rules">${esc(v)}</p><details class="rule-details"><summary>Voir la fiche complète</summary><div class="rule-sheet">${ruleSheets[k]||''}</div></details>`).join('')+'<p class="rules">Les jeux de loisir peuvent avoir des variantes locales. Les fiches décrivent les variantes utilisées par TRIPLE IMPACT. Pour le X01, le 501 Straight In / Double Out est le format de référence WDF ; les autres options sont paramétrables.</p>');function info(t,h){$('#infoTitle').textContent=t;$('#infoContent').innerHTML=h;show('info')}$('#infoBack').onclick=()=>show('home');
 let appRegistration=null,updateReloadPending=false;const updateBtn=$('#updateBtn'),updateStatus=$('#updateStatus');function updateMessage(message,type=''){if(!updateStatus)return;updateStatus.textContent=message;updateStatus.className='update-status show'+(type?' '+type:'')}function installWaitingUpdate(){const waiting=appRegistration&&appRegistration.waiting;if(!waiting){updateMessage('Aucune mise à jour prête à installer.','');return}updateReloadPending=true;waiting.postMessage({type:'SKIP_WAITING'});updateMessage('Installation de la mise à jour en cours…')}async function checkForUpdates(){if(!('serviceWorker'in navigator)){updateMessage('La mise à jour automatique n’est pas disponible dans ce navigateur.','warn');return}if(updateBtn)updateBtn.disabled=true;updateMessage('Vérification des mises à jour…');try{appRegistration=appRegistration||await navigator.serviceWorker.register('./sw.js');await appRegistration.update();if(appRegistration.waiting){updateMessage('Mise à jour disponible : installation en cours…','warn');installWaitingUpdate();}else if(appRegistration.installing){updateMessage('Une mise à jour est en cours de téléchargement. Réessaie dans un instant.');appRegistration.installing.addEventListener('statechange',()=>{if(appRegistration.waiting){updateMessage('Mise à jour téléchargée. Installation en cours…','warn');if(updateBtn)updateBtn.textContent='Installation…';installWaitingUpdate()}})}else{updateMessage('Aucune nouvelle mise à jour disponible : tu as déjà la dernière version.','success');if(updateBtn)updateBtn.textContent='↻ Vérifier les mises à jour'}}catch(error){updateMessage('Impossible de vérifier les mises à jour. Vérifie ta connexion puis réessaie.','warn')}finally{if(updateBtn)updateBtn.disabled=false}}if(updateBtn)updateBtn.addEventListener('click',()=>{if(appRegistration&&appRegistration.waiting)installWaitingUpdate();else checkForUpdates()});if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updateReloadPending){updateReloadPending=false;try{sessionStorage.setItem('ti_update_installed','1')}catch{}window.location.reload()}});window.addEventListener('load',async()=>{try{if(sessionStorage.getItem('ti_update_installed')==='1'){sessionStorage.removeItem('ti_update_installed');updateMessage('Mise à jour installée avec succès.','success')} }catch{}try{appRegistration=await navigator.serviceWorker.register('./sw.js');appRegistration.addEventListener('updatefound',()=>{const worker=appRegistration.installing;if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller){updateMessage('Une mise à jour est disponible. Appuie sur le bouton pour l’installer.','warn');if(updateBtn)updateBtn.textContent='Installer la mise à jour'}})});if(appRegistration.waiting){updateMessage('Une mise à jour est disponible. Appuie sur le bouton pour l’installer.','warn');if(updateBtn)updateBtn.textContent='Installer la mise à jour'}}catch(error){}})}
