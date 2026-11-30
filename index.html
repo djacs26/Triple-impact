@@ -189,7 +189,7 @@ function clearCachedPlayerSound(name,event){
   if(audio){audio.pause();audio.removeAttribute('src');audio.load();playerSoundCache.delete(key)}
   playerSoundUrls=playerSoundUrls.filter(item=>{if(item.key===key){URL.revokeObjectURL(item.url);return false}return true});
 }
-async async function preloadPlayerSound(name,event){
+async function preloadPlayerSound(name,event){
   const key=playerSoundKey(name,event);
   clearCachedPlayerSound(name,event);
   const record=await getPlayerSound(name,event);
