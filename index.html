@@ -189,7 +189,7 @@ async function deletePlayerSound(name,event){
   return new Promise((resolve,reject)=>{const tx=db.transaction('sounds','readwrite');tx.objectStore('sounds').delete(playerSoundKey(name,event));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Suppression audio interrompue.'))});
 }
 async function setPlayerSoundEnabled(name,event,enabled){
-  const record=await getPlayerSound(name,event);if(!record)return false;record.enabled=!!enabled;
+  const record=await getPlayerSound(name,event);if(!record)return false;record.enabled=!!enabled;if(record.musicId)delete record.blob;
   const db=await openPlayerPhotoDB();
   await new Promise((resolve,reject)=>{const tx=db.transaction('sounds','readwrite');tx.objectStore('sounds').put(record,playerSoundKey(name,event));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Réglage audio interrompu.'))});
   playerSoundEnabled.set(playerSoundKey(name,event),!!enabled);return true;
