@@ -171,6 +171,12 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
  #game #gameBoard:not(:has(.cricket-wrap)){max-height:17dvh}
  #game .entry-panel .keypad button{min-height:25px}
 }
+/* Mobile portrait: allow the whole game screen to scroll vertically */
+@media(max-width:600px) and (orientation:portrait){
+ #game:not(.hidden){height:auto;min-height:100dvh;overflow:visible}
+ #game .entry-panel{flex:0 0 auto;min-height:auto;overflow:visible}
+ #game #gameBoard:not(:has(.cricket-wrap)){max-height:none;overflow:visible}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
