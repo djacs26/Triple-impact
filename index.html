@@ -177,6 +177,46 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
  #game .entry-panel{flex:0 0 auto;min-height:auto;overflow:visible}
  #game #gameBoard:not(:has(.cricket-wrap)){max-height:none;overflow:visible}
 }
+
+/* Ajustement mobile : agrandir la zone de saisie et garder Valider visible */
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#game:not(.hidden)){overflow:hidden!important;height:100dvh}
+ .app:has(#game:not(.hidden)){height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;padding:3px 7px max(4px,env(safe-area-inset-bottom))!important}
+ .app:has(#game:not(.hidden))>.top{flex:0 0 auto!important;margin:0 0 3px!important;padding:0 1px 3px!important;min-height:0!important}
+ .app:has(#game:not(.hidden))>.top .logo{width:29px!important;height:29px!important;font-size:19px!important}
+ .app:has(#game:not(.hidden))>.top .brand{gap:7px!important}
+ .app:has(#game:not(.hidden))>.top .brand h1{font-size:14px!important;line-height:1.05}
+ .app:has(#game:not(.hidden))>.top .brand small{font-size:6px!important;letter-spacing:1px}
+ #game:not(.hidden){flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+ #game .gamebar{flex:0 0 auto!important;min-height:25px!important;margin:0!important}
+ #game .gamebar h2{font-size:14px!important}
+ #game #gameNotice{flex:0 0 auto!important;margin:2px 0!important;padding:5px 8px!important;font-size:10px!important}
+ #game #gameBoard:not(:has(.cricket-wrap)){flex:0 0 13dvh!important;height:13dvh!important;min-height:78px!important;max-height:115px!important;overflow:hidden!important;margin:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+ #game #gameBoard:not(:has(.cricket-wrap)) .scorecard{padding:4px 7px!important;min-height:0!important}
+ #game #gameBoard:not(:has(.cricket-wrap)) .scorecard .name{font-size:9px!important}
+ #game #gameBoard:not(:has(.cricket-wrap)) .scorecard .score{font-size:clamp(21px,5.5vw,27px)!important;line-height:1!important}
+ #game #gameBoard:not(:has(.cricket-wrap)) .scorecard .meta{font-size:8px!important}
+ #game #gameBoard:not(:has(.cricket-wrap)) .scorecard .active{padding:3px!important}
+ #game #gameBoard:has(.cricket-wrap){flex:0 0 27dvh!important;height:27dvh!important;min-height:150px!important;max-height:230px!important;overflow:hidden!important}
+ #game #gameBoard .cricket-wrap{height:100%!important;max-height:100%!important;overflow:auto!important}
+ #game .entry-panel{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;padding:4px!important;margin:0!important;gap:2px!important}
+ #game .entry-panel .multiplier{margin:0 0 2px!important;gap:4px!important}
+ #game .entry-panel .multiplier button{min-height:29px!important;padding:3px 2px!important;font-size:11px!important}
+ #game .entry-panel .keypad{gap:3px!important}
+ #game .entry-panel .keypad button{min-height:clamp(29px,4.2dvh,36px)!important;padding:3px 2px!important;font-size:12px!important}
+ #game .entry-panel .entry-slots{margin:2px 0!important;gap:3px!important}
+ #game .entry-panel .entry-slot{padding:4px 2px!important;font-size:9px!important}
+ #game .entry-panel .row{margin:1px 0!important;font-size:10px!important}
+ #game .entry-panel .actions{gap:4px!important;margin-top:2px!important}
+ #game .entry-panel .actions .btn{min-height:34px!important;padding:6px 4px!important;font-size:10px!important}
+ #game .entry-panel .turn-status{padding-top:2px!important;margin-top:2px!important}
+ #game .entry-panel .turn-status b,#game .entry-panel .turn-status .badge{font-size:9px!important}
+ #game>.panel:last-child{display:none!important}
+}
+@media(max-width:390px) and (orientation:portrait){
+ #game #gameBoard:not(:has(.cricket-wrap)){flex-basis:12dvh!important;height:12dvh!important;min-height:72px!important}
+ #game .entry-panel .keypad button{min-height:28px!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
