@@ -334,12 +334,40 @@ $('#missKey').disabled=state.done;$('#eraseDart').disabled=state.done;
 $$('.dart-selects select').forEach(s=>s.disabled=state.done);
 $('#bustBtn').classList.toggle('hidden',mode!=='x01');
 renderGamePlayerPhotos();
-}let gamePhotoUrls=[],gamePhotoRenderToken=0;
+}let gamePhotoRenderToken=0,gamePlayerPhotoCache=new Map();
+async function getCachedGamePlayerPhotoUrl(name){
+ const key=playerPhotoKey(name);
+ let entry=gamePlayerPhotoCache.get(key);
+ if(entry&&entry.url)return entry.url;
+ if(entry&&entry.loading)return entry.loading;
+ entry={url:null,loading:null};gamePlayerPhotoCache.set(key,entry);
+ entry.loading=getPlayerPhoto(name).then(blob=>{
+  if(!blob){if(gamePlayerPhotoCache.get(key)===entry)gamePlayerPhotoCache.delete(key);return null;}
+  const url=URL.createObjectURL(blob);
+  if(gamePlayerPhotoCache.get(key)!==entry){URL.revokeObjectURL(url);return null;}
+  entry.url=url;entry.loading=null;return url;
+ }).catch(err=>{if(gamePlayerPhotoCache.get(key)===entry)gamePlayerPhotoCache.delete(key);throw err});
+ return entry.loading;
+}
+function invalidateGamePlayerPhoto(name){
+ const key=playerPhotoKey(name),entry=gamePlayerPhotoCache.get(key);
+ if(entry&&entry.url)URL.revokeObjectURL(entry.url);
+ gamePlayerPhotoCache.delete(key);
+}
 async function renderGamePlayerPhotos(){
- const token=++gamePhotoRenderToken;gamePhotoUrls.forEach(url=>URL.revokeObjectURL(url));gamePhotoUrls=[];
+ const token=++gamePhotoRenderToken;
  if(!state||!$('#gameBoard'))return;
  const players=state.players.map((p,i)=>({name:p.name,index:i}));
- try{await Promise.all(players.map(async p=>{const blob=await getPlayerPhoto(p.name);if(token!==gamePhotoRenderToken||!blob)return;const img=$('[data-game-player-photo="'+p.index+'"]');if(!img||!img.isConnected)return;const url=URL.createObjectURL(blob);gamePhotoUrls.push(url);img.src=url;img.hidden=false;}));}catch(err){console.warn('Affichage des photos joueurs indisponible :',err);}
+ await Promise.all(players.map(async p=>{
+  try{
+   const url=await getCachedGamePlayerPhotoUrl(p.name);
+   if(token!==gamePhotoRenderToken||!url)return;
+   const img=$('[data-game-player-photo="'+p.index+'"]');
+   if(!img||!img.isConnected)return;
+   if(img.src!==url)img.src=url;
+   img.hidden=false;
+  }catch(err){console.warn('Affichage de la photo indisponible :',err);}
+ }));
 }
 function undo(){if(!undoStack.length)return;let s=JSON.parse(undoStack.pop());clearDarts();state=s.state;history=s.history;stats=s.stats;save('ti_stats',stats);notice('Dernière action annulée.');renderGame();updateTotal()}$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>openSetup(b.dataset.mode)));$('#backHome').onclick=goBack;$('#playerInputs').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(b&&$('#playerInputs').children.length>1)b.parentElement.remove()});$('#addPlayer').onclick=()=>{if($('#playerInputs').children.length>=8)return;let d=document.createElement('div');d.className='player';d.innerHTML='<input maxlength="24" placeholder="Nom du joueur"><button class="btn danger smallbtn" data-remove="new">×</button>';$('#playerInputs').append(d)};$('#startGame').onclick=async()=>{try{await startGame()}catch(error){console.error('Erreur au démarrage de la partie :',error);setupNotice('Le démarrage a rencontré une erreur : '+(error&&error.message?error.message:'erreur inconnue')+'. Réessaie et transmets ce message.','red')}};$$('.dart-selects select').forEach(s=>s.addEventListener('change',updateTotal));$('#multiplier').addEventListener('click',e=>{let b=e.target.closest('[data-mult]');if(!b)return;document.querySelectorAll('[data-mult]').forEach(x=>x.classList.toggle('selected',x===b))});$('#keypad').addEventListener('click',e=>{let b=e.target.closest('[data-target]');if(b)addKeyDart(Number(b.dataset.target))});$('#missKey').onclick=()=>addKeyDart(0);$('#eraseDart').onclick=eraseLastDart;$('#submitVisit').onclick=()=>{let ds=dartsSelected();if(ds===null)return;if(!ds.length){notice('Sélectionne au moins une fléchette.','gold');return}try{apply(ds)}catch(error){console.error('Erreur de validation de volée :',error);notice('La validation a rencontré une erreur. Les fléchettes sont conservées : réessaie.','red')}};$('#bustBtn').onclick=()=>{if(mode!=='x01'){notice('Le bouton BUST est réservé au X01. Pour les autres modes, une volée manquée se saisit avec trois cases « Manqué ».','gold');return}const thrown=dartsSelected();if(thrown===null)return;if(!thrown.length){notice('Saisis les fléchettes réellement lancées avant de valider un BUST manuel.','gold');return}snapshot();current().visits++;current().darts+=thrown.length;addHistory('BUST manuel • '+thrown.length+' fléchette(s)');notice('BUST — volée annulée.','red');rotate()};$('#undo').onclick=undo;$('#quitGame').onclick=()=>{if(confirm('Quitter la partie en cours ?')){stopPlayerSounds();stopMatchMusic();show('home',{reset:true})}};$('#matchMusicBtn').onclick=()=>toggleMatchMusic();$('#gameSoundsBtn').onclick=()=>{gameSoundsEnabled=!gameSoundsEnabled;updateGameSoundsButton();if(!gameSoundsEnabled){stopPlayerSounds();if('speechSynthesis'in window)speechSynthesis.cancel();setMusicDucked(false);notice('Annonces et effets sonores désactivés. La playlist musicale continue.','gold')}else{notice('Annonces et effets sonores réactivés. La playlist reste indépendante.','gold')}};$('#statsBtn').onclick=()=>info('Statistiques',`<div class="row"><div class="tile"><b>${stats.games}</b><small>Parties gagnées</small></div><div class="tile"><b>${stats.draws||0}</b><small>Égalités</small></div><div class="tile"><b>${Object.keys(stats.wins).length}</b><small>Vainqueurs</small></div></div><h3>Classement des victoires</h3>${Object.entries(stats.wins).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<p>${esc(n)} — <strong>${v}</strong></p>`).join('')||'<p class="rules">Pas encore de partie terminée.</p>'}`);$('#playersBtn').onclick=renderPlayers;$('#soundsBtn').onclick=()=>{renderSoundLibrary();window.scrollTo({top:0,behavior:'auto'})};
 let playerPhotoDBPromise=null,playerPhotoUrls=[];
@@ -394,10 +422,12 @@ async function getPlayerPhoto(name){
   return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readonly'),req=tx.objectStore('photos').get(playerPhotoKey(name));req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});
 }
 async function savePlayerPhoto(name,blob){
+  invalidateGamePlayerPhoto(name);
   const db=await openPlayerPhotoDB();
   return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readwrite');tx.objectStore('photos').put(blob,playerPhotoKey(name));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Enregistrement interrompu.'))});
 }
 async function deletePlayerPhoto(name){
+  invalidateGamePlayerPhoto(name);
   const db=await openPlayerPhotoDB();
   return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readwrite');tx.objectStore('photos').delete(playerPhotoKey(name));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Suppression interrompue.'))});
 }
@@ -411,6 +441,7 @@ async function renamePlayerPhoto(oldName,newName){
 }
 async function renamePlayerAssets(oldName,newName){
   const oldKey=playerPhotoKey(oldName),newKey=playerPhotoKey(newName);if(oldKey===newKey)return;
+  invalidateGamePlayerPhoto(oldName);invalidateGamePlayerPhoto(newName);
   const db=await openPlayerPhotoDB();
   await new Promise((resolve,reject)=>{
     const tx=db.transaction(['photos','sounds'],'readwrite'),photos=tx.objectStore('photos'),sounds=tx.objectStore('sounds');
@@ -421,6 +452,7 @@ async function renamePlayerAssets(oldName,newName){
   playerSoundEvents.forEach(event=>clearCachedPlayerSound(oldName,event));await preloadPlayerSounds([newName]);
 }
 async function deletePlayerAssets(name){
+  invalidateGamePlayerPhoto(name);
   const db=await openPlayerPhotoDB();
   await new Promise((resolve,reject)=>{
     const tx=db.transaction(['photos','sounds'],'readwrite'),photos=tx.objectStore('photos'),sounds=tx.objectStore('sounds');
