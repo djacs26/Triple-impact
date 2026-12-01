@@ -338,6 +338,28 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
   #game .entry-panel .actions .btn { min-height:30px!important; font-size:10px!important; }
   #game .entry-panel .turn-status { padding-top:4px!important; font-size:10px!important; }
 }
+
+/* TRIPLE IMPACT — correction visible du pavé de saisie mobile */
+@media (max-width:600px) and (orientation:portrait) {
+  #game .entry-panel { justify-content:flex-start!important; gap:5px!important; }
+  #game .entry-panel .multiplier { flex:0 0 auto!important; margin:2px 0 3px!important; }
+  #game .entry-panel .multiplier button { min-height:36px!important; font-size:12px!important; }
+  #game .entry-panel .keypad {
+    flex:0 0 auto!important; min-height:220px!important; height:220px!important;
+    grid-template-rows:repeat(5,minmax(0,1fr))!important; gap:5px!important;
+  }
+  #game .entry-panel .keypad button {
+    min-height:36px!important; height:auto!important; padding:4px 2px!important;
+    font-size:14px!important; border-radius:8px!important;
+  }
+  #game .entry-panel .entry-slots { margin:3px 0!important; gap:4px!important; }
+  #game .entry-panel .entry-slot { min-height:26px!important; padding:5px 2px!important; font-size:10px!important; }
+  #game .entry-panel>.row { min-height:20px!important; font-size:11px!important; }
+  #game .entry-panel .actions { gap:4px!important; padding:3px 0!important; }
+  #game .entry-panel .actions #submitVisit { min-height:42px!important; font-size:14px!important; }
+  #game .entry-panel .actions .btn { min-height:31px!important; font-size:10px!important; }
+  #game .entry-panel .turn-status { margin-top:auto!important; padding-top:5px!important; font-size:10px!important; }
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
