@@ -717,6 +717,43 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
 #game.baseball-layout .baseball-hit-buttons button{min-height:58px}
 #game.baseball-layout .entry-panel.baseball-entry{padding:8px}
 }
+
+/* Baseball V85 — annule les limites de hauteur héritées du tableau de score mobile */
+@media(max-width:600px) and (orientation:portrait){
+ #game.baseball-layout #gameBoard,
+ #game.baseball-layout #gameBoard:not(:has(.cricket-wrap)){
+  display:block!important;
+  flex:1 1 0!important;
+  width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  margin:0!important;
+  grid-template-columns:none!important;
+  align-content:initial!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+ }
+ #game.baseball-layout #gameBoard>.baseball-board{
+  display:flex!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:min-content!important;
+  max-height:none!important;
+  overflow:visible!important;
+ }
+ #game.baseball-layout #gameBoard>.baseball-board>.entry-panel{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-height:min-content!important;
+  max-height:none!important;
+  overflow:visible!important;
+ }
+ #game.baseball-layout .entry-panel.baseball-entry .baseball-hit-buttons button{min-height:clamp(54px,8dvh,68px)!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
