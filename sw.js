@@ -1,4 +1,4 @@
-const CACHE='triple-impact-v103';
+const CACHE='triple-impact-v104';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
