@@ -1,8 +1,8 @@
-const CACHE='triple-impact-v86';
+const CACHE='triple-impact-v87';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))));
 });
 
 self.addEventListener('activate',event=>{
