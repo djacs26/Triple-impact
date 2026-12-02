@@ -619,6 +619,47 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
 #game.baseball-layout .entry-panel #submitVisit{background:linear-gradient(180deg,#9cff50,#4ecb13);color:#071500;border:2px solid #baff83;font-size:clamp(16px,4vw,23px);font-weight:1000;min-height:58px}
 #game.baseball-layout .entry-panel .actions .btn{border-radius:12px}
 @media(max-width:390px){#game.baseball-layout .baseball-top{gap:5px}#game.baseball-layout .baseball-sound{padding:5px 3px}#game.baseball-layout .baseball-focus{padding:8px 2px}#game.baseball-layout .baseball-table th,#game.baseball-layout .baseball-table td{padding:7px 2px}}
+
+/* Baseball V83 — saisie dédiée, tableau des 9 manches */
+#game.baseball-layout .baseball-board{display:flex;flex-direction:column;gap:12px;padding:12px;background:radial-gradient(ellipse at 50% 20%,#082b40,#03131f 58%,#01070d);border:1px solid #087fae;border-radius:22px;box-shadow:0 0 24px #00bfff20}
+#game.baseball-layout .baseball-focus{margin:0}
+#game.baseball-layout .baseball-objective{padding:10px 12px;border:1px solid #17627b;border-radius:12px;background:#082333;color:#d9f6ff;font-size:13px;font-weight:750}
+#game.baseball-layout .baseball-target-number{display:inline-grid;place-items:center;width:34px;height:34px;margin:0 5px;border-radius:9px;background:#ffe500;color:#101820;font-size:22px}
+#game.baseball-layout .baseball-table-wrap{width:100%;overflow-x:auto;border:1px solid #17627b;border-radius:13px}
+#game.baseball-layout .baseball-table{width:100%;min-width:510px;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+#game.baseball-layout .baseball-table th,#game.baseball-layout .baseball-table td{padding:9px 5px;text-align:center;border-bottom:1px solid #163b4b}
+#game.baseball-layout .baseball-table thead th{background:#0b3042;color:#bcefff;font-weight:950}
+#game.baseball-layout .baseball-table tbody th{text-align:left;color:#f5fbff;min-width:86px}
+#game.baseball-layout .baseball-table tbody th small{display:block;color:#9cf66d;font-size:9px}
+#game.baseball-layout .baseball-table td{color:#d8eaf2}
+#game.baseball-layout .baseball-table .current-inning{background:#0b4258;color:#ffe500;box-shadow:inset 0 0 0 1px #17bfe8}
+#game.baseball-layout .baseball-table .total{font-weight:1000;color:#9df45e;background:#102b28}
+#game.baseball-layout .baseball-table tr.active th{color:#9df45e}
+#game.baseball-layout .baseball-progress{display:grid;grid-template-columns:1fr;gap:7px;padding:8px 2px;color:#c5f3ff;font-size:11px}
+#game.baseball-layout .baseball-progress>div{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+#game.baseball-layout .baseball-progress i{height:7px;border-radius:9px;background:#193b4a}
+#game.baseball-layout .baseball-progress i.done{background:#72ef28;box-shadow:0 0 8px #72ef2866}
+#game.baseball-layout .baseball-progress i.current{outline:2px solid #ffe500;outline-offset:2px}
+#game.baseball-layout .entry-panel.baseball-entry{margin:0;padding:12px;border:1px solid #16718d;border-radius:16px;background:linear-gradient(145deg,#102c3c,#071722);box-shadow:inset 0 0 18px #00bfff12}
+#game.baseball-layout .baseball-entry-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:10px;border-radius:12px;background:#082333;border:1px solid #17627b}
+#game.baseball-layout .baseball-entry-heading small{font-size:10px;color:#9ec8d8;font-weight:900;letter-spacing:1px}
+#game.baseball-layout .baseball-entry-heading strong{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#ffe500;color:#111;font-size:26px}
+#game.baseball-layout .baseball-entry-heading span{font-size:11px;color:#b7d3df}
+#game.baseball-layout #entryHelp{color:#b7d3df;margin:0 0 10px}
+#game.baseball-layout #multiplier{margin:0 0 10px;gap:8px}
+#game.baseball-layout #multiplier button{min-height:54px;border-radius:12px;border:1px solid #23627a;background:#07141d;color:#eafaff;font-size:14px}
+#game.baseball-layout #multiplier button.selected{background:#0c5974;border:2px solid #1bcaf5;color:#fff;box-shadow:0 0 14px #1bcaf555}
+#game.baseball-layout #keypad.baseball-keypad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#game.baseball-layout #keypad.baseball-keypad button[hidden]{display:none!important}
+#game.baseball-layout #keypad.baseball-keypad button{min-height:54px;border-radius:12px;font-size:15px}
+#game.baseball-layout #keypad.baseball-keypad button[data-target]:not([hidden]){background:#143c4b;border:2px solid #1bcaf5;color:#fff}
+#game.baseball-layout #keypad.baseball-keypad button#missKey{background:#46232b;border:1px solid #a34a58;color:#ffd9df}
+#game.baseball-layout .entry-slots{margin:10px 0}
+#game.baseball-layout .entry-slot{background:#091d29;border-color:#235065}
+#game.baseball-layout .actions .btn:first-child{min-height:54px;background:linear-gradient(180deg,#9cff45,#55d91c);color:#07120a;font-size:16px}
+#game.baseball-layout .actions .btn.secondary{background:#1b3440;border-color:#315365;color:#e4f6fb}
+#game.baseball-layout .turn-status{margin-top:12px}
+#game.baseball-layout .baseball-board>.entry-panel{order:5}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
@@ -719,6 +760,8 @@ else if(mode==='baseball'){let target=state.round,earned=0;ds.forEach(d=>{if(d.n
 else if(mode==='killer'){if(p.lives<=0){notice('Ce joueur est éliminé et ne peut plus jouer.','gold');rotate();return}for(const d of ds){if(!d.m||d.n<1||d.n>20)continue;if(!p.killer){if(d.n===p.number&&d.m===2){p.killer=true;addHistory('Devient Killer');}}else{for(const o of state.players){if(o!==p&&o.lives>0&&o.number===d.n&&d.m===2)o.lives=Math.max(0,o.lives-1)}}}p.visits++;p.darts+=ds.length;addHistory('Killer • '+p.lives+' vie(s) restantes');let alive=state.players.filter(x=>x.lives>0);if(alive.length===1){complete(alive[0].name);return}}
 if((mode==='countup'||mode==='practice')&&!specialMusicThrow)announceVisit(pts);rotate(false)}function renderGame(){
 if(!state)return;
+const sharedEntryPanel=$('#game .entry-panel');if(sharedEntryPanel&&mode!=='baseball'&&sharedEntryPanel.classList.contains('baseball-entry')){const gameBoard=$('#gameBoard');gameBoard.after(sharedEntryPanel);sharedEntryPanel.classList.remove('baseball-entry');const help=$('#entryHelp');if(help)help.textContent='Choisis Simple, Double ou Triple, puis touche le numéro de la cible. MISS enregistre une fléchette manquée.';const keypad=$('#keypad');if(keypad){keypad.classList.remove('baseball-keypad');keypad.querySelectorAll('button').forEach(button=>{button.hidden=false;if(button.dataset.target==='25')button.textContent='25';if(button.dataset.target==='0')button.textContent='MISS'})}const oldPrompt=sharedEntryPanel.querySelector('.baseball-entry-heading');if(oldPrompt)oldPrompt.remove();}
+
 $('#game').classList.toggle('baseball-layout',mode==='baseball');if(mode!=='clock'){$('#game').classList.remove('clock-layout');$('#gameBoard').style.display='';const oldFocus=$('#game .clock-focus'),oldRanking=$('#game .clock-ranking');if(oldFocus)oldFocus.remove();if(oldRanking)oldRanking.remove();}
 if(mode==='clock'){
 const staleClockFocus=$('#game .clock-focus'),staleClockRanking=$('#game .clock-ranking');if(staleClockFocus)staleClockFocus.remove();if(staleClockRanking)staleClockRanking.remove();
@@ -732,15 +775,13 @@ $('#gameBoard').className='';$('#gameBoard').style.display='none';$('#gameBoard'
 }else if(mode==='baseball'){
 const target=Math.min(9,Math.max(1,state.round));
 const active=current();
-let board='<div class="baseball-board"><div class="baseball-top"><div class="baseball-brand"><strong>TRIPLE<br>IMPACT</strong><span>★★★</span></div><div class="baseball-heading"><b>BASEBALL</b><small>9 manches • Simple = 1 pt • Double = 2 pts • Triple = 3 pts</small></div><div class="baseball-sound">♫ Sons '+(gameSoundsEnabled?'ON':'OFF')+'</div></div>';
-board+='<div class="baseball-focus"><div><small>MANCHE</small><strong><em>'+target+'</em> / 9</strong></div><div class="baseball-ball" aria-hidden="true">⚾</div><div><small>JOUEUR ACTIF</small><strong>'+esc(active.name)+'</strong></div></div>';
-board+='<div class="baseball-objective">Objectif : toucher le numéro de la manche (ici : <b>'+target+'</b>)</div>';
-board+='<div class="baseball-zones"><div class="single"><b>Simple (S'+target+')</b><strong>+1 point</strong></div><div class="double"><b>Double (D'+target+')</b><strong>+2 points</strong></div><div class="triple"><b>Triple (T'+target+')</b><strong>+3 points</strong></div></div>';
-board+='<div class="baseball-table-wrap"><table class="baseball-table"><thead><tr><th>Joueur</th>'+Array.from({length:9},(_,i)=>'<th>'+(i+1)+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+state.players.map((p,i)=>'<tr class="'+(i===state.idx?'active':'')+'"><th>'+esc(p.name)+(i===state.idx?'<small>● ACTIF</small>':'')+'</th>'+Array.from({length:9},(_,n)=>'<td>'+(p.innings&&p.innings[n]!==undefined?p.innings[n]:'—')+'</td>').join('')+'<td class="total">'+p.score+'</td></tr>').join('')+'</tbody></table></div>';
-board+='<div class="baseball-progress"><b>MANCHE '+target+' / 9</b><div>'+Array.from({length:9},(_,i)=>'<i class="'+(i<target?'done':'')+'"></i>').join('')+'</div><span>⚾</span></div></div>';
-$('#gameBoard').className='';
-$('#gameBoard').style.display='';
-$('#gameBoard').innerHTML=board;
+let board='<div class="baseball-board"><div class="baseball-top"><div class="baseball-brand"><strong>TRIPLE<br>IMPACT</strong><span>★★★</span></div><div class="baseball-heading"><b>BASEBALL</b><small>9 MANCHES • TABLEAU DES SCORES</small></div><div class="baseball-sound">♫ Sons '+(gameSoundsEnabled?'ON':'OFF')+'</div></div>';
+board+='<div class="baseball-focus"><div><small>MANCHE EN COURS</small><strong><em>'+target+'</em><span> / 9</span></strong></div><div class="baseball-ball" aria-hidden="true">⚾</div><div><small>JOUEUR AU LANCER</small><strong>'+esc(active.name)+'</strong></div></div>';
+board+='<div class="baseball-objective">Cible à toucher : <b class="baseball-target-number">'+target+'</b><span> • Simple 1 pt · Double 2 pts · Triple 3 pts</span></div>';
+board+='<div class="baseball-table-wrap"><table class="baseball-table"><thead><tr><th>JOUEUR</th>'+Array.from({length:9},(_,i)=>'<th class="'+(i+1===target?'current-inning':'')+'">'+(i+1)+'</th>').join('')+'<th>TOTAL</th></tr></thead><tbody>'+state.players.map((p,i)=>'<tr class="'+(i===state.idx?'active':'')+'"><th>'+esc(p.name)+(i===state.idx?'<small>● À SON TOUR</small>':'')+'</th>'+Array.from({length:9},(_,n)=>'<td class="'+(n+1===target?'current-inning':'')+'">'+(p.innings&&p.innings[n]!==undefined?p.innings[n]:'—')+'</td>').join('')+'<td class="total">'+p.score+'</td></tr>').join('')+'</tbody></table></div>';
+board+='<div class="baseball-progress"><b>PROGRESSION DE LA PARTIE</b><div>'+Array.from({length:9},(_,i)=>'<i class="'+(i<target?'done':'')+(i+1===target?' current':'')+'"></i>').join('')+'</div><span>MANCHE '+target+' / 9</span></div></div>';
+const entryPanel=$('#game .entry-panel');
+if(entryPanel){entryPanel.classList.add('baseball-entry');const help=$('#entryHelp');if(help)help.textContent='Choisis la zone touchée, puis valide tes trois fléchettes.';const targetPrompt=document.createElement('div');targetPrompt.className='baseball-entry-heading';targetPrompt.innerHTML='<small>CIBLE DE CETTE MANCHE</small><strong>'+target+'</strong><span>Une seule cible à sélectionner</span>';entryPanel.querySelector('.baseball-entry-heading')?.remove();const multiplier=$('#multiplier'),keypad=$('#keypad');if(multiplier)multiplier.before(targetPrompt);if(keypad){keypad.querySelectorAll('button[data-target]').forEach(button=>{const n=Number(button.dataset.target);button.hidden=n!==target&&n!==0;if(n===target)button.textContent='TOUCHÉ • '+target;if(n===0)button.textContent='MISS'});keypad.classList.add('baseball-keypad')};const gameBoard=$('#gameBoard');gameBoard.className='';gameBoard.style.display='';gameBoard.innerHTML=board;gameBoard.querySelector('.baseball-board').append(entryPanel)}
 }else if(mode==='cricket'){
 const targets=[20,19,18,17,16,15,25];
 let html='<div class="cricket-wrap" id="cricketWrap"><div class="cricket-table" style="--players:'+state.players.length+'"><div class="cricket-cell cricket-target cricket-head">CIBLE</div>';
