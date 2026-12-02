@@ -741,7 +741,7 @@ board+='<div class="baseball-progress"><b>MANCHE '+target+' / 9</b><div>'+Array.
 $('#gameBoard').className='';
 $('#gameBoard').style.display='';
 $('#gameBoard').innerHTML=board;
-else if(mode==='cricket'){
+}else if(mode==='cricket'){
 const targets=[20,19,18,17,16,15,25];
 let html='<div class="cricket-wrap" id="cricketWrap"><div class="cricket-table" style="--players:'+state.players.length+'"><div class="cricket-cell cricket-target cricket-head">CIBLE</div>';
 state.players.forEach((p,i)=>{html+='<div class="cricket-cell cricket-head '+(i===state.idx?'cricket-active':'')+'" data-player-col="'+i+'"><span class="cricket-player-name"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden>'+esc(p.name)+'</span><strong class="cricket-player-score">'+p.score+'</strong>'+(i===state.idx?'<span class="cricket-turn">● À TOI DE JOUER</span>':'')+'</div>'});
