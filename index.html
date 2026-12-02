@@ -455,6 +455,53 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
     position:relative!important;z-index:1!important;pointer-events:auto!important;
   }
 }
+
+/* V76 — disposition fidèle à la maquette : cible complète en haut, saisie centrale, chronos en bas */
+@media(max-width:600px) and (orientation:portrait){
+  body:has(#game.clock-layout:not(.hidden)){height:auto!important;min-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important}
+  .app:has(#game.clock-layout:not(.hidden)){display:block!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;padding:5px 10px max(16px,env(safe-area-inset-bottom))!important}
+  #game.clock-layout:not(.hidden){display:flex!important;flex-direction:column!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;gap:8px!important}
+  #game.clock-layout #gameBoard{display:none!important}
+  #game.clock-layout .clock-focus{
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(88px,.82fr) minmax(0,1.25fr)!important;
+    grid-template-rows:auto 1fr!important;align-items:center!important;column-gap:8px!important;
+    width:100%!important;padding:10px 9px!important;margin:0!important;min-height:0!important;
+    background:linear-gradient(145deg,#102a3b,#101923)!important;border:1px solid #385267!important;border-radius:16px!important;
+  }
+  #game.clock-layout .clock-kicker{grid-column:1!important;grid-row:1!important;font-size:clamp(9px,2.7vw,11px)!important;line-height:1.2!important;letter-spacing:1px!important}
+  #game.clock-layout .clock-focus-row{display:contents!important}
+  #game.clock-layout .clock-focus-row>div{grid-column:1!important;grid-row:2!important;min-width:0!important}
+  #game.clock-layout .clock-caption{font-size:9px!important;line-height:1.2!important;letter-spacing:.7px!important}
+  #game.clock-layout .clock-number{font-size:clamp(46px,13vw,60px)!important;line-height:1!important}
+  #game.clock-layout .clock-dartboard{
+    grid-column:2!important;grid-row:1 / span 2!important;position:static!important;display:block!important;
+    inset:auto!important;transform:none!important;float:none!important;width:clamp(88px,25vw,112px)!important;
+    height:auto!important;max-width:112px!important;flex:none!important;margin:0 auto!important;
+    z-index:auto!important;pointer-events:none!important;visibility:visible!important;opacity:1!important;
+  }
+  #game.clock-layout .clock-progress{grid-column:3!important;grid-row:1 / span 2!important;min-width:0!important;margin:0!important}
+  #game.clock-layout .clock-progress-head{font-size:9px!important;gap:2px!important}
+  #game.clock-layout .clock-numbers{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+  #game.clock-layout .clock-numbers span{min-height:23px!important;font-size:10px!important;border-radius:5px!important}
+  #game.clock-layout .clock-numbers .clock-bull{grid-column:span 5!important}
+  #game.clock-layout .entry-panel{
+    display:block!important;position:relative!important;flex:none!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:9px!important;
+  }
+  #game.clock-layout .entry-panel #entryHelp{display:none!important}
+  #game.clock-layout .entry-panel .multiplier{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:0 0 7px!important}
+  #game.clock-layout .entry-panel .multiplier button{min-height:42px!important;font-size:12px!important;padding:6px 2px!important}
+  #game.clock-layout .entry-panel .keypad{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important}
+  #game.clock-layout .entry-panel .keypad button{min-height:40px!important;font-size:14px!important;padding:5px 2px!important;pointer-events:auto!important}
+  #game.clock-layout .entry-panel .entry-slots{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:7px 0!important}
+  #game.clock-layout .entry-panel .entry-slot{font-size:10px!important;padding:6px 2px!important}
+  #game.clock-layout .entry-panel .actions{display:flex!important;flex-wrap:wrap!important;position:static!important;gap:5px!important;margin:7px 0 0!important;padding:0!important}
+  #game.clock-layout .entry-panel .actions #submitVisit{flex:1 1 100%!important;min-height:46px!important;font-size:14px!important}
+  #game.clock-layout .entry-panel .actions .btn{flex:1 1 calc(50% - 5px)!important;min-height:38px!important;font-size:10px!important}
+  #game.clock-layout .clock-ranking{display:grid!important;position:static!important;width:100%!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:10px!important}
+  #game.clock-layout .clock-player{min-height:48px!important;padding:7px 9px!important}
+  #game.clock-layout>.panel:last-child{display:block!important;margin-top:0!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
@@ -545,13 +592,14 @@ else if(mode==='baseball'){let target=state.round,earned=0;ds.forEach(d=>{if(d.n
 else if(mode==='killer'){if(p.lives<=0){notice('Ce joueur est éliminé et ne peut plus jouer.','gold');rotate();return}for(const d of ds){if(!d.m||d.n<1||d.n>20)continue;if(!p.killer){if(d.n===p.number&&d.m===2){p.killer=true;addHistory('Devient Killer');}}else{for(const o of state.players){if(o!==p&&o.lives>0&&o.number===d.n&&d.m===2)o.lives=Math.max(0,o.lives-1)}}}p.visits++;p.darts+=ds.length;addHistory('Killer • '+p.lives+' vie(s) restantes');let alive=state.players.filter(x=>x.lives>0);if(alive.length===1){complete(alive[0].name);return}}
 if((mode==='countup'||mode==='practice')&&!specialMusicThrow)announceVisit(pts);rotate(false)}function renderGame(){
 if(!state)return;
+if(mode!=='clock'){$('#game').classList.remove('clock-layout');$('#gameBoard').style.display='';const oldFocus=$('#game .clock-focus'),oldRanking=$('#game .clock-ranking');if(oldFocus)oldFocus.remove();if(oldRanking)oldRanking.remove();}
 if(mode==='clock'){
 const target=current().target,variant=cfg.type==='single'?'SIMPLES':cfg.type==='double'?'DOUBLES':'TRIPLES',activeTarget=target>20?'BULL':String(target);
 const doneCount=Math.min(20,target-1),ranked=state.players.map((p,i)=>({p,i,time:clockElapsed(p)})).sort((a,b)=>a.time-b.time);
 let board='<div class="clock-board"><div class="clock-focus"><div class="clock-kicker">AUTOUR DE L’HORLOGE • '+variant+'</div><div class="clock-focus-row"><div><div class="clock-caption">PROCHAINE CIBLE</div><div class="clock-number">'+activeTarget+'</div><div class="clock-caption">'+(target>20?'DERNIÈRE ÉTAPE : BULL':'ÉTAPE '+target+' / 21')+'</div></div><svg class="clock-dartboard" viewBox="0 0 160 160" role="img" aria-label="Cible de fléchettes, secteur '+activeTarget+' à viser"><circle cx="80" cy="80" r="73" fill="#101820" stroke="#d7e0e5" stroke-width="2"/><circle cx="80" cy="80" r="63" fill="#b9c3c9" stroke="#263746" stroke-width="2"/><circle cx="80" cy="80" r="48" fill="#17232c" stroke="#d7e0e5" stroke-width="2"/><circle cx="80" cy="80" r="34" fill="#b9c3c9" stroke="#263746" stroke-width="2"/><circle cx="80" cy="80" r="20" fill="#17232c" stroke="#d7e0e5" stroke-width="2"/><circle cx="80" cy="80" r="10" fill="#c8ff43" stroke="#263746" stroke-width="2"/><circle cx="80" cy="80" r="4" fill="#f6c45b"/><path d="M80 7V153M7 80H153M28 28L132 132M132 28L28 132" stroke="#526575" stroke-width="1.5"/><circle cx="80" cy="80" r="73" fill="none" stroke="#c8ff43" stroke-width="4" stroke-dasharray="8 5"/></svg></div><div class="clock-progress"><div class="clock-progress-head"><b>TA PROGRESSION</b><span>'+doneCount+' / 21</span></div><div class="clock-numbers">';
 for(let n=1;n<=20;n++){const passed=current().target>n,isActive=current().target===n;board+='<span class="'+(passed?'passed':isActive?'current':'')+'">'+(passed?'✓':n)+'</span>'}
 board+='<span class="clock-bull '+(target>20?'current':'')+'">'+(target>21?'✓':'BULL')+'</span></div></div></div><div class="clock-ranking"><div class="clock-ranking-title">CHRONOS INDIVIDUELS • TEMPS DE JEU</div>'+ranked.map((x,pos)=>'<div class="clock-player '+(x.i===state.idx?'active':'')+'"><div class="clock-rank">'+(pos+1)+'</div><div class="clock-player-info"><b>'+esc(x.p.name)+'</b><small>'+(x.p.target>21?'PARCOURS TERMINÉ':(x.p.target-1)+'/21 cibles • '+(x.i===state.idx?'À TOI DE JOUER':'en attente'))+'</small></div><strong class="clock-time" data-clock-player="'+x.i+'">'+clockTime(x.time)+'</strong></div>').join('')+'</div></div>';
-$('#gameBoard').className='';$('#gameBoard').innerHTML=board;const clockRanking=$('#gameBoard .clock-ranking'),clockEntry=$('#game .entry-panel');if(clockRanking&&clockEntry)clockEntry.after(clockRanking);
+$('#gameBoard').className='';$('#gameBoard').style.display='none';$('#gameBoard').innerHTML=board;const clockWrap=$('#gameBoard .clock-board'),clockFocus=$('#gameBoard .clock-focus'),clockRanking=$('#gameBoard .clock-ranking'),clockEntry=$('#game .entry-panel'),clockBoard=$('#gameBoard');$('#game').classList.add('clock-layout');if(clockFocus&&clockBoard)clockBoard.before(clockFocus);if(clockRanking&&clockEntry)clockEntry.after(clockRanking);if(clockWrap)clockWrap.remove();
 }else if(mode==='cricket'){
 const targets=[20,19,18,17,16,15,25];
 let html='<div class="cricket-wrap" id="cricketWrap"><div class="cricket-table" style="--players:'+state.players.length+'"><div class="cricket-cell cricket-target cricket-head">CIBLE</div>';
