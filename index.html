@@ -381,6 +381,54 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
   #game:has(.clock-board) .clock-focus {padding:10px 12px!important}
   #game:has(.clock-board) .clock-focus-row {justify-content:flex-start!important;min-height:78px}
 }
+
+/* V73 — Autour de l'horloge : cible en haut, chronos sous les commandes */
+@media (max-width:600px) and (orientation:portrait) {
+  #game:has(.clock-board) {
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:calc(100dvh - 105px);
+  }
+  #game #gameBoard:has(.clock-board),
+  #game:has(.clock-board) .clock-board {
+    display:contents!important;
+  }
+  #game:has(.clock-board) .clock-focus {
+    order:1!important;
+    width:100%!important;
+    padding:12px 14px!important;
+    margin:0 0 10px!important;
+  }
+  #game:has(.clock-board) .clock-focus-row {
+    justify-content:center!important;
+    gap:clamp(22px,9vw,54px)!important;
+    min-height:0!important;
+  }
+  #game:has(.clock-board) .clock-dartboard {
+    position:static!important;
+    left:auto!important;
+    bottom:auto!important;
+    transform:none!important;
+    width:clamp(132px,39vw,166px)!important;
+    height:auto!important;
+    z-index:auto!important;
+    pointer-events:none!important;
+    filter:drop-shadow(0 5px 8px #0008)!important;
+  }
+  #game:has(.clock-board) .entry-panel {
+    order:2!important;
+    width:100%!important;
+    margin-top:0!important;
+  }
+  #game:has(.clock-board) .clock-ranking {
+    order:3!important;
+    width:100%!important;
+    margin-top:12px!important;
+  }
+  #game:has(.clock-board) > .panel:not(.entry-panel) {
+    order:4!important;
+  }
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
