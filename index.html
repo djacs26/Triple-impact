@@ -891,6 +891,20 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
  #game.killer-layout .killer-panel:not(.hidden){display:flex!important;position:relative!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:8px 0!important}
  #game.killer-layout>.panel:last-child{display:none!important}
 }
+/* HALVE-IT V117 — annule la limite mobile qui coupait le tableau */
+@media(max-width:600px) and (orientation:portrait){
+ #game.halve-layout{display:flex!important;flex-direction:column!important;overflow:hidden!important;gap:4px!important}
+ #game.halve-layout #gameBoard{display:block!important;flex:0 1 36dvh!important;height:auto!important;min-height:180px!important;max-height:36dvh!important;overflow:auto!important;grid-template-columns:none!important;margin:0!important;overscroll-behavior:contain}
+ #game.halve-layout #gameBoard .halve-board{min-height:100%;padding:8px;gap:8px;overflow:visible}
+ #game.halve-layout #gameBoard .halve-table-wrap{max-height:20dvh;overflow:auto}
+ #game.halve-layout #gameBoard .halve-table{min-width:560px}
+ #game.halve-layout .entry-panel{display:flex!important;flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;margin:0!important}
+ #game.halve-layout>.panel:last-child{display:none!important}
+}
+@media(max-width:390px) and (orientation:portrait){
+ #game.halve-layout #gameBoard{flex-basis:34dvh!important;max-height:34dvh!important;min-height:165px!important}
+ #game.halve-layout #gameBoard .halve-table-wrap{max-height:18dvh}
+}
 /* HALVE-IT — tableau de marque dédié */
 #game.halve-layout .halve-board{padding:12px;border:1px solid #536b36;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#26351d,#111a15 65%,#080d0a);box-shadow:0 0 18px rgba(180,235,70,.10);display:flex;flex-direction:column;gap:12px;overflow:hidden}
 #game.halve-layout .halve-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:3px 2px 11px;border-bottom:2px solid #789c35}
