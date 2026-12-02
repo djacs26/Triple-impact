@@ -1026,6 +1026,39 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
  #game.countup-layout #gameBoard .countup-table-wrap{max-height:20dvh!important;overflow:auto!important}
  #game.countup-layout .entry-panel{flex:1 1 0;min-height:0;overflow-y:auto}
 }
+
+/* Count-Up V123 — écran mobile en défilement naturel, saisie toujours accessible */
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#game.countup-layout:not(.hidden)){height:auto!important;min-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important}
+ .app:has(#game.countup-layout:not(.hidden)){display:block!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;padding:6px 10px max(24px,env(safe-area-inset-bottom))!important}
+ #game.countup-layout:not(.hidden){display:flex!important;flex-direction:column!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;gap:9px!important}
+ #game.countup-layout .gamebar{flex:0 0 auto!important;flex-wrap:wrap!important}
+ #game.countup-layout #gameBoard{display:block!important;flex:0 0 auto!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;margin:0!important}
+ #game.countup-layout .countup-board{padding:10px!important;gap:11px!important;overflow:visible!important}
+ #game.countup-layout .countup-focus{padding:12px 8px!important}
+ #game.countup-layout .countup-focus strong{font-size:27px!important}
+ #game.countup-layout .countup-table-wrap{max-height:34dvh!important;min-height:145px!important;overflow:auto!important;-webkit-overflow-scrolling:touch}
+ #game.countup-layout .countup-table th,#game.countup-layout .countup-table td{min-width:68px!important;padding:10px 7px!important;font-size:12px!important}
+ #game.countup-layout .countup-table th:first-child{min-width:88px!important}
+ #game.countup-layout .countup-table td.total{font-size:19px!important}
+ #game.countup-layout .countup-cell-score{font-size:16px!important}
+ #game.countup-layout .countup-dart{font-size:10px!important}
+ #game.countup-layout .countup-legend span{font-size:11px!important;padding:9px!important}
+ #game.countup-layout .entry-panel{display:flex!important;flex:0 0 auto!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;padding:10px!important;gap:8px!important;margin:0!important}
+ #game.countup-layout .entry-panel .multiplier{gap:7px!important;margin:4px 0!important}
+ #game.countup-layout .entry-panel .multiplier button{min-height:52px!important;font-size:15px!important}
+ #game.countup-layout .entry-panel .keypad{gap:6px!important}
+ #game.countup-layout .entry-panel .keypad button{min-height:54px!important;font-size:17px!important;border-radius:10px!important}
+ #game.countup-layout .entry-panel .entry-slots{gap:6px!important;margin:5px 0!important}
+ #game.countup-layout .entry-panel .entry-slot{min-height:42px!important;padding:9px 3px!important;font-size:12px!important}
+ #game.countup-layout .entry-panel>.row{font-size:13px!important;margin:4px 0!important}
+ #game.countup-layout .entry-panel .actions{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+ #game.countup-layout .entry-panel .actions #submitVisit{min-height:58px!important;font-size:17px!important}
+ #game.countup-layout .entry-panel .actions .btn{min-height:46px!important;font-size:12px!important}
+ #game.countup-layout .entry-panel .turn-status{margin-top:5px!important;padding-top:9px!important;font-size:12px!important}
+ #game.countup-layout .entry-panel #entryHelp,#game.countup-layout .entry-panel #modeHint{display:block!important;font-size:12px!important;line-height:1.4!important}
+ #game.countup-layout > .panel:last-child{display:none!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
