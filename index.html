@@ -729,7 +729,19 @@ let board='<div class="clock-board"><div class="clock-focus"><div class="clock-k
 for(let n=1;n<=20;n++){const passed=current().target>n,isActive=current().target===n;board+='<span class="'+(passed?'passed':isActive?'current':'')+'">'+(passed?'✓':n)+'</span>'}
 board+='<span class="clock-bull '+(target>20?'current':'')+'">'+(target>21?'✓':'BULL')+'</span></div></div></div><div class="clock-ranking"><div class="clock-ranking-title">CHRONOS INDIVIDUELS • TEMPS DE JEU</div>'+ranked.map((x,pos)=>'<div class="clock-player '+(x.i===state.idx?'active':'')+'"><div class="clock-rank">'+(pos+1)+'</div><div class="clock-player-info"><b>'+esc(x.p.name)+'</b><small>'+(x.p.target>21?'PARCOURS TERMINÉ':(x.p.target-1)+'/21 cibles • '+(x.i===state.idx?'À TOI DE JOUER':'en attente'))+'</small></div><strong class="clock-time" data-clock-player="'+x.i+'">'+clockTime(x.time)+'</strong></div>').join('')+'</div></div>';
 $('#gameBoard').className='';$('#gameBoard').style.display='none';$('#gameBoard').innerHTML=board;const clockWrap=$('#gameBoard .clock-board'),clockFocus=$('#gameBoard .clock-focus'),clockRanking=$('#gameBoard .clock-ranking'),clockEntry=$('#game .entry-panel'),clockBoard=$('#gameBoard');$('#game').classList.add('clock-layout');if(clockFocus&&clockBoard)clockBoard.before(clockFocus);if(clockRanking&&clockEntry)clockEntry.after(clockRanking);if(clockWrap)clockWrap.remove();
-}else if(mode==='cricket'){
+}else if(mode==='baseball'){
+const target=Math.min(9,Math.max(1,state.round));
+const active=current();
+let board='<div class="baseball-board"><div class="baseball-top"><div class="baseball-brand"><strong>TRIPLE<br>IMPACT</strong><span>★★★</span></div><div class="baseball-heading"><b>BASEBALL</b><small>9 manches • Simple = 1 pt • Double = 2 pts • Triple = 3 pts</small></div><div class="baseball-sound">♫ Sons '+(gameSoundsEnabled?'ON':'OFF')+'</div></div>';
+board+='<div class="baseball-focus"><div><small>MANCHE</small><strong><em>'+target+'</em> / 9</strong></div><div class="baseball-ball" aria-hidden="true">⚾</div><div><small>JOUEUR ACTIF</small><strong>'+esc(active.name)+'</strong></div></div>';
+board+='<div class="baseball-objective">Objectif : toucher le numéro de la manche (ici : <b>'+target+'</b>)</div>';
+board+='<div class="baseball-zones"><div class="single"><b>Simple (S'+target+')</b><strong>+1 point</strong></div><div class="double"><b>Double (D'+target+')</b><strong>+2 points</strong></div><div class="triple"><b>Triple (T'+target+')</b><strong>+3 points</strong></div></div>';
+board+='<div class="baseball-table-wrap"><table class="baseball-table"><thead><tr><th>Joueur</th>'+Array.from({length:9},(_,i)=>'<th>'+(i+1)+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+state.players.map((p,i)=>'<tr class="'+(i===state.idx?'active':'')+'"><th>'+esc(p.name)+(i===state.idx?'<small>● ACTIF</small>':'')+'</th>'+Array.from({length:9},(_,n)=>'<td>'+(p.innings&&p.innings[n]!==undefined?p.innings[n]:'—')+'</td>').join('')+'<td class="total">'+p.score+'</td></tr>').join('')+'</tbody></table></div>';
+board+='<div class="baseball-progress"><b>MANCHE '+target+' / 9</b><div>'+Array.from({length:9},(_,i)=>'<i class="'+(i<target?'done':'')+'"></i>').join('')+'</div><span>⚾</span></div></div>';
+$('#gameBoard').className='';
+$('#gameBoard').style.display='';
+$('#gameBoard').innerHTML=board;
+else if(mode==='cricket'){
 const targets=[20,19,18,17,16,15,25];
 let html='<div class="cricket-wrap" id="cricketWrap"><div class="cricket-table" style="--players:'+state.players.length+'"><div class="cricket-cell cricket-target cricket-head">CIBLE</div>';
 state.players.forEach((p,i)=>{html+='<div class="cricket-cell cricket-head '+(i===state.idx?'cricket-active':'')+'" data-player-col="'+i+'"><span class="cricket-player-name"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden>'+esc(p.name)+'</span><strong class="cricket-player-score">'+p.score+'</strong>'+(i===state.idx?'<span class="cricket-turn">● À TOI DE JOUER</span>':'')+'</div>'});
