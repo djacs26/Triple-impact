@@ -1256,11 +1256,10 @@ function showPlayerPresentation(names,autoStart=false){
   $('#gameSubtitle').textContent=state.players.map(p=>p.name).join(' • ');
   renderGame();
   choice.remove();
-  const status=$('#registeredPlayerPickerStatus');if(status)status.textContent=name+' a été ajouté à la fin de l’ordre de passage.';
+  overlay.remove();
+  notice(name+' a été ajouté à la fin de l’ordre de passage.');
   await preparePlayerSounds([name]);
   if(state&&!state.done)showPlayerPresentation([name]);
-  if(!overlay.isConnected)return;
-  if(!overlay.querySelector('[data-add-registered-player]')){const empty=document.createElement('p');empty.className='muted';empty.textContent='Tous les joueurs enregistrés participent maintenant à cette partie.';list.appendChild(empty)}
  });
  document.body.appendChild(overlay);
 }
