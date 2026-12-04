@@ -1156,6 +1156,63 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
 #game.shanghai-layout .shanghai-progress span.done{border-color:#8a303b;color:#ff9da5;background:#2c171d}
 #game.shanghai-layout .shanghai-progress span.current{border-color:#ffe500;color:#171717;background:#ffe500}
 @media(max-width:390px){#game.shanghai-layout .shanghai-board{padding:8px;gap:9px}#game.shanghai-layout .shanghai-table{min-width:700px}#game.shanghai-layout .shanghai-table th,#game.shanghai-layout .shanghai-table td{padding:7px 2px}#game.shanghai-layout .shanghai-focus{padding:8px 5px}#game.shanghai-layout .shanghai-hit-buttons{gap:4px}#game.shanghai-layout .shanghai-hit-buttons button{min-height:58px;padding:6px 1px}#game.shanghai-layout .shanghai-entry{padding:7px}#game.shanghai-layout .shanghai-actions button{min-height:51px}}
+
+/* Studio Audio — mise en page mobile compacte et sans débordement */
+.music-tab-panel[data-music-panel="cutter"]{
+  width:100%;max-width:100%;min-width:0;overflow:hidden;
+  padding:clamp(12px,3.5vw,20px);
+}
+.music-tab-panel[data-music-panel="cutter"] *,
+.music-preview-dock *{box-sizing:border-box;min-width:0}
+.music-tab-panel[data-music-panel="cutter"] h4{font-size:clamp(18px,4.5vw,22px);margin:2px 0 8px}
+.music-tab-panel[data-music-panel="cutter"]>.muted{font-size:13px;line-height:1.5;margin:0 0 16px}
+.music-tab-panel[data-music-panel="cutter"] label{
+  display:flex;flex-direction:column;gap:7px;width:100%;min-width:0;
+  margin:10px 0;color:#dce7ef;font-size:14px;font-weight:650;
+}
+.music-tab-panel[data-music-panel="cutter"] input,
+.music-tab-panel[data-music-panel="cutter"] select{
+  display:block;width:100%;max-width:100%;min-width:0;height:46px;
+  padding:10px 12px;border:1px solid #40576a;border-radius:11px;
+  background:#0b141d;color:#f3f7fb;font:inherit;font-size:15px;
+}
+.music-tab-panel[data-music-panel="cutter"] .music-cutter-fields{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;margin:12px 0!important;width:100%;
+}
+.music-tab-panel[data-music-panel="cutter"] .music-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-top:14px!important;
+}
+.music-tab-panel[data-music-panel="cutter"] .music-actions .btn{
+  width:100%;min-width:0;min-height:48px;padding:10px 9px;
+  white-space:normal;line-height:1.25;font-size:13px;
+}
+.music-tab-panel[data-music-panel="cutter"] #musicCutterStatus{
+  display:block;margin:12px 0 2px;font-size:12px;line-height:1.45;
+}
+.music-preview-dock{
+  position:relative!important;bottom:auto!important;z-index:1!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:8px 12px;width:100%;max-width:100%;
+  margin:12px 0 4px!important;padding:10px 12px!important;
+  border-radius:12px!important;box-shadow:none!important;
+}
+.music-preview-dock>div:first-child{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:9px;min-width:0}
+.music-preview-dock strong{font-size:13px!important;flex:0 0 auto}
+.music-preview-dock small{font-size:11px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.music-preview-dock>div:nth-child(2){grid-column:1/-1;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;width:100%!important}
+.music-preview-dock input[type="range"]{width:100%;min-width:0;height:24px;margin:0}
+.music-preview-dock .btn{grid-column:2;justify-self:end;min-height:34px;padding:7px 10px;font-size:11px}
+@media(max-width:560px){
+  .music-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .music-tab{padding:11px 6px;font-size:12px}
+  .music-tab-panel[data-music-panel="cutter"]{padding:12px}
+  .music-tab-panel[data-music-panel="cutter"] .music-cutter-fields{grid-template-columns:1fr!important}
+  .music-tab-panel[data-music-panel="cutter"] .music-actions{grid-template-columns:1fr}
+  .music-tab-panel[data-music-panel="cutter"] .music-actions .btn{min-height:46px;font-size:14px}
+  .music-preview-dock{margin-top:10px!important;padding:9px 10px!important}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
