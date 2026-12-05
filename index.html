@@ -1620,12 +1620,14 @@ async function preparePlayerPhoto(file){
 
 let playerPhotoStudioState=null;
 async function createMemorySafePhotoBitmap(file){
-  let bitmap=await createImageBitmap(file,{resizeWidth:1024,resizeQuality:'medium'});
-  if(bitmap.height>1024){
-    const reduced=await createImageBitmap(bitmap,{resizeHeight:1024,resizeQuality:'medium'});
-    bitmap.close&&bitmap.close();bitmap=reduced;
-  }
-  return bitmap;
+  // Demander au décodeur Android de réduire l'image dès son ouverture,
+  // avant de créer un bitmap pleine résolution en mémoire.
+  return await createImageBitmap(file,{
+    resizeWidth:720,
+    resizeHeight:720,
+    resizeMode:'contain',
+    resizeQuality:'low'
+  });
 }
 function openPlayerPhotoStudio(name,index,file){
   if(!file||!file.type.startsWith('image/'))throw new Error('Choisis une image valide.');
