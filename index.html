@@ -1550,8 +1550,8 @@ function openPlayerPhotoDB(){
   if(!('indexedDB' in window))return Promise.reject(new Error('Stockage photo indisponible sur ce navigateur.'));
   if(playerPhotoDBPromise)return playerPhotoDBPromise;
   playerPhotoDBPromise=new Promise((resolve,reject)=>{
-    const request=indexedDB.open('triple_impact_profiles',3);
-    request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos');if(!db.objectStoreNames.contains('sounds'))db.createObjectStore('sounds');if(!db.objectStoreNames.contains('music'))db.createObjectStore('music')};
+    const request=indexedDB.open('triple_impact_profiles',4);
+    request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos');if(!db.objectStoreNames.contains('photoOriginals'))db.createObjectStore('photoOriginals');if(!db.objectStoreNames.contains('sounds'))db.createObjectStore('sounds');if(!db.objectStoreNames.contains('music'))db.createObjectStore('music')};
     request.onsuccess=()=>resolve(request.result);
     request.onerror=()=>reject(request.error||new Error('Impossible d’ouvrir le stockage des photos.'));
   });
@@ -1570,7 +1570,7 @@ async function savePlayerPhoto(name,blob){
 async function deletePlayerPhoto(name){
   invalidateGamePlayerPhoto(name);
   const db=await openPlayerPhotoDB();
-  return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readwrite');tx.objectStore('photos').delete(playerPhotoKey(name));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Suppression interrompue.'))});
+  return new Promise((resolve,reject)=>{const tx=db.transaction(['photos','photoOriginals'],'readwrite');tx.objectStore('photos').delete(playerPhotoKey(name));tx.objectStore('photoOriginals').delete(playerPhotoKey(name));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Suppression interrompue.'))});
 }
 async function renamePlayerPhoto(oldName,newName){
   const oldKey=playerPhotoKey(oldName),newKey=playerPhotoKey(newName);
@@ -1585,8 +1585,8 @@ async function renamePlayerAssets(oldName,newName){
   invalidateGamePlayerPhoto(oldName);invalidateGamePlayerPhoto(newName);
   const db=await openPlayerPhotoDB();
   await new Promise((resolve,reject)=>{
-    const tx=db.transaction(['photos','sounds'],'readwrite'),photos=tx.objectStore('photos'),sounds=tx.objectStore('sounds');
-    const photoReq=photos.get(oldKey);photoReq.onsuccess=()=>{if(photoReq.result){photos.put(photoReq.result,newKey);photos.delete(oldKey)}};
+    const tx=db.transaction(['photos','photoOriginals','sounds'],'readwrite'),photos=tx.objectStore('photos'),originals=tx.objectStore('photoOriginals'),sounds=tx.objectStore('sounds');
+    const photoReq=photos.get(oldKey);photoReq.onsuccess=()=>{if(photoReq.result){photos.put(photoReq.result,newKey);photos.delete(oldKey)}};const originalReq=originals.get(oldKey);originalReq.onsuccess=()=>{if(originalReq.result){originals.put(originalReq.result,newKey);originals.delete(oldKey)}};
     playerSoundEvents.forEach(event=>{const from=playerSoundKey(oldName,event),to=playerSoundKey(newName,event),req=sounds.get(from);req.onsuccess=()=>{if(req.result){sounds.put(req.result,to);sounds.delete(from)}}});
     tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Transfert des fichiers du joueur interrompu.'));
   });
@@ -1596,8 +1596,8 @@ async function deletePlayerAssets(name){
   invalidateGamePlayerPhoto(name);
   const db=await openPlayerPhotoDB();
   await new Promise((resolve,reject)=>{
-    const tx=db.transaction(['photos','sounds'],'readwrite'),photos=tx.objectStore('photos'),sounds=tx.objectStore('sounds');
-    photos.delete(playerPhotoKey(name));playerSoundEvents.forEach(event=>sounds.delete(playerSoundKey(name,event)));
+    const tx=db.transaction(['photos','photoOriginals','sounds'],'readwrite'),photos=tx.objectStore('photos'),originals=tx.objectStore('photoOriginals'),sounds=tx.objectStore('sounds');
+    photos.delete(playerPhotoKey(name));originals.delete(playerPhotoKey(name));playerSoundEvents.forEach(event=>sounds.delete(playerSoundKey(name,event)));
     tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Suppression des fichiers du joueur interrompue.'));
   });
   playerSoundEvents.forEach(event=>clearCachedPlayerSound(name,event));
@@ -1854,6 +1854,26 @@ $('#infoContent').addEventListener('click',async e=>{
   const i=Number(remove.dataset.playerSoundPlayer),name=savedNames[i],event=remove.dataset.playerSoundRemove;
   try{await deletePlayerSound(name,event);clearCachedPlayerSound(name,event);const status=$('[data-player-sound-status="'+event+'-'+i+'"]');if(status)status.textContent='Aucun son sélectionné';const toggle=$('[data-player-sound-enabled="'+event+'"][data-player-sound-player="'+i+'"]');if(toggle){toggle.checked=false;toggle.disabled=true}const test=$('[data-player-sound-test="'+event+'"][data-player-sound-player="'+i+'"]');if(test)test.disabled=true;showPlayerFeedback('Son retiré pour '+name+'.')}
   catch(err){showPlayerFeedback('Impossible de retirer le son : '+(err.message||''))}
+});
+$('#infoContent').addEventListener('input',e=>{
+  const control=e.target.closest('[data-photo-edit]');if(!control||!playerPhotoStudioState)return;
+  const key=control.dataset.photoEdit,value=control.type==='range'?Number(control.value):control.value;
+  playerPhotoStudioState[key]=value;drawPlayerPhotoStudio();
+});
+$('#infoContent').addEventListener('change',e=>{
+  const control=e.target.closest('[data-photo-edit]');if(!control||!playerPhotoStudioState)return;
+  const key=control.dataset.photoEdit,value=control.type==='range'?Number(control.value):control.value;
+  playerPhotoStudioState[key]=value;drawPlayerPhotoStudio();
+});
+$('#infoContent').addEventListener('click',async e=>{
+  if(e.target.closest('[data-photo-studio-cancel]')){closePlayerPhotoStudio();return}
+  if(e.target.closest('[data-photo-studio-save]')){await savePlayerPhotoStudio();return}
+  if(e.target.closest('[data-photo-studio-reset]')){
+    const st=playerPhotoStudioState;if(!st)return;
+    Object.assign(st,{zoom:1,brightness:100,contrast:100,saturation:100,rotation:0,effect:'none'});
+    $('#playerPhotoStudio').querySelectorAll('[data-photo-edit]').forEach(el=>{el.value=String(st[el.dataset.photoEdit])});
+    drawPlayerPhotoStudio();return;
+  }
 });
 $('#infoContent').addEventListener('change',async e=>{
   const eventToggle=e.target.closest('[data-event-music-enabled]');if(eventToggle){save('ti_event_music_enabled_'+eventToggle.dataset.eventMusicEnabled,eventToggle.checked);showPlayerFeedback(eventToggle.checked?'Musique événementielle activée.':'Musique événementielle désactivée.');return}
