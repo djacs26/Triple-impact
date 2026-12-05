@@ -1260,6 +1260,13 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
 .studio-range-values{display:flex;justify-content:space-between;gap:8px;margin:4px 0 7px;font-size:12px;color:var(--muted)}
 .studio-range-values strong{color:#f3f7fb;font-variant-numeric:tabular-nums}
 
+
+.player-photo-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.player-photo-actions label{flex:1 1 145px}
+.photo-studio-backdrop{position:fixed;inset:0;z-index:10050;background:#05090deF;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.photo-studio{width:min(100%,560px);max-height:96dvh;overflow:auto;background:#111b24;border:1px solid #53697a;border-radius:18px;padding:14px;color:#f4f7fa;box-shadow:0 20px 70px #000b}
+.photo-studio h2{margin:0 0 5px;color:#c8ff43;font-size:19px}.photo-studio-preview{display:block;width:min(100%,420px);aspect-ratio:1;margin:12px auto;border-radius:14px;background:#071018;object-fit:contain;border:1px solid #3a5262}
+.photo-studio-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.photo-studio-control{display:grid;gap:5px;font-size:12px;color:#c8d4df}.photo-studio-control input,.photo-studio-control select{width:100%;min-width:0}.photo-studio-control input[type=range]{accent-color:#c8ff43}.photo-studio-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.photo-studio-actions button{flex:1 1 120px;min-height:42px}
+@media(max-width:420px){.photo-studio-controls{grid-template-columns:1fr}.photo-studio{padding:10px}.photo-studio-preview{width:100%}}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
@@ -1606,6 +1613,54 @@ async function preparePlayerPhoto(file){
   ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close&&bitmap.close();
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Compression de la photo impossible.')),'image/jpeg',0.82));
 }
+
+let playerPhotoStudioState=null;
+function openPlayerPhotoStudio(name,index,file){
+  if(!file||!file.type.startsWith('image/'))throw new Error('Choisis une image valide.');
+  if(file.size>20*1024*1024)throw new Error('Image trop volumineuse (20 Mo maximum).');
+  createImageBitmap(file).then(bitmap=>{
+    closePlayerPhotoStudio();
+    const host=$('#infoContent');if(!host){bitmap.close&&bitmap.close();return}
+    playerPhotoStudioState={name,index,file,bitmap,zoom:1,brightness:100,contrast:100,saturation:100,rotation:0,effect:'none'};
+    const modal=document.createElement('div');modal.className='photo-studio-backdrop';modal.id='playerPhotoStudio';
+    modal.innerHTML='<section class="photo-studio" role="dialog" aria-modal="true" aria-label="Studio Photo"><h2>Studio Photo — '+esc(name)+'</h2><p class="muted">Recadre, règle l’image et ajoute un effet. L’original sera conservé.</p><canvas id="playerPhotoStudioCanvas" class="photo-studio-preview" width="520" height="520"></canvas><div class="photo-studio-controls"><label class="photo-studio-control">Zoom <input type="range" min="1" max="2.5" step=".05" value="1" data-photo-edit="zoom"></label><label class="photo-studio-control">Luminosité <input type="range" min="50" max="160" value="100" data-photo-edit="brightness"></label><label class="photo-studio-control">Contraste <input type="range" min="50" max="180" value="100" data-photo-edit="contrast"></label><label class="photo-studio-control">Couleurs <input type="range" min="0" max="180" value="100" data-photo-edit="saturation"></label><label class="photo-studio-control">Rotation <select data-photo-edit="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label><label class="photo-studio-control">Effet visuel <select data-photo-edit="effect"><option value="none">Aucun</option><option value="glow">Halo lumineux</option><option value="fire">Flammes</option><option value="lightning">Éclairs</option><option value="comic">BD / cartoon</option><option value="crown">Couronne</option><option value="glasses">Lunettes</option></select></label></div><div class="photo-studio-actions"><button type="button" class="btn secondary" data-photo-studio-reset>Réinitialiser</button><button type="button" class="btn secondary" data-photo-studio-cancel>Annuler</button><button type="button" class="btn" data-photo-studio-save>Enregistrer la photo</button></div></section>';
+    host.appendChild(modal);drawPlayerPhotoStudio();
+  }).catch(()=>showPlayerFeedback('Cette photo ne peut pas être ouverte sur ce téléphone.'));
+}
+function closePlayerPhotoStudio(){
+  const modal=$('#playerPhotoStudio');if(modal)modal.remove();
+  if(playerPhotoStudioState?.bitmap?.close)playerPhotoStudioState.bitmap.close();
+  playerPhotoStudioState=null;
+}
+function drawPlayerPhotoStudio(){
+  const st=playerPhotoStudioState,canvas=$('#playerPhotoStudioCanvas');if(!st||!canvas)return;
+  const ctx=canvas.getContext('2d');if(!ctx)return;
+  const size=canvas.width,bitmap=st.bitmap,rot=(st.rotation||0)*Math.PI/180;
+  ctx.clearRect(0,0,size,size);ctx.fillStyle='#08121b';ctx.fillRect(0,0,size,size);
+  ctx.save();ctx.translate(size/2,size/2);ctx.rotate(rot);
+  const rotatedW=(st.rotation%180===0)?bitmap.width:bitmap.height,rotatedH=(st.rotation%180===0)?bitmap.height:bitmap.width;
+  const scale=Math.max(size/rotatedW,size/rotatedH)*(st.zoom||1);
+  ctx.filter='brightness('+st.brightness+'%) contrast('+st.contrast+'%) saturate('+st.saturation+'%)';
+  ctx.drawImage(bitmap,-bitmap.width*scale/2,-bitmap.height*scale/2,bitmap.width*scale,bitmap.height*scale);ctx.filter='none';ctx.restore();
+  if(st.effect==='glow'){ctx.save();ctx.strokeStyle='#bfff45';ctx.lineWidth=13;ctx.shadowColor='#bfff45';ctx.shadowBlur=28;ctx.strokeRect(12,12,size-24,size-24);ctx.restore()}
+  if(st.effect==='fire'){ctx.font='62px sans-serif';ctx.textAlign='left';ctx.fillText('🔥',12,size-18);ctx.textAlign='right';ctx.fillText('🔥',size-12,size-18)}
+  if(st.effect==='lightning'){ctx.font='76px sans-serif';ctx.textAlign='left';ctx.fillText('⚡',8,82);ctx.textAlign='right';ctx.fillText('⚡',size-8,82)}
+  if(st.effect==='crown'){ctx.font='100px sans-serif';ctx.textAlign='center';ctx.fillText('👑',size/2,112)}
+  if(st.effect==='glasses'){ctx.save();ctx.strokeStyle='#101820';ctx.lineWidth=11;ctx.beginPath();ctx.arc(size*.36,size*.43,43,0,Math.PI*2);ctx.arc(size*.64,size*.43,43,0,Math.PI*2);ctx.moveTo(size*.44,size*.43);ctx.lineTo(size*.56,size*.43);ctx.stroke();ctx.restore()}
+  if(st.effect==='comic'){ctx.save();ctx.strokeStyle='#ffe45c';ctx.lineWidth=5;for(let k=0;k<24;k++){const a=k*Math.PI/12;ctx.beginPath();ctx.moveTo(size/2+Math.cos(a)*size*.43,size/2+Math.sin(a)*size*.43);ctx.lineTo(size/2+Math.cos(a)*size*.49,size/2+Math.sin(a)*size*.49);ctx.stroke()}ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.strokeRect(8,8,size-16,size-16);ctx.restore()}
+}
+async function savePlayerPhotoStudio(){
+  const st=playerPhotoStudioState,canvas=$('#playerPhotoStudioCanvas');if(!st||!canvas)return;
+  const button=$('[data-photo-studio-save]');if(button){button.disabled=true;button.textContent='Enregistrement…'}
+  try{
+    const edited=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Impossible de préparer la photo.')),'image/jpeg',.9));
+    const original=await preparePlayerPhoto(st.file);
+    await savePlayerPhoto(st.name,edited);
+    const db=await openPlayerPhotoDB();
+    await new Promise((resolve,reject)=>{const tx=db.transaction('photoOriginals','readwrite');tx.objectStore('photoOriginals').put(original,playerPhotoKey(st.name));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Sauvegarde de l’original impossible.'))});
+    const name=st.name;closePlayerPhotoStudio();renderPlayers();showPlayerFeedback('Portrait modifié et enregistré pour '+name+'. L’original est conservé.');
+  }catch(err){if(button){button.disabled=false;button.textContent='Enregistrer la photo'}showPlayerFeedback(err.message||'Enregistrement de la photo impossible.')}
+}
 function showPlayerFeedback(message){const el=$('#playerFeedback');if(el)el.textContent=message}
 
 function renderSoundLibrary(){
@@ -1760,8 +1815,8 @@ $('#infoContent').addEventListener('click',async e=>{
 
 function renderPlayers(){
   playerPhotoUrls.forEach(url=>URL.revokeObjectURL(url));playerPhotoUrls=[];
-  const rows=savedNames.map((name,i)=>'<div class="player" data-player-row="'+i+'"><img class="player-photo player-photo-empty" alt="Photo de '+esc(name)+'" data-player-photo-preview="'+i+'" src=""><input aria-label="Nom du joueur" maxlength="24" value="'+esc(name)+'" data-player-edit="'+i+'"><label class="photo-upload">Ajouter / changer la photo<input type="file" accept="image/*" data-player-photo="'+i+'"></label><button class="btn secondary smallbtn" data-player-photo-remove="'+i+'" hidden>Retirer la photo</button><button class="btn secondary smallbtn" data-player-save="'+i+'">Enregistrer</button><button class="btn danger smallbtn" data-player-delete="'+i+'">Supprimer</button></div>').join('');
-  info('Gestion des joueurs','<p class="rules">Crée et gère les joueurs enregistrés sur cet appareil. Ajoute une photo depuis la galerie ; elle reste associée au joueur sur cet appareil. Les anciens résultats et statistiques sont conservés.</p><div class="row"><div class="field"><label for="newPlayerName">Nom ou surnom</label><input id="newPlayerName" maxlength="24" placeholder="Ex. Alex"></div><button class="btn" id="createPlayer">+ Créer le joueur</button></div><div class="player-list" id="savedPlayerList">'+(rows||'<p class="muted">Aucun joueur enregistré pour le moment.</p>')+'</div>'+(savedNames.length?'<button class="btn danger smallbtn" id="clearAllPlayers">Effacer tous les joueurs</button>':'')+'<p class="muted" id="playerFeedback" aria-live="polite"></p>');
+  const rows=savedNames.map((name,i)=>'<div class="player" data-player-row="'+i+'"><img class="player-photo player-photo-empty" alt="Photo de '+esc(name)+'" data-player-photo-preview="'+i+'" src=""><input aria-label="Nom du joueur" maxlength="24" value="'+esc(name)+'" data-player-edit="'+i+'"><div class="player-photo-actions"><label class="photo-upload">📷 Prendre une photo<input type="file" accept="image/*" capture="user" data-player-photo-source="'+i+'" data-photo-source="camera"></label><label class="photo-upload">🖼️ Galerie<input type="file" accept="image/*" data-player-photo-source="'+i+'" data-photo-source="gallery"></label></div><button class="btn secondary smallbtn" data-player-photo-remove="'+i+'" hidden>Retirer la photo</button><button class="btn secondary smallbtn" data-player-save="'+i+'">Enregistrer</button><button class="btn danger smallbtn" data-player-delete="'+i+'">Supprimer</button></div>').join('');
+  info('Gestion des joueurs','<p class="rules">Crée et gère les joueurs enregistrés sur cet appareil. Prends une photo directement ou importe-la depuis la galerie, puis recadre-la et ajoute des effets dans le Studio Photo. Les photos restent associées au joueur sur cet appareil. Les anciens résultats et statistiques sont conservés.</p><div class="row"><div class="field"><label for="newPlayerName">Nom ou surnom</label><input id="newPlayerName" maxlength="24" placeholder="Ex. Alex"></div><button class="btn" id="createPlayer">+ Créer le joueur</button></div><div class="player-list" id="savedPlayerList">'+(rows||'<p class="muted">Aucun joueur enregistré pour le moment.</p>')+'</div>'+(savedNames.length?'<button class="btn danger smallbtn" id="clearAllPlayers">Effacer tous les joueurs</button>':'')+'<p class="muted" id="playerFeedback" aria-live="polite"></p>');
   savedNames.forEach(async(name,i)=>{
     try{for(const event of playerSoundEvents){try{const record=await getPlayerSound(name,event),status=$('[data-player-sound-status="'+event+'-'+i+'"]');if(record&&status){status.textContent=record.filename||'Son enregistré';const toggle=$('[data-player-sound-enabled="'+event+'"][data-player-sound-player="'+i+'"]');if(toggle){toggle.disabled=false;toggle.checked=record.enabled!==false}}}catch(err){}}
     const blob=await getPlayerPhoto(name),img=$('[data-player-photo-preview="'+i+'"]');if(blob&&img&&img.isConnected){const url=URL.createObjectURL(blob);playerPhotoUrls.push(url);img.src=url;img.classList.remove('player-photo-empty');const removeBtn=$('[data-player-photo-remove="'+i+'"]');if(removeBtn)removeBtn.hidden=false}}
@@ -1802,11 +1857,11 @@ $('#infoContent').addEventListener('click',async e=>{
 });
 $('#infoContent').addEventListener('change',async e=>{
   const eventToggle=e.target.closest('[data-event-music-enabled]');if(eventToggle){save('ti_event_music_enabled_'+eventToggle.dataset.eventMusicEnabled,eventToggle.checked);showPlayerFeedback(eventToggle.checked?'Musique événementielle activée.':'Musique événementielle désactivée.');return}
-  const picker=e.target.closest('[data-player-photo]');
+  const picker=e.target.closest('[data-player-photo-source]');
   if(!picker||!picker.files||!picker.files[0])return;
-  const i=Number(picker.dataset.playerPhoto),name=savedNames[i],file=picker.files[0];
-  try{const blob=await preparePlayerPhoto(file);await savePlayerPhoto(name,blob);renderPlayers();showPlayerFeedback('Photo enregistrée pour '+name+'.')}
-  catch(err){showPlayerFeedback(err.message||'Impossible d’enregistrer cette photo.')}
+  const i=Number(picker.dataset.playerPhotoSource),name=savedNames[i],file=picker.files[0];
+  try{openPlayerPhotoStudio(name,i,file)}
+  catch(err){showPlayerFeedback(err.message||'Impossible d’ouvrir le Studio Photo.')}
   picker.value='';
 });
 $('#infoContent').addEventListener('click',async e=>{
