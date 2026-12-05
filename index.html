@@ -1562,6 +1562,10 @@ async function getPlayerPhoto(name){
   const db=await openPlayerPhotoDB();
   return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readonly'),req=tx.objectStore('photos').get(playerPhotoKey(name));req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});
 }
+async function getPlayerPhotoOriginal(name){
+  const db=await openPlayerPhotoDB();
+  return new Promise((resolve,reject)=>{const tx=db.transaction('photoOriginals','readonly'),req=tx.objectStore('photoOriginals').get(playerPhotoKey(name));req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});
+}
 async function savePlayerPhoto(name,blob){
   invalidateGamePlayerPhoto(name);
   const db=await openPlayerPhotoDB();
@@ -1654,7 +1658,7 @@ async function savePlayerPhotoStudio(){
   const button=$('[data-photo-studio-save]');if(button){button.disabled=true;button.textContent='Enregistrement…'}
   try{
     const edited=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Impossible de préparer la photo.')),'image/jpeg',.9));
-    const original=await preparePlayerPhoto(st.file);
+    const original=st.file;
     await savePlayerPhoto(st.name,edited);
     const db=await openPlayerPhotoDB();
     await new Promise((resolve,reject)=>{const tx=db.transaction('photoOriginals','readwrite');tx.objectStore('photoOriginals').put(original,playerPhotoKey(st.name));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Sauvegarde de l’original impossible.'))});
@@ -1815,11 +1819,11 @@ $('#infoContent').addEventListener('click',async e=>{
 
 function renderPlayers(){
   playerPhotoUrls.forEach(url=>URL.revokeObjectURL(url));playerPhotoUrls=[];
-  const rows=savedNames.map((name,i)=>'<div class="player" data-player-row="'+i+'"><img class="player-photo player-photo-empty" alt="Photo de '+esc(name)+'" data-player-photo-preview="'+i+'" src=""><input aria-label="Nom du joueur" maxlength="24" value="'+esc(name)+'" data-player-edit="'+i+'"><div class="player-photo-actions"><label class="photo-upload">📷 Prendre une photo<input type="file" accept="image/*" capture="user" data-player-photo-source="'+i+'" data-photo-source="camera"></label><label class="photo-upload">🖼️ Galerie<input type="file" accept="image/*" data-player-photo-source="'+i+'" data-photo-source="gallery"></label></div><button class="btn secondary smallbtn" data-player-photo-remove="'+i+'" hidden>Retirer la photo</button><button class="btn secondary smallbtn" data-player-save="'+i+'">Enregistrer</button><button class="btn danger smallbtn" data-player-delete="'+i+'">Supprimer</button></div>').join('');
+  const rows=savedNames.map((name,i)=>'<div class="player" data-player-row="'+i+'"><img class="player-photo player-photo-empty" alt="Photo de '+esc(name)+'" data-player-photo-preview="'+i+'" src=""><input aria-label="Nom du joueur" maxlength="24" value="'+esc(name)+'" data-player-edit="'+i+'"><div class="player-photo-actions"><label class="photo-upload">📷 Prendre une photo<input type="file" accept="image/*" capture="user" data-player-photo-source="'+i+'" data-photo-source="camera"></label><label class="photo-upload">🖼️ Galerie<input type="file" accept="image/*" data-player-photo-source="'+i+'" data-photo-source="gallery"></label></div><button class="btn secondary smallbtn" data-player-photo-edit="'+i+'" hidden>Modifier / effets</button><button class="btn secondary smallbtn" data-player-photo-remove="'+i+'" hidden>Retirer la photo</button><button class="btn secondary smallbtn" data-player-save="'+i+'">Enregistrer</button><button class="btn danger smallbtn" data-player-delete="'+i+'">Supprimer</button></div>').join('');
   info('Gestion des joueurs','<p class="rules">Crée et gère les joueurs enregistrés sur cet appareil. Prends une photo directement ou importe-la depuis la galerie, puis recadre-la et ajoute des effets dans le Studio Photo. Les photos restent associées au joueur sur cet appareil. Les anciens résultats et statistiques sont conservés.</p><div class="row"><div class="field"><label for="newPlayerName">Nom ou surnom</label><input id="newPlayerName" maxlength="24" placeholder="Ex. Alex"></div><button class="btn" id="createPlayer">+ Créer le joueur</button></div><div class="player-list" id="savedPlayerList">'+(rows||'<p class="muted">Aucun joueur enregistré pour le moment.</p>')+'</div>'+(savedNames.length?'<button class="btn danger smallbtn" id="clearAllPlayers">Effacer tous les joueurs</button>':'')+'<p class="muted" id="playerFeedback" aria-live="polite"></p>');
   savedNames.forEach(async(name,i)=>{
     try{for(const event of playerSoundEvents){try{const record=await getPlayerSound(name,event),status=$('[data-player-sound-status="'+event+'-'+i+'"]');if(record&&status){status.textContent=record.filename||'Son enregistré';const toggle=$('[data-player-sound-enabled="'+event+'"][data-player-sound-player="'+i+'"]');if(toggle){toggle.disabled=false;toggle.checked=record.enabled!==false}}}catch(err){}}
-    const blob=await getPlayerPhoto(name),img=$('[data-player-photo-preview="'+i+'"]');if(blob&&img&&img.isConnected){const url=URL.createObjectURL(blob);playerPhotoUrls.push(url);img.src=url;img.classList.remove('player-photo-empty');const removeBtn=$('[data-player-photo-remove="'+i+'"]');if(removeBtn)removeBtn.hidden=false}}
+    const blob=await getPlayerPhoto(name),img=$('[data-player-photo-preview="'+i+'"]');if(blob&&img&&img.isConnected){const url=URL.createObjectURL(blob);playerPhotoUrls.push(url);img.src=url;img.classList.remove('player-photo-empty');const removeBtn=$('[data-player-photo-remove="'+i+'"]'),editBtn=$('[data-player-photo-edit="'+i+'"]');if(removeBtn)removeBtn.hidden=false;if(editBtn)editBtn.hidden=false}}
     catch(err){showPlayerFeedback('Lecture des photos indisponible : '+(err.message||'erreur de stockage.'))}
   });
 }
@@ -1885,6 +1889,7 @@ $('#infoContent').addEventListener('change',async e=>{
   picker.value='';
 });
 $('#infoContent').addEventListener('click',async e=>{
+  const editPhoto=e.target.closest('[data-player-photo-edit]');if(editPhoto){const i=Number(editPhoto.dataset.playerPhotoEdit),name=savedNames[i];try{const blob=await getPlayerPhotoOriginal(name)||await getPlayerPhoto(name);if(!blob){showPlayerFeedback('Aucune photo à modifier.');return}const file=new File([blob],'portrait-'+i+'.jpg',{type:blob.type||'image/jpeg'});openPlayerPhotoStudio(name,i,file)}catch(err){showPlayerFeedback('Impossible d’ouvrir cette photo : '+(err.message||''))}return}
   const create=e.target.closest('#createPlayer');
   if(create){const input=$('#newPlayerName'),name=input.value.trim();if(!name){showPlayerFeedback('Saisis un nom avant de créer le joueur.');return}if(savedNames.length>=20){showPlayerFeedback('La liste est limitée à 20 joueurs.');return}if(savedNames.some(n=>n.toLocaleLowerCase()===name.toLocaleLowerCase())){showPlayerFeedback('Ce joueur existe déjà.');return}savedNames.push(name);save('ti_players',savedNames);renderPlayers();showPlayerFeedback('Joueur créé. Tu peux lui ajouter une photo.');return}
   const saveBtn=e.target.closest('[data-player-save]');
