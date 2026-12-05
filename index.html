@@ -1619,17 +1619,25 @@ async function preparePlayerPhoto(file){
 }
 
 let playerPhotoStudioState=null;
+async function createMemorySafePhotoBitmap(file){
+  let bitmap=await createImageBitmap(file,{resizeWidth:1024,resizeQuality:'medium'});
+  if(bitmap.height>1024){
+    const reduced=await createImageBitmap(bitmap,{resizeHeight:1024,resizeQuality:'medium'});
+    bitmap.close&&bitmap.close();bitmap=reduced;
+  }
+  return bitmap;
+}
 function openPlayerPhotoStudio(name,index,file){
   if(!file||!file.type.startsWith('image/'))throw new Error('Choisis une image valide.');
   if(file.size>20*1024*1024)throw new Error('Image trop volumineuse (20 Mo maximum).');
-  createImageBitmap(file).then(bitmap=>{
-    closePlayerPhotoStudio();
+  closePlayerPhotoStudio();
+  createMemorySafePhotoBitmap(file).then(bitmap=>{
     const host=$('#infoContent');if(!host){bitmap.close&&bitmap.close();return}
     playerPhotoStudioState={name,index,file,bitmap,zoom:1,brightness:100,contrast:100,saturation:100,rotation:0,effect:'none'};
     const modal=document.createElement('div');modal.className='photo-studio-backdrop';modal.id='playerPhotoStudio';
     modal.innerHTML='<section class="photo-studio" role="dialog" aria-modal="true" aria-label="Studio Photo"><h2>Studio Photo — '+esc(name)+'</h2><p class="muted">Recadre, règle l’image et ajoute un effet. L’original sera conservé.</p><canvas id="playerPhotoStudioCanvas" class="photo-studio-preview" width="520" height="520"></canvas><div class="photo-studio-controls"><label class="photo-studio-control">Zoom <input type="range" min="1" max="2.5" step=".05" value="1" data-photo-edit="zoom"></label><label class="photo-studio-control">Luminosité <input type="range" min="50" max="160" value="100" data-photo-edit="brightness"></label><label class="photo-studio-control">Contraste <input type="range" min="50" max="180" value="100" data-photo-edit="contrast"></label><label class="photo-studio-control">Couleurs <input type="range" min="0" max="180" value="100" data-photo-edit="saturation"></label><label class="photo-studio-control">Rotation <select data-photo-edit="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label><label class="photo-studio-control">Effet visuel <select data-photo-edit="effect"><option value="none">Aucun</option><option value="glow">Halo lumineux</option><option value="fire">Flammes</option><option value="lightning">Éclairs</option><option value="comic">BD / cartoon</option><option value="crown">Couronne</option><option value="glasses">Lunettes</option></select></label></div><div class="photo-studio-actions"><button type="button" class="btn secondary" data-photo-studio-reset>Réinitialiser</button><button type="button" class="btn secondary" data-photo-studio-cancel>Annuler</button><button type="button" class="btn" data-photo-studio-save>Enregistrer la photo</button></div></section>';
     host.appendChild(modal);drawPlayerPhotoStudio();
-  }).catch(()=>showPlayerFeedback('Cette photo ne peut pas être ouverte sur ce téléphone.'));
+  }).catch(()=>showPlayerFeedback('Mémoire insuffisante ou photo illisible. Essaie une photo moins volumineuse.'));
 }
 function closePlayerPhotoStudio(){
   const modal=$('#playerPhotoStudio');if(modal)modal.remove();
