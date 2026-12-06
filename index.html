@@ -1991,6 +1991,30 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
   #game.x01-layout>.panel:last-child{display:none!important}
 }
 
+
+/* V225 — Correctif structurel : #home est le main, pas le conteneur du jeu */
+@media screen and (max-width:700px) and (orientation:portrait){
+  .app:has(#game.x01-layout:not(.hidden)){
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;max-width:none!important;height:100dvh!important;
+    min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
+    margin:0!important;padding:3px 6px max(3px,env(safe-area-inset-bottom))!important;gap:0!important;
+  }
+  /* Priorité supérieure à l'ancien sélecteur qui ré-affichait <main id="home"> */
+  .app:has(#game.x01-layout:not(.hidden))>main#home,
+  .app:has(#game.x01-layout:not(.hidden))>#updateStatus,
+  .app:has(#game.x01-layout:not(.hidden))>.top,
+  .app:has(#game.x01-layout:not(.hidden))>.footer{display:none!important}
+  .app:has(#game.x01-layout:not(.hidden))>#game.x01-layout:not(.hidden){
+    display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+    width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+    max-height:none!important;overflow:hidden!important;gap:4px!important;padding:0!important;margin:0!important;
+  }
+  #game.x01-layout>.gamebar{flex:0 0 31px!important;min-height:31px!important}
+  #game.x01-layout>#gameBoard{flex:0 0 clamp(112px,17dvh,154px)!important;height:clamp(112px,17dvh,154px)!important;max-height:clamp(112px,17dvh,154px)!important}
+  #game.x01-layout>.entry-panel{flex:1 1 0!important;min-height:0!important;overflow:hidden!important}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
