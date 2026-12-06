@@ -1529,6 +1529,86 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
   #game>#gameBoard .scorecard{min-height:0!important}
   #game>.entry-panel{position:relative!important;z-index:1!important}
 }
+
+/* V219 — paysage équilibré : score pleine largeur à gauche, saisie agrandie à droite */
+@media screen and (orientation:landscape) and (max-height:1200px){
+  #game:not(.hidden){
+    grid-template-columns:minmax(0,0.72fr) minmax(0,1.28fr)!important;
+    grid-template-rows:30px minmax(0,1fr)!important;
+    column-gap:10px!important;
+    row-gap:6px!important;
+    padding:0!important;
+  }
+  #game>.gamebar{grid-column:1/-1!important;grid-row:1!important;min-height:30px!important}
+  #game>#gameNotice{grid-column:1/-1!important;grid-row:2!important}
+  #game>#gameBoard{
+    grid-column:1!important;grid-row:2!important;
+    display:grid!important;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;
+    align-content:center!important;
+    align-items:stretch!important;
+    justify-items:stretch!important;
+    gap:8px!important;
+    padding:0 2px!important;
+    overflow-y:auto!important;
+  }
+  #game>#gameBoard:has(.scorecard:only-child){grid-template-columns:minmax(0,1fr)!important}
+  #game>#gameBoard .scorecard{
+    width:100%!important;
+    min-width:0!important;
+    min-height:clamp(170px,42vh,300px)!important;
+    padding:clamp(12px,2vw,24px)!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    gap:5px!important;
+  }
+  #game>#gameBoard .scorecard .name{font-size:clamp(13px,1.5vw,19px)!important}
+  #game>#gameBoard .scorecard .game-player-photo{width:clamp(32px,4vw,48px)!important;height:clamp(32px,4vw,48px)!important;flex-basis:clamp(32px,4vw,48px)!important}
+  #game>#gameBoard .scorecard .score{font-size:clamp(48px,6.2vw,88px)!important;line-height:1!important;letter-spacing:-2px!important}
+  #game>#gameBoard .scorecard .meta{font-size:clamp(11px,1.2vw,15px)!important}
+  #game>.entry-panel{
+    grid-column:2!important;grid-row:2!important;
+    width:100%!important;height:100%!important;max-height:100%!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    padding:clamp(8px,1vw,14px)!important;
+    gap:clamp(5px,.8vh,9px)!important;
+  }
+  #game .entry-panel #entryHelp,
+  #game .entry-panel #modeHint{display:none!important}
+  #game .entry-panel .multiplier{gap:7px!important;margin:0 0 3px!important}
+  #game .entry-panel .multiplier button{
+    min-height:clamp(38px,7vh,52px)!important;
+    font-size:clamp(13px,1.4vw,18px)!important;
+  }
+  #game .entry-panel .keypad{gap:clamp(4px,.55vw,8px)!important}
+  #game .entry-panel .keypad button{
+    min-height:clamp(31px,6.2vh,48px)!important;
+    font-size:clamp(13px,1.5vw,18px)!important;
+    border-radius:9px!important;
+  }
+  #game .entry-panel .entry-slots{gap:6px!important;margin:4px 0!important}
+  #game .entry-panel .entry-slot{padding:7px 4px!important;font-size:clamp(10px,1vw,13px)!important}
+  #game .entry-panel>.row{font-size:clamp(11px,1.05vw,14px)!important}
+  #game .entry-panel .actions{gap:6px!important}
+  #game .entry-panel .actions #submitVisit{
+    min-height:clamp(40px,7vh,54px)!important;
+    font-size:clamp(14px,1.5vw,19px)!important;
+  }
+  #game .entry-panel .actions .btn{
+    min-height:clamp(32px,5vh,42px)!important;
+    font-size:clamp(10px,1.1vw,14px)!important;
+  }
+  #game .entry-panel .turn-status{font-size:clamp(10px,1vw,13px)!important}
+  #game>.panel:last-child{display:none!important}
+}
+@media screen and (orientation:landscape) and (max-height:520px){
+  #game:not(.hidden){grid-template-rows:25px minmax(0,1fr)!important}
+  #game>#gameBoard .scorecard{min-height:140px!important}
+  #game>#gameBoard .scorecard .score{font-size:clamp(40px,6vw,65px)!important}
+  #game .entry-panel .multiplier button{min-height:32px!important}
+  #game .entry-panel .keypad button{min-height:26px!important}
+  #game .entry-panel .actions #submitVisit{min-height:34px!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
