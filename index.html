@@ -1260,6 +1260,102 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
 .studio-range-values{display:flex;justify-content:space-between;gap:8px;margin:4px 0 7px;font-size:12px;color:var(--muted)}
 .studio-range-values strong{color:#f3f7fb;font-variant-numeric:tabular-nums}
 
+
+/* V214 — sous-menus Options de partie en flux normal, sans fenêtre flottante */
+.game-options-list{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  justify-content:stretch!important;
+  gap:7px!important;
+  width:100%;
+  padding:10px!important;
+}
+.game-options-list>details,
+.game-options-list>button{width:100%;min-width:0}
+.game-options-list>details>summary{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:42px;
+  white-space:normal!important;
+  text-align:center;
+}
+.orientation-settings-panel,
+.audio-settings-panel{
+  position:static!important;
+  inset:auto!important;
+  display:grid;
+  gap:8px;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0;
+  margin-top:7px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#101b27;
+  box-shadow:none!important;
+}
+.orientation-settings-panel>label:first-child{
+  display:block;
+  margin:0;
+  font-size:12px;
+  color:var(--muted);
+  font-weight:800;
+}
+.orientation-settings-panel .orientation-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  width:100%;
+  margin:0;
+  padding:10px;
+  border-radius:9px;
+  background:#1b2b39;
+  font-size:13px;
+  line-height:1.35;
+}
+.orientation-settings-panel .orientation-toggle input{
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  margin:0;
+}
+.orientation-settings-panel small,
+.audio-settings-panel small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.4;
+}
+.audio-settings-panel label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:2px 0 0;
+  font-size:12px;
+  font-weight:800;
+}
+.audio-settings-panel input[type="range"]{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0 0 5px;
+  accent-color:var(--lime);
+}
+.game-options-list>details[open]{
+  padding-bottom:2px;
+}
+@media(max-width:600px){
+  .game-options-list{padding:8px!important;gap:6px!important}
+  .game-options-list>details>summary,
+  .game-options-list>button{min-height:40px}
+  .orientation-settings-panel,
+  .audio-settings-panel{padding:10px}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
@@ -1278,7 +1374,7 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
 <div class="grid"><button class="tile" id="statsBtn"><div class="ico">STAT</div><b>Statistiques</b><small>Parties, victoires, moyennes et historiques</small></button><button class="tile" id="playersBtn"><div class="ico">TEAM</div><b>Joueurs & équipe</b><small>La Team Grosse Beteu</small></button><button class="tile" id="rulesBtn"><div class="ico">GUIDE</div><b>Règles & aide</b><small>Règlements et variantes clairement séparés</small></button><button class="tile" id="soundsBtn"><div class="ico">♫</div><b>Bibliothèque de sons</b><small>Choisis, testes et actives les sons de chaque joueur</small></button><button class="tile primary" id="studioBtn"><div class="ico">STUDIO</div><b>Studio Audio</b><small>Découper des morceaux et gérer les versions originales et modifiées</small></button></div></main>
 <section id="studio" class="hidden"><div class="gamebar"><div><h2>Studio Audio</h2><small class="muted">Découpe, écoute et organise tes extraits</small></div><button class="btn secondary" id="studioHomeBtn" type="button">← Accueil</button></div><div class="panel" id="studioContent"><p class="muted">Chargement du Studio Audio…</p></div></section>
 <section id="setup" class="hidden"><div class="gamebar"><div><h2 id="setupTitle">Nouvelle partie</h2><small class="muted">Configuration</small></div><button class="btn secondary" id="backHome">← Accueil</button></div><div class="panel"><div id="setupFields"></div><div id="setupNotice" aria-live="polite"></div><div class="section"><h3>Joueurs</h3><small>1 à 20 joueurs</small></div><div id="playerInputs" class="player-list"></div><small class="muted">Appuie sur « + Ajouter » pour choisir un joueur dans ta liste « Joueurs & équipe ». Ajoute-les un par un dans l’ordre souhaité, puis utilise ↑ et ↓ si tu veux modifier cet ordre. Le premier commence.</small><div class="row"><button class="btn secondary" id="addPlayer">+ Ajouter</button><button class="btn" id="startGame">Démarrer la partie →</button></div></div><div id="setupRules" class="panel rules"></div></section>
-<section id="game" class="hidden"><div class="gamebar"><div><h2 id="gameTitle">Partie</h2><small id="gameSubtitle" class="muted"></small></div><details class="game-options" id="gameOptions"><summary class="btn secondary smallbtn">⚙ Options de partie</summary><div class="row game-options-list"><details class="orientation-settings" id="orientationSettings"><summary class="btn secondary smallbtn">▭ Affichage</summary><div class="audio-settings-popover"><label for="landscapeMode">Écran horizontal</label><label class="orientation-toggle"><input id="landscapeMode" type="checkbox"> Forcer le mode paysage</label><small id="orientationStatus">Désactivé : orientation habituelle.</small></div></details><details class="audio-settings" id="audioSettings"><summary class="btn secondary smallbtn">♫ Réglages audio</summary><div class="audio-settings-popover"><label for="commentaryVolume">Commentaires <strong id="commentaryVolumeValue">100 %</strong></label><input id="commentaryVolume" type="range" min="0" max="100" step="5" value="100"><label for="effectsVolume">Effets sonores <strong id="effectsVolumeValue">100 %</strong></label><input id="effectsVolume" type="range" min="0" max="100" step="5" value="100"><label for="musicVolume">Musique <strong id="musicVolumeValue">100 %</strong></label><input id="musicVolume" type="range" min="0" max="100" step="5" value="100"><small>Réglages indépendants, conservés automatiquement.</small></div></details><details class="chance-settings" id="chanceSettings"><summary class="btn secondary smallbtn">Aléatoire <span id="chanceButtonValue">50 %</span></summary><div class="chance-popover"><label for="scoreEventChance">Chance de jouer les effets : <strong id="scoreEventChanceValue">50 %</strong></label><input id="scoreEventChance" type="range" min="0" max="100" step="5" value="50"><div class="chance-scale"><span>0 %</span><span>100 %</span></div><small class="muted">Uniquement 13, 26, 60, 180 et 1 + 1 + 1.</small></div></details><button class="btn secondary smallbtn" id="gameSoundsBtn" type="button" aria-pressed="true">♫ Effets ON</button><button class="btn secondary smallbtn" id="commentaryBtn" type="button" aria-pressed="true">♫ Compteur ON</button><button class="btn secondary smallbtn" id="matchMusicBtn" type="button">♫ Musique</button><button class="btn secondary" id="quitGame">✕ Quitter</button></div></details></div><div id="gameNotice"></div><div id="gameBoard" class="scoregrid"></div><div id="killerPanel" class="killer-panel hidden"></div><div class="panel entry-panel"><button type="button" id="clockStartBtn" class="btn hidden" style="width:100%;min-height:48px;margin:0 0 9px;font-weight:1000">▶ START LE CHRONO</button><p class="muted" id="entryHelp">Choisis Simple, Double ou Triple, puis touche le numéro de la cible. MISS enregistre une fléchette manquée.</p><div class="multiplier" id="multiplier"><button type="button" data-mult="1" class="selected">SIMPLE</button><button type="button" data-mult="2">DOUBLE</button><button type="button" data-mult="3">TRIPLE</button></div><div class="keypad" id="keypad"><button type="button" data-target="1">1</button><button type="button" data-target="2">2</button><button type="button" data-target="3">3</button><button type="button" data-target="4">4</button><button type="button" data-target="5">5</button><button type="button" data-target="6">6</button><button type="button" data-target="7">7</button><button type="button" data-target="8">8</button><button type="button" data-target="9">9</button><button type="button" data-target="10">10</button><button type="button" data-target="11">11</button><button type="button" data-target="12">12</button><button type="button" data-target="13">13</button><button type="button" data-target="14">14</button><button type="button" data-target="15">15</button><button type="button" data-target="16">16</button><button type="button" data-target="17">17</button><button type="button" data-target="18">18</button><button type="button" data-target="19">19</button><button type="button" data-target="20">20</button><button type="button" class="bull" data-target="25">BULL 25 / 50</button><button type="button" class="miss" id="missKey">MISS</button></div><div class="entry-slots" id="entrySlots"><div class="entry-slot">Fléchette 1</div><div class="entry-slot">Fléchette 2</div><div class="entry-slot">Fléchette 3</div></div><div class="dart-selects"><select id="d1" aria-label="Première fléchette"></select><select id="d2" aria-label="Deuxième fléchette"></select><select id="d3" aria-label="Troisième fléchette"></select></div><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Total de la volée : <span id="visitTotal" style="color:var(--lime)">0</span></b><span class="muted" id="dartHint">0 à 3 fléchettes</span></div><div class="actions"><button class="btn" id="submitVisit">Valider la volée</button><button class="btn secondary" id="eraseDart">⌫ Effacer dernière fléchette</button><button class="btn secondary" id="undo">↶ Retour illimité</button><button class="btn danger" id="bustBtn">BUST</button></div><p class="rules" id="modeHint"></p><div class="row turn-status" style="justify-content:space-between"><b id="turnLabel">Au tour de…</b><span class="badge" id="roundLabel">VOLÉE 1</span></div></div><div class="panel"><div class="section" style="margin-top:0"><h3>Historique</h3><small>Dernières actions</small></div><div class="history" id="history"></div></div></section>
+<section id="game" class="hidden"><div class="gamebar"><div><h2 id="gameTitle">Partie</h2><small id="gameSubtitle" class="muted"></small></div><details class="game-options" id="gameOptions"><summary class="btn secondary smallbtn">⚙ Options de partie</summary><div class="game-options-list"><details class="orientation-settings" id="orientationSettings"><summary class="btn secondary smallbtn">▭ Affichage</summary><div class="orientation-settings-panel"><label for="landscapeMode">Écran horizontal</label><label class="orientation-toggle"><input id="landscapeMode" type="checkbox"> Forcer le mode paysage</label><small id="orientationStatus">Désactivé : orientation habituelle.</small></div></details><details class="audio-settings" id="audioSettings"><summary class="btn secondary smallbtn">♫ Réglages audio</summary><div class="audio-settings-panel"><label for="commentaryVolume">Commentaires <strong id="commentaryVolumeValue">100 %</strong></label><input id="commentaryVolume" type="range" min="0" max="100" step="5" value="100"><label for="effectsVolume">Effets sonores <strong id="effectsVolumeValue">100 %</strong></label><input id="effectsVolume" type="range" min="0" max="100" step="5" value="100"><label for="musicVolume">Musique <strong id="musicVolumeValue">100 %</strong></label><input id="musicVolume" type="range" min="0" max="100" step="5" value="100"><small>Réglages indépendants, conservés automatiquement.</small></div></details><details class="chance-settings" id="chanceSettings"><summary class="btn secondary smallbtn">Aléatoire <span id="chanceButtonValue">50 %</span></summary><div class="chance-popover"><label for="scoreEventChance">Chance de jouer les effets : <strong id="scoreEventChanceValue">50 %</strong></label><input id="scoreEventChance" type="range" min="0" max="100" step="5" value="50"><div class="chance-scale"><span>0 %</span><span>100 %</span></div><small class="muted">Uniquement 13, 26, 60, 180 et 1 + 1 + 1.</small></div></details><button class="btn secondary smallbtn" id="gameSoundsBtn" type="button" aria-pressed="true">♫ Effets ON</button><button class="btn secondary smallbtn" id="commentaryBtn" type="button" aria-pressed="true">♫ Compteur ON</button><button class="btn secondary smallbtn" id="matchMusicBtn" type="button">♫ Musique</button><button class="btn secondary" id="quitGame">✕ Quitter</button></div></details></div><div id="gameNotice"></div><div id="gameBoard" class="scoregrid"></div><div id="killerPanel" class="killer-panel hidden"></div><div class="panel entry-panel"><button type="button" id="clockStartBtn" class="btn hidden" style="width:100%;min-height:48px;margin:0 0 9px;font-weight:1000">▶ START LE CHRONO</button><p class="muted" id="entryHelp">Choisis Simple, Double ou Triple, puis touche le numéro de la cible. MISS enregistre une fléchette manquée.</p><div class="multiplier" id="multiplier"><button type="button" data-mult="1" class="selected">SIMPLE</button><button type="button" data-mult="2">DOUBLE</button><button type="button" data-mult="3">TRIPLE</button></div><div class="keypad" id="keypad"><button type="button" data-target="1">1</button><button type="button" data-target="2">2</button><button type="button" data-target="3">3</button><button type="button" data-target="4">4</button><button type="button" data-target="5">5</button><button type="button" data-target="6">6</button><button type="button" data-target="7">7</button><button type="button" data-target="8">8</button><button type="button" data-target="9">9</button><button type="button" data-target="10">10</button><button type="button" data-target="11">11</button><button type="button" data-target="12">12</button><button type="button" data-target="13">13</button><button type="button" data-target="14">14</button><button type="button" data-target="15">15</button><button type="button" data-target="16">16</button><button type="button" data-target="17">17</button><button type="button" data-target="18">18</button><button type="button" data-target="19">19</button><button type="button" data-target="20">20</button><button type="button" class="bull" data-target="25">BULL 25 / 50</button><button type="button" class="miss" id="missKey">MISS</button></div><div class="entry-slots" id="entrySlots"><div class="entry-slot">Fléchette 1</div><div class="entry-slot">Fléchette 2</div><div class="entry-slot">Fléchette 3</div></div><div class="dart-selects"><select id="d1" aria-label="Première fléchette"></select><select id="d2" aria-label="Deuxième fléchette"></select><select id="d3" aria-label="Troisième fléchette"></select></div><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Total de la volée : <span id="visitTotal" style="color:var(--lime)">0</span></b><span class="muted" id="dartHint">0 à 3 fléchettes</span></div><div class="actions"><button class="btn" id="submitVisit">Valider la volée</button><button class="btn secondary" id="eraseDart">⌫ Effacer dernière fléchette</button><button class="btn secondary" id="undo">↶ Retour illimité</button><button class="btn danger" id="bustBtn">BUST</button></div><p class="rules" id="modeHint"></p><div class="row turn-status" style="justify-content:space-between"><b id="turnLabel">Au tour de…</b><span class="badge" id="roundLabel">VOLÉE 1</span></div></div><div class="panel"><div class="section" style="margin-top:0"><h3>Historique</h3><small>Dernières actions</small></div><div class="history" id="history"></div></div></section>
 <section id="info" class="hidden"><div class="gamebar"><h2 id="infoTitle">Informations</h2><button class="btn secondary" id="infoBack">← Accueil</button></div><div class="panel" id="infoContent"></div></section><div class="footer">TRIPLE IMPACT • LA TEAM GROSSE BETEU</div></div>
 <script>
 (()=>{'use strict';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const modes={x01:'X01',cricket:'Cricket',clock:'Autour de l’horloge',countup:'Count-Up',shanghai:'Shanghai',halve:'Halve-It',baseball:'Baseball',killer:'Killer',practice:'Entraînement'};const rules={x01:'Chaque joueur part du score choisi. Les points de chaque volée sont déduits. En cas de dépassement, de score négatif ou de reste 1 en Double Out, la volée est annulée (BUST). Pour gagner, il faut atteindre exactement zéro selon la sortie choisie.',cricket:'Cricket classique : cibles 20, 19, 18, 17, 16, 15 et Bull. Simple = 1 marque, double = 2, triple = 3 ; bull extérieur = 1, bull intérieur = 2. Trois marques ferment une cible. Standard : les marques excédentaires marquent la valeur de la cible uniquement tant qu’au moins un adversaire ne l’a pas fermée. Cut-Throat : ces points sont ajoutés aux adversaires qui n’ont pas fermé la cible ; le plus bas score gagne en ayant fermé toutes les cibles. Sans points : fermer les 7 cibles, sans score.',clock:'Choisis une variante : tout en simples, tout en doubles ou tout en triples. Touche les numéros de 1 à 20 dans l’ordre, puis termine par le Bull. Le chronomètre individuel démarre à la première volée validée et ne compte que pendant tes propres tours.',countup:'Chaque joueur additionne ses points pendant le nombre de volées choisi. Le meilleur total gagne.',shanghai:'À chaque manche, tous les joueurs visent le même numéro. Simple = 1 fois sa valeur, double = 2 fois, triple = 3 fois. Trois fléchettes par joueur. Toucher simple + double + triple du numéro de la manche dans la même volée réalise un SHANGHAI et fait gagner immédiatement. Sinon, après 7 ou 20 manches, le meilleur total gagne.',halve:'Cibles successives : 20, 16, tout double, 17, tout triple, 18 puis Bull. Les zones touchées rapportent leur valeur réelle. Si aucune fléchette ne touche la cible de la manche, le score est divisé par deux, arrondi à l’inférieur.',baseball:'Neuf manches, cibles 1 à 9. Les simples valent 1 point, doubles 2 et triples 3.',killer:'Killer express : chaque joueur reçoit un numéro unique et 3 vies. Sur ton numéro, simple = 1 marque, double = 2, triple = 3. Dès 3 marques, tu deviens Killer immédiatement, même au milieu de ta volée. Ensuite, touche la carte d’un joueur : simple retire 1 vie, double 2 vies, triple 3 vies. Toucher ta propre carte te retire aussi des vies. À 0 vie, tu es éliminé. Le dernier joueur en vie gagne.',practice:'Entraînement libre au total de points, avec suivi des volées et moyennes.'};
