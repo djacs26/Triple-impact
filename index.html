@@ -1874,6 +1874,123 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
   #game.x01-layout>.entry-panel .actions .btn{min-height:23px!important}
 }
 
+
+/* V224 — X01 portrait : masquer le chrome global et répartir le vrai espace utile */
+@media screen and (max-width:700px) and (orientation:portrait){
+  body:has(#game.x01-layout:not(.hidden)){
+    height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
+  }
+  .app:has(#game.x01-layout:not(.hidden)){
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;max-width:none!important;height:100dvh!important;
+    min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
+    margin:0!important;padding:3px 6px max(3px,env(safe-area-inset-bottom))!important;gap:0!important;
+  }
+  .app:has(#game.x01-layout:not(.hidden))>.top,
+  .app:has(#game.x01-layout:not(.hidden))>#updateStatus,
+  .app:has(#game.x01-layout:not(.hidden))>.footer{display:none!important}
+  .app:has(#game.x01-layout:not(.hidden))>main{
+    display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+    width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+    max-height:none!important;overflow:hidden!important;margin:0!important;padding:0!important;
+  }
+  #game.x01-layout:not(.hidden){
+    display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+    width:100%!important;min-width:0!important;min-height:0!important;height:100%!important;
+    max-height:100%!important;overflow:hidden!important;gap:4px!important;padding:0!important;margin:0!important;
+  }
+  #game.x01-layout>.gamebar{
+    display:flex!important;flex:0 0 31px!important;min-height:31px!important;
+    align-items:center!important;justify-content:space-between!important;gap:6px!important;margin:0!important;padding:0 2px!important;
+  }
+  #game.x01-layout>.gamebar h2{font-size:15px!important;line-height:1!important;margin:0!important}
+  #game.x01-layout>.gamebar small{display:none!important}
+  #game.x01-layout>.gamebar>.game-options{margin-left:auto!important;min-width:0!important}
+  #game.x01-layout>.gamebar>.game-options>summary{padding:6px 9px!important;font-size:11px!important;white-space:nowrap!important}
+  #game.x01-layout>#gameNotice{display:none!important}
+  #game.x01-layout>#gameBoard{
+    display:grid!important;flex:0 0 clamp(112px,17dvh,154px)!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:minmax(0,1fr)!important;align-content:stretch!important;align-items:stretch!important;
+    width:100%!important;height:clamp(112px,17dvh,154px)!important;
+    min-width:0!important;min-height:0!important;max-height:clamp(112px,17dvh,154px)!important;
+    overflow:hidden!important;gap:5px!important;margin:0!important;padding:0!important;
+  }
+  #game.x01-layout>#gameBoard .scorecard{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+    width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:100%!important;
+    overflow:hidden!important;padding:7px 9px!important;gap:3px!important;border-radius:12px!important;
+  }
+  #game.x01-layout>#gameBoard .scorecard .name{
+    display:flex!important;align-items:center!important;gap:5px!important;
+    max-width:100%!important;font-size:clamp(10px,2.8vw,13px)!important;line-height:1.1!important;
+  }
+  #game.x01-layout>#gameBoard .scorecard .game-player-photo{
+    width:27px!important;height:27px!important;flex:0 0 27px!important;
+  }
+  #game.x01-layout>#gameBoard .scorecard .score{
+    font-size:clamp(29px,8vw,42px)!important;line-height:1!important;letter-spacing:-1px!important;
+  }
+  #game.x01-layout>#gameBoard .scorecard .meta{
+    display:block!important;font-size:clamp(9px,2.5vw,11px)!important;line-height:1.15!important;
+  }
+  #game.x01-layout>.entry-panel{
+    display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;
+    overflow:hidden!important;margin:0!important;padding:5px!important;gap:4px!important;
+  }
+  #game.x01-layout>.entry-panel #entryHelp,
+  #game.x01-layout>.entry-panel #modeHint,
+  #game.x01-layout>.entry-panel #clockStartBtn{display:none!important}
+  #game.x01-layout>.entry-panel .multiplier{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    flex:0 0 auto!important;gap:5px!important;margin:0!important;
+  }
+  #game.x01-layout>.entry-panel .multiplier button{
+    min-width:0!important;min-height:clamp(32px,5dvh,43px)!important;
+    padding:3px!important;font-size:clamp(11px,3vw,14px)!important;
+  }
+  #game.x01-layout>.entry-panel .keypad{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:repeat(5,minmax(0,1fr))!important;
+    flex:1 1 0!important;min-height:0!important;height:auto!important;gap:4px!important;margin:0!important;
+  }
+  #game.x01-layout>.entry-panel .keypad button{
+    min-width:0!important;min-height:0!important;height:100%!important;
+    padding:2px!important;font-size:clamp(12px,3.6vw,16px)!important;border-radius:8px!important;
+  }
+  #game.x01-layout>.entry-panel .keypad .bull{grid-column:span 2!important}
+  #game.x01-layout>.entry-panel .keypad .miss{grid-column:span 3!important}
+  #game.x01-layout>.entry-panel .entry-slots{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    flex:0 0 auto!important;gap:4px!important;margin:1px 0!important;
+  }
+  #game.x01-layout>.entry-panel .entry-slot{
+    min-width:0!important;padding:5px 2px!important;font-size:clamp(9px,2.7vw,11px)!important;line-height:1.1!important;
+  }
+  #game.x01-layout>.entry-panel>.row{
+    display:flex!important;flex:0 0 auto!important;justify-content:space-between!important;
+    min-height:19px!important;gap:4px!important;margin:0!important;font-size:clamp(10px,2.8vw,12px)!important;line-height:1.1!important;
+  }
+  #game.x01-layout>.entry-panel .actions{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    flex:0 0 auto!important;gap:4px!important;margin:1px 0 0!important;padding:0!important;
+  }
+  #game.x01-layout>.entry-panel .actions #submitVisit{
+    grid-column:1/-1!important;min-height:clamp(39px,6dvh,50px)!important;
+    padding:4px!important;font-size:clamp(13px,3.8vw,16px)!important;
+  }
+  #game.x01-layout>.entry-panel .actions .btn{
+    min-width:0!important;min-height:clamp(29px,4.5dvh,38px)!important;
+    padding:3px 2px!important;font-size:clamp(8px,2.5vw,11px)!important;line-height:1.05!important;white-space:normal!important;
+  }
+  #game.x01-layout>.entry-panel .turn-status{
+    display:flex!important;flex:0 0 auto!important;min-height:17px!important;
+    margin:0!important;padding-top:1px!important;font-size:9px!important;line-height:1!important;
+  }
+  #game.x01-layout>.panel:last-child{display:none!important}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
