@@ -1356,6 +1356,143 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
   .orientation-settings-panel,
   .audio-settings-panel{padding:10px}
 }
+
+/* V215 — véritable disposition paysage compacte sur téléphone */
+@media screen and (orientation:landscape) and (max-height:620px) and (min-width:520px){
+  html,body{
+    width:100%!important;
+    min-width:0!important;
+    height:100%!important;
+    min-height:100%!important;
+    overflow:hidden!important;
+  }
+  body:has(#game:not(.hidden)){height:100dvh!important;overflow:hidden!important}
+  .app:has(#game:not(.hidden)){
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    max-width:none!important;
+    height:100dvh!important;
+    min-height:0!important;
+    max-height:100dvh!important;
+    overflow:hidden!important;
+    padding:4px 8px max(4px,env(safe-area-inset-bottom))!important;
+    margin:0!important;
+    gap:4px!important;
+  }
+  .app:has(#game:not(.hidden))>.top{display:none!important}
+  #game:not(.hidden){
+    display:grid!important;
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr)!important;
+    grid-template-rows:auto auto minmax(0,1fr)!important;
+    align-items:stretch!important;
+    align-content:stretch!important;
+    gap:5px!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:100%!important;
+    max-height:100%!important;
+    overflow:hidden!important;
+  }
+  #game>.gamebar{grid-column:1/-1;grid-row:1;min-width:0;min-height:28px;gap:6px;margin:0!important}
+  #game .gamebar h2{font-size:clamp(14px,2.7vw,20px)!important;line-height:1.05}
+  #game .gamebar small{font-size:9px!important;line-height:1.1}
+  #game .gamebar>.game-options{margin-left:auto;min-width:0}
+  #game .gamebar>.game-options>summary{padding:5px 8px!important;font-size:10px!important;white-space:nowrap}
+  #game .game-options-list{max-height:calc(100dvh - 45px);overflow-y:auto}
+  #game>#gameNotice{grid-column:1/-1;grid-row:2;min-width:0;max-height:38px;overflow:auto;margin:0!important;padding:4px 7px!important;font-size:10px!important;line-height:1.2}
+  #game>#gameBoard{
+    grid-column:1;grid-row:3;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-content:start!important;
+    align-items:stretch!important;
+    gap:5px!important;
+    min-width:0!important;min-height:0!important;
+    width:100%!important;height:100%!important;max-height:100%!important;
+    overflow:auto!important;overscroll-behavior:contain;
+    margin:0!important;padding:0!important;
+  }
+  #game>#gameBoard .scorecard{
+    display:flex!important;flex-direction:column!important;justify-content:center!important;
+    min-width:0!important;min-height:76px!important;
+    padding:7px!important;border-radius:11px!important;
+  }
+  #game>#gameBoard .scorecard .name{font-size:clamp(9px,1.5vw,12px)!important;line-height:1.15}
+  #game>#gameBoard .scorecard .game-player-photo{width:24px!important;height:24px!important;flex-basis:24px!important}
+  #game>#gameBoard .scorecard .score{font-size:clamp(25px,5.3vw,42px)!important;line-height:1!important;letter-spacing:-1px!important}
+  #game>#gameBoard .scorecard .meta{font-size:9px!important;line-height:1.2}
+  #game>#killerPanel{grid-column:1;grid-row:3;min-width:0;min-height:0;overflow:auto;margin:0!important}
+  #game>.entry-panel{
+    grid-column:2;grid-row:3;
+    display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+    min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;max-height:100%!important;
+    overflow:auto!important;overscroll-behavior:contain;
+    margin:0!important;padding:7px!important;gap:4px!important;
+  }
+  #game .entry-panel #entryHelp,#game .entry-panel #modeHint{
+    display:block!important;flex:0 0 auto!important;
+    margin:0 0 2px!important;font-size:9px!important;line-height:1.2!important;
+  }
+  #game .entry-panel #clockStartBtn{min-height:32px!important;margin:0 0 3px!important;font-size:11px!important}
+  #game .entry-panel .multiplier{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    flex:0 0 auto!important;gap:4px!important;margin:0!important;
+  }
+  #game .entry-panel .multiplier button{
+    min-width:0!important;min-height:clamp(29px,6.2vh,39px)!important;
+    padding:4px 2px!important;font-size:clamp(10px,1.8vw,13px)!important;border-radius:8px!important;
+  }
+  #game .entry-panel .keypad{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    flex:0 0 auto!important;gap:4px!important;min-height:0!important;height:auto!important;
+  }
+  #game .entry-panel .keypad button{
+    min-width:0!important;min-height:clamp(25px,6.4vh,39px)!important;
+    height:auto!important;padding:3px 1px!important;font-size:clamp(10px,1.9vw,14px)!important;border-radius:7px!important;
+  }
+  #game .entry-panel .keypad .bull{grid-column:span 2!important}
+  #game .entry-panel .keypad .miss{grid-column:span 3!important}
+  #game .entry-panel .entry-slots{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    flex:0 0 auto!important;gap:4px!important;margin:1px 0!important;
+  }
+  #game .entry-panel .entry-slot{min-width:0!important;padding:4px 2px!important;font-size:9px!important}
+  #game .entry-panel>.row{flex:0 0 auto!important;gap:4px!important;margin:0!important;font-size:9px!important;line-height:1.15}
+  #game .entry-panel .actions{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    flex:0 0 auto!important;gap:4px!important;margin:1px 0 0!important;padding:0!important;
+    position:static!important;
+  }
+  #game .entry-panel .actions #submitVisit{grid-column:1/-1!important;min-height:clamp(32px,7vh,43px)!important;font-size:clamp(11px,2vw,14px)!important}
+  #game .entry-panel .actions .btn{min-width:0!important;min-height:28px!important;padding:4px 2px!important;font-size:clamp(8px,1.5vw,10px)!important;line-height:1.1}
+  #game .entry-panel .turn-status{flex:0 0 auto!important;margin:0!important;padding-top:3px!important;font-size:9px!important}
+  #game>.panel:last-child{grid-column:1/-1;grid-row:4;display:none!important}
+  #game.clock-layout{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;
+    grid-template-rows:auto auto minmax(0,1fr)!important;
+  }
+  #game.clock-layout .clock-focus{grid-column:1!important;grid-row:3!important;min-width:0!important;max-height:100%!important;overflow:auto!important;padding:7px!important}
+  #game.clock-layout .clock-ranking{grid-column:1!important;grid-row:3!important;display:none!important}
+  #game.clock-layout>.entry-panel{grid-column:2!important;grid-row:3!important}
+  #game.clock-layout #clockStartBtn:not(.hidden){min-height:34px!important;margin:0 0 4px!important;font-size:12px!important}
+  #game.clock-layout .clock-number{font-size:clamp(32px,6vw,48px)!important}
+  #game.clock-layout .clock-dartboard{width:clamp(62px,10vw,90px)!important}
+  #game.clock-layout .clock-progress{margin-top:4px!important}
+  #game.clock-layout .clock-numbers span{min-height:18px!important;font-size:9px!important}
+}
+@media screen and (orientation:landscape) and (max-height:420px) and (min-width:520px){
+  #game>.gamebar{min-height:24px!important}
+  #game>.gamebar h2{font-size:13px!important}
+  #game>#gameNotice{max-height:28px!important;font-size:9px!important}
+  #game>.entry-panel{padding:5px!important;gap:3px!important}
+  #game .entry-panel #entryHelp,#game .entry-panel #modeHint{font-size:8px!important}
+  #game .entry-panel .multiplier button{min-height:25px!important;font-size:9px!important}
+  #game .entry-panel .keypad button{min-height:22px!important;font-size:10px!important}
+  #game .entry-panel .actions #submitVisit{min-height:28px!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
