@@ -1748,6 +1748,132 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
     line-height:1.1!important;
   }
 }
+
+/* V223 — X01 : mise en page réellement contenue dans le viewport, sans balayage vertical */
+#game.x01-layout{min-width:0;min-height:0}
+@media screen and (orientation:landscape) and (max-height:1200px){
+  html:has(#game.x01-layout:not(.hidden)),body:has(#game.x01-layout:not(.hidden)){
+    width:100%;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
+  }
+  .app:has(#game.x01-layout:not(.hidden)){
+    display:flex!important;flex-direction:column!important;width:100%;height:100dvh!important;
+    min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
+    padding:4px 10px max(4px,env(safe-area-inset-bottom))!important;gap:0!important;
+  }
+  .app:has(#game.x01-layout:not(.hidden))>main{
+    display:flex!important;flex:1 1 0!important;min-height:0!important;height:auto!important;overflow:hidden!important;
+  }
+  #game.x01-layout:not(.hidden){
+    display:grid!important;flex:1 1 0!important;min-height:0!important;height:100%!important;max-height:100%!important;
+    grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr)!important;
+    grid-template-rows:32px minmax(0,1fr)!important;grid-auto-flow:row!important;
+    gap:6px 10px!important;padding:0!important;overflow:hidden!important;
+  }
+  #game.x01-layout>.gamebar{grid-column:1/-1!important;grid-row:1!important;min-height:32px!important;margin:0!important}
+  #game.x01-layout>.gamebar h2{font-size:clamp(16px,1.7vw,22px)!important;line-height:1!important}
+  #game.x01-layout>#gameNotice{display:none!important}
+  #game.x01-layout>#gameBoard{
+    grid-column:1!important;grid-row:2!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:minmax(0,1fr)!important;
+    align-content:center!important;align-items:center!important;justify-items:stretch!important;
+    width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+    max-height:100%!important;overflow:hidden!important;gap:8px!important;margin:0!important;padding:0!important;
+  }
+  #game.x01-layout>#gameBoard .scorecard{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+    width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:100%!important;
+    padding:clamp(12px,1.5vw,22px)!important;gap:6px!important;border-radius:17px!important;
+  }
+  #game.x01-layout>#gameBoard .scorecard .name{font-size:clamp(13px,1.35vw,19px)!important;line-height:1.15!important}
+  #game.x01-layout>#gameBoard .scorecard .game-player-photo{width:clamp(34px,3.8vw,50px)!important;height:clamp(34px,3.8vw,50px)!important;flex-basis:clamp(34px,3.8vw,50px)!important}
+  #game.x01-layout>#gameBoard .scorecard .score{font-size:clamp(48px,6.1vw,88px)!important;line-height:.98!important;letter-spacing:-2px!important}
+  #game.x01-layout>#gameBoard .scorecard .meta{font-size:clamp(10px,1vw,14px)!important}
+  #game.x01-layout>.entry-panel{
+    grid-column:2!important;grid-row:2!important;display:flex!important;flex-direction:column!important;
+    width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:100%!important;
+    overflow:hidden!important;padding:6px 9px!important;gap:4px!important;margin:0!important;border-radius:17px!important;
+  }
+  #game.x01-layout>.entry-panel #entryHelp,#game.x01-layout>.entry-panel #modeHint{display:none!important}
+  #game.x01-layout>.entry-panel #clockStartBtn{display:none!important}
+  #game.x01-layout>.entry-panel .multiplier{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;flex:0 0 auto!important;gap:5px!important;margin:0!important}
+  #game.x01-layout>.entry-panel .multiplier button{min-width:0!important;min-height:clamp(30px,5.6vh,42px)!important;padding:3px 2px!important;font-size:clamp(11px,1.25vw,16px)!important}
+  #game.x01-layout>.entry-panel .keypad{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:repeat(5,minmax(0,1fr))!important;flex:1 1 0!important;min-height:0!important;
+    gap:3px!important;margin:0!important;align-content:stretch!important;
+  }
+  #game.x01-layout>.entry-panel .keypad button{
+    min-width:0!important;min-height:0!important;height:100%!important;padding:2px!important;
+    font-size:clamp(11px,1.35vw,17px)!important;border-radius:8px!important;
+  }
+  #game.x01-layout>.entry-panel .keypad .bull{grid-column:span 2!important}
+  #game.x01-layout>.entry-panel .entry-slots{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;flex:0 0 auto!important;gap:4px!important;margin:1px 0!important}
+  #game.x01-layout>.entry-panel .entry-slot{min-width:0!important;padding:4px 2px!important;font-size:clamp(9px,.9vw,12px)!important;line-height:1.1!important}
+  #game.x01-layout>.entry-panel>.row{flex:0 0 auto!important;min-height:17px!important;margin:0!important;font-size:clamp(10px,.95vw,13px)!important;line-height:1.1!important}
+  #game.x01-layout>.entry-panel .actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;flex:0 0 auto!important;gap:4px!important;margin:1px 0 0!important}
+  #game.x01-layout>.entry-panel .actions #submitVisit{grid-column:1/-1!important;min-height:clamp(34px,5.5vh,44px)!important;padding:4px!important;font-size:clamp(12px,1.35vw,17px)!important}
+  #game.x01-layout>.entry-panel .actions .btn{min-width:0!important;min-height:clamp(26px,4.1vh,33px)!important;padding:3px 2px!important;font-size:clamp(8px,.95vw,12px)!important;line-height:1.05!important;white-space:normal!important}
+  #game.x01-layout>.entry-panel .turn-status{display:flex!important;flex:0 0 auto!important;min-height:16px!important;margin:0!important;padding-top:2px!important;font-size:clamp(9px,.9vw,12px)!important;line-height:1.1!important}
+  #game.x01-layout>.panel:last-child{display:none!important}
+}
+@media screen and (max-width:600px) and (orientation:portrait){
+  html:has(#game.x01-layout:not(.hidden)),body:has(#game.x01-layout:not(.hidden)){
+    width:100%;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
+  }
+  .app:has(#game.x01-layout:not(.hidden)){
+    display:flex!important;flex-direction:column!important;width:100%;height:100dvh!important;min-height:0!important;
+    max-height:100dvh!important;overflow:hidden!important;padding:3px 6px max(3px,env(safe-area-inset-bottom))!important;gap:0!important;
+  }
+  .app:has(#game.x01-layout:not(.hidden))>main{display:flex!important;flex:1 1 0!important;min-height:0!important;height:auto!important;overflow:hidden!important}
+  #game.x01-layout:not(.hidden){
+    display:flex!important;flex:1 1 0!important;flex-direction:column!important;min-height:0!important;height:100%!important;
+    max-height:100%!important;overflow:hidden!important;gap:3px!important;padding:0!important;
+  }
+  #game.x01-layout>.gamebar{flex:0 0 28px!important;min-height:28px!important;margin:0!important;gap:4px!important}
+  #game.x01-layout>.gamebar h2{font-size:14px!important;line-height:1!important}
+  #game.x01-layout>.gamebar>.game-options>summary{padding:5px 7px!important;font-size:10px!important}
+  #game.x01-layout>#gameNotice{display:none!important}
+  #game.x01-layout>#gameBoard{
+    display:grid!important;flex:0 0 auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:minmax(0,1fr)!important;align-content:stretch!important;gap:4px!important;
+    width:100%!important;height:clamp(66px,12dvh,100px)!important;min-height:0!important;max-height:12dvh!important;
+    overflow:hidden!important;margin:0!important;padding:0!important;
+  }
+  #game.x01-layout>#gameBoard .scorecard{min-width:0!important;min-height:0!important;padding:4px 7px!important;gap:2px!important;border-radius:9px!important}
+  #game.x01-layout>#gameBoard .scorecard .name{font-size:clamp(9px,2.7vw,12px)!important;line-height:1.05!important}
+  #game.x01-layout>#gameBoard .scorecard .game-player-photo{width:24px!important;height:24px!important;flex-basis:24px!important}
+  #game.x01-layout>#gameBoard .scorecard .score{font-size:clamp(22px,6.5vw,32px)!important;line-height:1!important}
+  #game.x01-layout>#gameBoard .scorecard .meta{font-size:8px!important;line-height:1!important}
+  #game.x01-layout>.entry-panel{
+    display:flex!important;flex:1 1 0!important;flex-direction:column!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:hidden!important;padding:4px!important;gap:3px!important;margin:0!important;
+  }
+  #game.x01-layout>.entry-panel #entryHelp,#game.x01-layout>.entry-panel #modeHint{display:none!important}
+  #game.x01-layout>.entry-panel #clockStartBtn{display:none!important}
+  #game.x01-layout>.entry-panel .multiplier{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;flex:0 0 auto!important;gap:4px!important;margin:0!important}
+  #game.x01-layout>.entry-panel .multiplier button{min-height:clamp(29px,4.7dvh,40px)!important;padding:3px 2px!important;font-size:clamp(10px,3vw,13px)!important}
+  #game.x01-layout>.entry-panel .keypad{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;
+    flex:1 1 0!important;min-height:0!important;gap:3px!important;margin:0!important;align-content:stretch!important;
+  }
+  #game.x01-layout>.entry-panel .keypad button{min-width:0!important;min-height:0!important;height:100%!important;padding:2px!important;font-size:clamp(11px,3.2vw,15px)!important;border-radius:7px!important}
+  #game.x01-layout>.entry-panel .keypad .bull{grid-column:span 2!important}
+  #game.x01-layout>.entry-panel .entry-slots{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;flex:0 0 auto!important;gap:3px!important;margin:1px 0!important}
+  #game.x01-layout>.entry-panel .entry-slot{min-width:0!important;padding:4px 1px!important;font-size:clamp(8px,2.5vw,10px)!important;line-height:1.05!important}
+  #game.x01-layout>.entry-panel>.row{flex:0 0 auto!important;min-height:16px!important;margin:0!important;font-size:clamp(9px,2.7vw,11px)!important;line-height:1.05!important}
+  #game.x01-layout>.entry-panel .actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;flex:0 0 auto!important;gap:3px!important;margin:1px 0 0!important}
+  #game.x01-layout>.entry-panel .actions #submitVisit{grid-column:1/-1!important;min-height:clamp(33px,5.4dvh,45px)!important;padding:3px!important;font-size:clamp(12px,3.5vw,15px)!important}
+  #game.x01-layout>.entry-panel .actions .btn{min-width:0!important;min-height:clamp(26px,4dvh,34px)!important;padding:3px 1px!important;font-size:clamp(8px,2.4vw,10px)!important;line-height:1.05!important;white-space:normal!important}
+  #game.x01-layout>.entry-panel .turn-status{display:flex!important;flex:0 0 auto!important;min-height:15px!important;margin:0!important;padding-top:1px!important;font-size:8px!important;line-height:1!important}
+  #game.x01-layout>.panel:last-child{display:none!important}
+}
+@media screen and (max-width:600px) and (orientation:portrait) and (max-height:650px){
+  #game.x01-layout>#gameBoard{height:clamp(54px,9dvh,70px)!important;max-height:9dvh!important}
+  #game.x01-layout>.entry-panel .multiplier button{min-height:26px!important}
+  #game.x01-layout>.entry-panel .actions #submitVisit{min-height:29px!important}
+  #game.x01-layout>.entry-panel .actions .btn{min-height:23px!important}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
@@ -1898,7 +2024,7 @@ if(!state)return;
 persistActiveGame();
 const sharedEntryPanel=$('#game .entry-panel');if(sharedEntryPanel&&mode!=='baseball'&&sharedEntryPanel.classList.contains('baseball-entry')){const gameBoard=$('#gameBoard');gameBoard.after(sharedEntryPanel);sharedEntryPanel.classList.remove('baseball-entry');sharedEntryPanel.hidden=false;sharedEntryPanel.removeAttribute('aria-hidden');sharedEntryPanel.style.removeProperty('display');const help=$('#entryHelp');if(help)help.textContent='Choisis Simple, Double ou Triple, puis touche le numéro de la cible. MISS enregistre une fléchette manquée.';const keypad=$('#keypad');if(keypad){keypad.classList.remove('baseball-keypad');keypad.querySelectorAll('button').forEach(button=>{button.hidden=false;button.textContent=button.dataset.target==='25'?'BULL 25 / 50':(button.dataset.target||'MISS')})}const hitButtons=sharedEntryPanel.querySelector('.baseball-hit-buttons');if(hitButtons)hitButtons.remove();const multiplier=$('#multiplier');if(multiplier)multiplier.hidden=false;if(keypad)keypad.hidden=false;}
 
-$('#game').classList.toggle('baseball-layout',mode==='baseball');$('#game').classList.toggle('countup-layout',mode==='countup');$('#game').classList.toggle('countup-layout',mode==='countup');$('#game').classList.toggle('halve-layout',mode==='halve');$('#game').classList.toggle('shanghai-layout',mode==='shanghai');$('#game').classList.toggle('killer-layout',mode==='killer');$('#game').classList.toggle('killer-active',mode==='killer'&&!!current().killer);if(mode!=='clock'){$('#game').classList.remove('clock-layout');$('#gameBoard').style.display='';const oldFocus=$('#game .clock-focus'),oldRanking=$('#game .clock-ranking');if(oldFocus)oldFocus.remove();if(oldRanking)oldRanking.remove();}
+$('#game').classList.toggle('x01-layout',mode==='x01');$('#game').classList.toggle('baseball-layout',mode==='baseball');$('#game').classList.toggle('countup-layout',mode==='countup');$('#game').classList.toggle('countup-layout',mode==='countup');$('#game').classList.toggle('halve-layout',mode==='halve');$('#game').classList.toggle('shanghai-layout',mode==='shanghai');$('#game').classList.toggle('killer-layout',mode==='killer');$('#game').classList.toggle('killer-active',mode==='killer'&&!!current().killer);if(mode!=='clock'){$('#game').classList.remove('clock-layout');$('#gameBoard').style.display='';const oldFocus=$('#game .clock-focus'),oldRanking=$('#game .clock-ranking');if(oldFocus)oldFocus.remove();if(oldRanking)oldRanking.remove();}
 if(mode==='clock'){
 const staleClockFocus=$('#game .clock-focus'),staleClockRanking=$('#game .clock-ranking');if(staleClockFocus)staleClockFocus.remove();if(staleClockRanking)staleClockRanking.remove();
 const activeClockPlayer=current();
