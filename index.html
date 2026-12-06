@@ -2015,6 +2015,105 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
   #game.x01-layout>.entry-panel{flex:1 1 0!important;min-height:0!important;overflow:hidden!important}
 }
 
+
+/* V226 — Accueil repensé : hiérarchie plus nette, aperçu compact, accès rapides */
+#home{width:100%;min-width:0}
+#home .hero{
+  min-height:258px;padding:clamp(22px,3vw,34px);gap:clamp(16px,3vw,30px);
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);
+  align-items:center;border-radius:26px;
+}
+#home .hero-copy{min-width:0}
+#home .hero h2{margin:12px 0;font-size:clamp(38px,5vw,58px);line-height:.98}
+#home .hero p{max-width:470px;font-size:14px;line-height:1.55}
+#home .hero-meta{margin-top:17px}
+#home .hero-visual{width:100%;min-width:0;max-width:390px;justify-self:end}
+#home #resumeGamePanel{
+  margin-top:14px;padding:14px 17px;border-radius:17px;
+  border-color:#42596b;background:linear-gradient(110deg,#172633,#111b26);
+}
+#home #resumeGamePanel .row{justify-content:space-between;align-items:center;gap:14px}
+#home #resumeGamePanel .row>div{min-width:0}
+#home #resumeGamePanel .row>div>b{font-size:15px}
+#home #resumeGamePanel #resumeGameInfo{margin-top:3px}
+#home #resumeGameBtn{flex:0 0 auto;white-space:nowrap}
+#home>.section{margin:25px 2px 11px;align-items:center}
+#home>.section h3{font-size:21px}
+#home>.section small{font-size:12px}
+#home>.section+.grid{gap:12px}
+#home>.section+.grid .tile{
+  min-height:136px;padding:16px;border-radius:17px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+}
+#home>.section+.grid .tile .ico{width:39px;height:36px;margin:0 0 11px;border-radius:10px}
+#home>.section+.grid .tile b{font-size:14px;line-height:1.25}
+#home>.section+.grid .tile small{font-size:11px;line-height:1.4;margin-top:5px}
+#home>.section+.grid~.section+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#home>.section+.grid~.section+.grid #studioBtn{border-color:#718d82;background:linear-gradient(135deg,#253d43,#172a35)}
+@media(max-width:700px){
+  .app{padding:10px 11px 26px!important}
+  .top{align-items:center!important;gap:8px;margin-bottom:13px!important;padding:2px 0 12px!important}
+  .brand{gap:8px}
+  .logo{width:39px!important;height:39px!important;font-size:16px!important}
+  .brand h1{font-size:16px!important;letter-spacing:1.7px!important}
+  .brand small{font-size:7px!important;letter-spacing:1.3px!important}
+  .top-actions{max-width:48%!important;gap:5px!important;align-items:flex-end!important}
+  .top-actions .update-btn{max-width:100%!important;padding:7px 8px!important;font-size:9px!important;line-height:1.15!important;text-align:center}
+  .top-actions .pill{padding:6px 8px!important;font-size:9px!important}
+  #home .hero{
+    display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
+    min-height:0!important;align-items:center!important;gap:9px!important;
+    padding:15px 13px!important;border-radius:19px!important;
+  }
+  #home .hero-copy{min-width:0!important}
+  #home .eyebrow{font-size:7px!important;letter-spacing:1.15px!important;line-height:1.35}
+  #home .hero h2{font-size:clamp(25px,7.3vw,34px)!important;letter-spacing:-1.3px!important;line-height:.98!important;margin:9px 0!important}
+  #home .hero h2 span{color:#c6e7f6!important}
+  #home .hero p{font-size:10px!important;line-height:1.4!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #home .hero-meta{display:none!important}
+  #home .hero-visual{
+    display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+    padding:11px 9px!important;border-radius:14px!important;align-self:center!important;
+  }
+  #home .visual-top,#home .visual-bottom{font-size:7px!important;letter-spacing:.5px!important;gap:4px!important}
+  #home .visual-score{margin:19px 0 12px!important;gap:4px!important;align-items:center!important}
+  #home .visual-score small{font-size:7px!important;letter-spacing:.7px!important}
+  #home .visual-score strong{font-size:10px!important;margin-top:4px!important;overflow-wrap:anywhere}
+  #home .visual-score>b{font-size:clamp(28px,8vw,38px)!important;letter-spacing:-2px!important}
+  #home .visual-track{height:4px!important}
+  #home .visual-bottom{margin-top:11px!important}
+  #home .visual-watermark{margin-top:13px!important;padding-top:8px!important;font-size:7px!important;letter-spacing:1.5px!important}
+  #home #resumeGamePanel{margin-top:10px!important;padding:11px!important;border-radius:14px!important}
+  #home #resumeGamePanel .row{flex-direction:row!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
+  #home #resumeGamePanel .row>div{flex:1 1 auto!important;min-width:0!important}
+  #home #resumeGamePanel .row>div>b{font-size:12px!important;line-height:1.2}
+  #home #resumeGameInfo{font-size:9px!important;line-height:1.3}
+  #home #resumeGameBtn{padding:10px 9px!important;font-size:10px!important;border-radius:9px!important;white-space:normal!important;max-width:43%;line-height:1.2}
+  #home>.section{margin:20px 2px 9px!important;gap:6px!important}
+  #home>.section h3{font-size:18px!important}
+  #home>.section small{font-size:10px!important}
+  #home>.section .section-tag{font-size:7px!important;letter-spacing:1.2px!important}
+  #home>.section+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  #home>.section+.grid .tile{
+    min-height:119px!important;padding:12px!important;border-radius:14px!important;
+  }
+  #home>.section+.grid .tile .ico{width:33px!important;height:31px!important;margin-bottom:8px!important;font-size:10px!important}
+  #home>.section+.grid .tile b{font-size:12px!important;line-height:1.2!important}
+  #home>.section+.grid .tile small{font-size:9px!important;line-height:1.35!important;margin-top:4px!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #home>.section+.grid~.section+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #home>.section+.grid~.section+.grid #studioBtn{grid-column:1/-1!important}
+  #home .footer{margin-top:17px!important}
+}
+@media(max-width:390px){
+  #home .hero{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)!important;padding:12px 10px!important}
+  #home .hero h2{font-size:25px!important}
+  #home .hero p{font-size:9px!important}
+  #home .visual-score>b{font-size:28px!important}
+  #home #resumeGamePanel .row>div>b{font-size:11px!important}
+  #home #resumeGameBtn{font-size:9px!important;padding:9px 7px!important}
+  #home>.section+.grid .tile{min-height:112px!important}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">TI</div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div><main id="home">
