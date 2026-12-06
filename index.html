@@ -1624,13 +1624,13 @@ function dartEventMusicEnabled(event){return load('ti_event_music_enabled_'+even
 function toggleDartEventMusicAssignment(event,id){const ids=dartEventMusicIds(event),next=ids.includes(id)?ids.filter(x=>x!==id):ids.concat(id);save('ti_event_music_'+event,next);if(next.length&&!dartEventMusicEnabled(event))save('ti_event_music_enabled_'+event,true);renderSoundMusicBank()}
 function pickDartEventMusic(records,event){if(records.length<2)return records[0];const previous=matchEventLastPlayed[event],choices=records.filter(r=>r.id!==previous);return choices[Math.floor(Math.random()*choices.length)]}
 async function playDartEventMusic(event){if(!dartEventMusicEnabled(event))return;const ids=dartEventMusicIds(event);if(!ids.length)return;try{const records=(await Promise.all(ids.map(getMusicRecord))).filter(r=>r&&r.blob);if(!records.length)return;const record=pickDartEventMusic(records,event);matchEventLastPlayed[event]=record.id;if(matchEventAudio){matchEventAudio.pause();matchEventAudio.onended=null;matchEventAudio.removeAttribute('src');matchEventAudio.load()}if(matchEventObjectUrl)URL.revokeObjectURL(matchEventObjectUrl);if(matchMusicAudio&&!matchMusicResumeState){matchMusicResumeState={time:matchMusicAudio.currentTime||0,wasPlaying:!matchMusicAudio.paused};matchMusicAudio.pause()}matchEventObjectUrl=URL.createObjectURL(record.blob);matchEventAudio=new Audio(matchEventObjectUrl);matchEventAudio.volume=matchMusicBaseVolume*audioVolumeFor('effects');matchEventAudio.onended=()=>{resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech()};matchEventAudio.onerror=()=>{resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech()};await matchEventAudio.play()}catch(error){console.warn('Musique événementielle indisponible :',error);resumeMatchPlaylistAfterEvent()}}
-const genericScoreShuffleBags=new Map(),genericScoreLastByCategory=new Map(),genericScoreUsedThisGame=new Set();
-function resetGenericScoreRotation(){genericScoreShuffleBags.clear();genericScoreLastByCategory.clear();genericScoreUsedThisGame.clear()}
+const genericScoreShuffleBags=new Map(),genericScoreLastByCategory=new Map();
+function resetGenericScoreRotation(){genericScoreShuffleBags.clear();genericScoreLastByCategory.clear()}
 function scoreMusicCategoryForTotal(total){if(total===180||total===60||total===26||total===13)return String(total);if(total>=0&&total<=9)return 'small';if(total>=10&&total<=39)return 'medium';if(total>=40&&total<=99)return 'good';if(total>=100&&total<=179)return 'big';return null}
 function chooseRandomScoreEffect(records,category){
-  const available=records.filter(record=>!genericScoreUsedThisGame.has(record.id));
-  if(!available.length)return null;
-  const ids=available.map(record=>record.id),validIds=new Set(ids);
+  const ids=records.map(record=>record.id);
+  if(!ids.length)return null;
+  const validIds=new Set(ids);
   let bag=(genericScoreShuffleBags.get(category)||[]).filter(id=>validIds.has(id));
   if(!bag.length){
     bag=ids.slice();
@@ -1641,7 +1641,6 @@ function chooseRandomScoreEffect(records,category){
   const id=bag.shift();
   genericScoreShuffleBags.set(category,bag);
   genericScoreLastByCategory.set(category,id);
-  genericScoreUsedThisGame.add(id);
   return records.find(record=>record.id===id)||null;
 }
 async function playGenericScoreMusic(total,onFinished){let finished=false;const finish=()=>{if(finished)return;finished=true;if(typeof onFinished==='function')onFinished()};if(!scoreEffectsEnabled){finish();return}const category=scoreMusicCategoryForTotal(total);if(!category){finish();return}try{const records=(await getAllMusicRecords()).filter(r=>Array.isArray(r.categories)&&r.categories.includes(category)&&r.blob);if(!records.length){finish();return}const record=chooseRandomScoreEffect(records,category);if(!record){finish();return}if(matchEventAudio){matchEventAudio.pause();matchEventAudio.onended=null;matchEventAudio.onerror=null;matchEventAudio.removeAttribute('src');matchEventAudio.load()}if(matchEventObjectUrl)URL.revokeObjectURL(matchEventObjectUrl);if(matchMusicAudio&&!matchMusicResumeState){matchMusicResumeState={time:matchMusicAudio.currentTime||0,wasPlaying:!matchMusicAudio.paused};matchMusicAudio.pause()}matchEventObjectUrl=URL.createObjectURL(record.blob);matchEventAudio=new Audio(matchEventObjectUrl);matchEventAudio.volume=matchMusicBaseVolume*audioVolumeFor('effects');matchEventAudio.onended=async()=>{await resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech();finish()};matchEventAudio.onerror=async()=>{await resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech();finish()};await matchEventAudio.play()}catch(error){console.warn('Musique de catégorie indisponible :',error);await resumeMatchPlaylistAfterEvent();finish()}}
