@@ -2641,6 +2641,7 @@ async function importOfficialSoundPack(file){
  try{
   if(!file)throw new Error('Choisis un pack TRIPLE IMPACT.');
   if(file.size>1000*1024*1024)throw new Error('Le pack dépasse la limite de 1 Go.');
+  if(navigator.storage&&navigator.storage.estimate){const estimate=await navigator.storage.estimate(),available=Number(estimate.quota)-Number(estimate.usage);if(Number.isFinite(available)&&available>0&&available<file.size*1.05)throw new Error('Espace de stockage insuffisant : libère de la place avant d’installer ce pack.');}
   if(status)status.textContent='Lecture du pack…';
   let manifest,entryMap=new Map();
   const signature=new Uint8Array(await file.slice(0,4).arrayBuffer());
