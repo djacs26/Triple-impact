@@ -30,3 +30,9 @@ Cette archive contient une application web installable (PWA), pas un APK natif.
 IMPORTANT
 Les variantes de loisir (Killer, Shanghai, Halve-It, Baseball, etc.) peuvent différer selon les groupes. Les règles résumées dans l'application décrivent la variante programmée ; convenir de la variante avant la partie.
 La syntaxe JavaScript a été contrôlée avec Node.js. Cette vérification ne remplace pas une campagne complète de tests en conditions réelles sur plusieurs téléphones.
+
+PACK OFFICIEL DE SONS
+- Le menu Bibliothèque de sons permet de préparer un pack ZIP officiel.
+- Installer / mettre à jour les effets accepte un nouveau ZIP et actualise les entrées provenant du même pack officiel.
+- Les affectations et sons personnels déjà présents ne sont pas écrasés.
+- Les sons officiels installés sont conservés localement pour une utilisation hors connexion.
