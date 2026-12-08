@@ -1,5 +1,5 @@
-const CACHE='triple-impact-v253';;;;;;
-const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./lame.min.js'];
+const CACHE='triple-impact-v254';;;;;;
+const FILES=['./','./index.html','./manifest.webmanifest','./logo.png','./lame.min.js'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))));
