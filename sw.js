@@ -1,4 +1,4 @@
-const CACHE='triple-impact-v252';;;;;;
+const CACHE='triple-impact-v253';;;;;;
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./lame.min.js'];
 
 self.addEventListener('install',event=>{
