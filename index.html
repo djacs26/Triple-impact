@@ -2866,6 +2866,7 @@ const aEl=$('#statsHeadA'),bEl=$('#statsHeadB'),target=$('#statsHeadToHead');
 if(!target)return;
 const a=aEl&&aEl.value,b=bEl&&bEl.value;
 if(!a||!b||a===b){target.innerHTML='<p class="muted">Choisis deux joueurs différents pour afficher leur comparaison.</p>';return}
+const picker=$('#statsComparePicker');if(picker)picker.hidden=true;
 const allGames=(stats.detailGames||[]).filter(g=>(g.players||[]).some(p=>p.name===a)&&(g.players||[]).some(p=>p.name===b));
 const modeOptions=[...new Set(allGames.map(g=>g.mode).filter(Boolean))];
 const selectedMode=target.dataset.compareMode||'all';
