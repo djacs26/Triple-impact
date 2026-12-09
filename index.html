@@ -2408,7 +2408,71 @@ input::placeholder,textarea::placeholder{color:#7f9182!important}
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
-\n/* V228 — Statistiques détaillées en sous-menus compacts */\n.stats-submenu{border:1px solid var(--line);border-radius:13px;margin:9px 0;background:var(--panel2);overflow:hidden}\n.stats-submenu>summary{cursor:pointer;list-style:none;padding:13px 15px;font-weight:850;display:flex;align-items:center;gap:8px}\n.stats-submenu>summary::-webkit-details-marker{display:none}\n.stats-submenu>summary:after{content:'＋';margin-left:auto;color:var(--lime);font-weight:900}\n.stats-submenu[open]>summary:after{content:'−'}\n.stats-submenu-content{padding:0 12px 13px}\n.stats-table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}\n.stats-table th,.stats-table td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}\n.stats-table thead th{color:var(--lime);font-weight:900}\n</style></head><body><div class="app">
+\n/* V228 — Statistiques détaillées en sous-menus compacts */\n.stats-submenu{border:1px solid var(--line);border-radius:13px;margin:9px 0;background:var(--panel2);overflow:hidden}\n.stats-submenu>summary{cursor:pointer;list-style:none;padding:13px 15px;font-weight:850;display:flex;align-items:center;gap:8px}\n.stats-submenu>summary::-webkit-details-marker{display:none}\n.stats-submenu>summary:after{content:'＋';margin-left:auto;color:var(--lime);font-weight:900}\n.stats-submenu[open]>summary:after{content:'−'}\n.stats-submenu-content{padding:0 12px 13px}\n.stats-table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}\n.stats-table th,.stats-table td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}\n.stats-table thead th{color:var(--lime);font-weight:900}\n
+.tic-shell{margin:12px -8px 0;padding:10px 8px 22px;background:#050a07;color:#f5f8f2;border-radius:16px;overflow:hidden;font-family:inherit}
+.tic-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.tic-heading>div{display:flex;align-items:center;gap:9px;min-width:0}
+.tic-heading h2{font-size:clamp(16px,4.7vw,22px);line-height:1.08;margin:0;font-weight:900}
+.tic-heading small{display:block;color:#aab7ad;font-size:11px;margin-top:3px}
+.tic-kicker{font-size:25px;color:#b8ff16}
+.tic-heading select{max-width:118px;min-width:96px;background:#08140c;color:#fff;border:1px solid #9af500;border-radius:10px;padding:8px 5px;font-size:11px;font-weight:800}
+.tic-players{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:4px;margin-bottom:12px}
+.tic-player{min-width:0;min-height:82px;padding:8px 6px;border:2px solid;border-radius:17px;display:flex;align-items:center;gap:6px;background:linear-gradient(130deg,#142316,#07100b);box-shadow:0 0 12px #80f00022}
+.tic-player-a{border-color:#9bff00;box-shadow:0 0 13px #9bff0055}
+.tic-player-b{border-color:#14baff;box-shadow:0 0 13px #14baff55}
+.tic-avatar{width:37px;height:37px;flex:0 0 37px;border:2px solid #baff16;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#101b12}
+.tic-player-b .tic-avatar{border-color:#14baff}
+.tic-player-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.tic-player-info>b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tic-player-info>span{font-size:11px;white-space:nowrap}
+.tic-player-info small{font-size:10px;white-space:nowrap;color:#c5d0c8}
+.tic-rate{font-size:11px;padding:5px;border:1px solid currentColor;border-radius:12px;white-space:nowrap;margin-left:auto}
+.tic-player-a .tic-rate{color:#baff16}.tic-player-b .tic-rate{color:#20c5ff}
+.tic-vs{font-size:12px;text-align:center;font-weight:1000;color:#d9ff7c;text-shadow:0 0 8px #9f0}
+.tic-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 12px}
+.tic-tabs button{min-width:0;padding:8px 2px;background:#101a13;color:#eaf1e9;border:1px solid #647b4a;border-radius:10px;font-size:10px;font-weight:800;white-space:nowrap}
+.tic-tabs button.active{background:linear-gradient(120deg,#a4ff20,#48d900);color:#071006;border-color:#c9ff63;box-shadow:0 0 10px #8f0}
+.tic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:7px}
+.tic-card{min-width:0;background:linear-gradient(145deg,#101d14,#07100b);border:1px solid #8ce900;border-radius:14px;padding:8px 7px;margin-bottom:7px;box-shadow:inset 0 0 12px #79ed0010}
+.tic-grid .tic-card{margin:0}
+.tic-card h3{font-size:12px;line-height:1.15;margin:0 0 7px;padding-bottom:6px;border-bottom:1px solid #536a4a;font-weight:900;color:#f2f7ee}
+.tic-wide{width:100%}
+.tic-table-wrap{width:100%;overflow-x:auto}
+.tic-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:9px;line-height:1.2}
+.tic-table th,.tic-table td{padding:5px 3px;border-bottom:1px solid #455448;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+.tic-table th:first-child{text-align:left}
+.tic-table thead th{font-weight:900;color:#d9e8d8}
+.tic-table thead th:nth-child(2){color:#aaff25}.tic-table thead th:nth-child(3){color:#34caff}
+.tic-table tbody th{font-weight:700;color:#edf3ed}
+.tic-table td{color:#e2ebe2}
+.tic-a-head{background:#236e0b}.tic-b-head{background:#075e91}
+.tic-green-text{color:#b4ff24!important;font-weight:900}.tic-blue-text{color:#38caff!important;font-weight:900}
+.tic-mini{padding:7px;background:#111d14;border:1px solid #334b35;border-radius:10px;min-width:0}
+.tic-mini b{display:block;font-size:16px}.tic-mini small{display:block;color:#aab7ac;font-size:10px}
+.tic-donuts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tic-donut-side{display:flex;align-items:center;gap:7px;min-width:0}
+.tic-donut{width:64px;height:64px;flex:0 0 64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#0b130d 0 48%,transparent 50%),conic-gradient(#72ed00 0 var(--p1),#159eff var(--p1) var(--p2),#e52bc4 var(--p2) 100%);box-shadow:0 0 8px #7f0}
+.tic-donut b{font-size:15px}.tic-donut small{font-size:8px;color:#cbd5ca}
+.tic-legend{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:9px}
+.tic-legend span{display:flex;align-items:center;gap:4px;white-space:normal}
+.tic-dot{display:inline-block;width:8px;height:8px;border-radius:2px;flex:0 0 8px}
+.tic-green{background:#7cf000}.tic-blue{background:#19baff}.tic-pink{background:#e52bc4}
+.tic-chart{padding:6px 2px 2px}
+.tic-chart-legend{display:flex;justify-content:flex-end;gap:12px;font-size:10px;margin-bottom:5px}
+.tic-chart-legend span{display:flex;align-items:center;gap:4px}
+.tic-bars{height:112px;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));align-items:end;gap:2px;border-bottom:1px solid #809080;background:repeating-linear-gradient(to bottom,transparent 0,transparent 21px,#344638 22px)}
+.tic-bar-group{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.tic-bar-pair{height:calc(100% - 13px);width:100%;display:flex;align-items:flex-end;justify-content:center;gap:1px}
+.tic-bar{display:block;width:40%;min-height:1px;border-radius:3px 3px 0 0}
+.tic-bar-a{background:#83f000}.tic-bar-b{background:#16baff}
+.tic-bar-group small{height:13px;font-size:8px;color:#dce7dc}
+.tic-note{font-size:10px;line-height:1.35;color:#9eaca1;margin:7px 2px}
+.tic-progress-line{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:6px 0;border-bottom:1px solid #344638;font-size:10px}
+.tic-progress-line>b{min-width:50px}
+.tic-progress-line span{padding:4px 5px;background:#17231a;border-radius:5px;white-space:nowrap}
+@media(min-width:520px){.tic-shell{padding:14px}.tic-card{padding:12px}.tic-card h3{font-size:15px}.tic-table{font-size:12px}.tic-table th,.tic-table td{padding:8px 6px}.tic-player{padding:12px}.tic-player-info>b{font-size:17px}.tic-player-info>span{font-size:15px}.tic-tabs button{font-size:12px;padding:10px}.tic-donut{width:86px;height:86px;flex-basis:86px}.tic-legend{font-size:11px}.tic-bars{height:160px}}
+@media(max-width:350px){.tic-player{gap:3px;padding:6px 4px}.tic-avatar{width:30px;height:30px;flex-basis:30px;font-size:18px}.tic-player-info>b{font-size:11px}.tic-player-info>span{font-size:10px}.tic-rate{font-size:9px;padding:3px}.tic-tabs button{font-size:8px}.tic-table{font-size:8px}.tic-donut{width:54px;height:54px;flex-basis:54px}.tic-legend{font-size:8px}}
+</style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./logo.jpg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
 <script>
@@ -2798,66 +2862,107 @@ detail('▸ Classement comparatif de tous les joueurs','<div style="overflow-x:a
 info('Statistiques',content);const root=$('#infoContent');if(root&&!root.dataset.statsBound){root.dataset.statsBound='1';root.addEventListener('change',e=>{if(e.target.id==='statsPlayerFilter'||e.target.id==='statsModeFilter')renderStatsDashboard()});root.addEventListener('click',e=>{if(e.target.closest('#statsRefreshBtn'))renderStatsDashboard();if(e.target.closest('#statsResetBtn')){if(confirm('Remettre toutes les statistiques à zéro ? Les victoires, historiques et comparaisons seront effacés. Les joueurs, musiques et réglages seront conservés.')){stats={games:0,wins:{},draws:0,recent:[],detailGames:[]};save('ti_stats',stats);if(state?.players){state.players.forEach(p=>{p.visitLog=[]});persistActiveGame()}renderStatsDashboard()}}if(e.target.closest('#statsOpenCompare')){const picker=$('#statsComparePicker');if(picker)picker.hidden=!picker.hidden}if(e.target.closest('#statsValidateCompare'))renderHeadToHead()})}
 }
 function renderHeadToHead(){
-const a=$('#statsHeadA')?.value,b=$('#statsHeadB')?.value,target=$('#statsHeadToHead');if(!target)return;
+const aEl=$('#statsHeadA'),bEl=$('#statsHeadB'),target=$('#statsHeadToHead');
+if(!target)return;
+const a=aEl&&aEl.value,b=bEl&&bEl.value;
 if(!a||!b||a===b){target.innerHTML='<p class="muted">Choisis deux joueurs différents pour afficher leur comparaison.</p>';return}
-const games=(stats.detailGames||[]).filter(g=>(g.players||[]).some(p=>p.name===a)&&(g.players||[]).some(p=>p.name===b));
-let winsA=0,winsB=0,draws=0;
-const pct=(n,total)=>total?(n/total*100).toFixed(1)+' %':'—';
-const metric=name=>{
- const visits=games.flatMap(g=>(g.players||[]).filter(p=>p.name===name).flatMap(p=>p.visitLog||[]));
- const darts=visits.flatMap(v=>v.darts||[]);
- const score=visits.reduce((t,v)=>t+(v.bust?0:(v.score||0)),0);
- const singles=darts.filter(d=>d.m===1).length,doubles=darts.filter(d=>d.m===2).length,triples=darts.filter(d=>d.m===3).length,misses=darts.filter(d=>d.n===0).length,bulls=darts.filter(d=>d.n===25).length;
- const checkouts=visits.filter(v=>v.checkout).length,busts=visits.filter(v=>v.bust).length;
- const bands=[visits.filter(v=>v.score<40).length,visits.filter(v=>v.score>=40&&v.score<=59).length,visits.filter(v=>v.score>=60&&v.score<=99).length,visits.filter(v=>v.score>=100&&v.score<=139).length,visits.filter(v=>v.score>=140&&v.score<=179).length,visits.filter(v=>v.score===180).length];
- const numbers=Array.from({length:20},(_,i)=>{const n=20-i,hit=darts.filter(d=>d.n===n);return {n,total:hit.length,s:hit.filter(d=>d.m===1).length,d:hit.filter(d=>d.m===2).length,t:hit.filter(d=>d.m===3).length}});
- const doublesByNumber=Array.from({length:20},(_,i)=>{const n=i+1,h=darts.filter(d=>d.n===n&&d.m===2).length,fin=visits.filter(v=>v.checkout&&(()=>{const last=[...(v.darts||[])].reverse().find(d=>d.pts>0);return last&&last.n===n&&last.m===2})()).length;return {n,h,fin}});
- const lastDouble=doublesByNumber.reduce((best,x)=>x.fin>best.fin?x:best,{n:0,fin:0});
- const favoriteNumber=numbers.reduce((best,x)=>x.total>best.total?x:best,{n:0,total:0});
- return {visits,darts,score,avg:visits.length?score/visits.length:0,singles,doubles,triples,misses,bulls,checkouts,busts,bands,numbers,doublesByNumber,lastDouble,favoriteNumber};
+const allGames=(stats.detailGames||[]).filter(g=>(g.players||[]).some(p=>p.name===a)&&(g.players||[]).some(p=>p.name===b));
+const modeOptions=[...new Set(allGames.map(g=>g.mode).filter(Boolean))];
+const selectedMode=target.dataset.compareMode||'all';
+const games=allGames.filter(g=>selectedMode==='all'||g.mode===selectedMode);
+const pct=(n,total)=>total?(n/total*100).toFixed(1).replace('.',',')+' %':'—';
+const modeNames={x01:'X01',cricket:'Cricket',countup:'Count-Up',practice:'Entraînement',clock:'Autour de l’horloge',shanghai:'Shanghai',halve:'Halve-It',baseball:'Baseball',killer:'Killer'};
+const safe=n=>esc(String(n));
+const getPlayer=(g,n)=>(g.players||[]).find(p=>p.name===n)||{};
+const won=(g,n)=>{
+ if(g.result==='draw')return false;
+ if(g.teamMode){const p=getPlayer(g,n),team=Number(String(g.winner||'').replace('Équipe ',''));return p.teamId!=null&&p.teamId===team}
+ return g.winner===n;
 };
-const ma=metric(a),mb=metric(b);
-const details=games.map(g=>{
- let winnerA=false,winnerB=false;
- if(g.result==='draw')draws++;
- else if(g.teamMode){const pa=g.players.find(p=>p.name===a),pb=g.players.find(p=>p.name===b),winningTeam=Number(String(g.winner||'').replace('Équipe ',''));winnerA=!!pa&&pa.teamId===winningTeam;winnerB=!!pb&&pb.teamId===winningTeam}
- else{winnerA=g.winner===a;winnerB=g.winner===b}
- if(winnerA)winsA++;else if(winnerB)winsB++;else if(g.result!=='draw')draws++;
- return '<div class="music-card"><strong>'+new Date(g.date).toLocaleDateString('fr-FR')+' · '+esc(({x01:'X01',cricket:'Cricket',countup:'Compte à rebours',practice:'Entraînement',clock:'Horloge',shanghai:'Shanghai',halve:'Halve-It',baseball:'Baseball',killer:'Killer'})[g.mode]||g.mode)+'</strong><small>'+(g.result==='draw'?'Égalité':winnerA?'Victoire de '+esc(a):winnerB?'Victoire de '+esc(b):'Résultat non déterminé')+(g.teamMode?' · équipes':'')+'</small></div>';
-});
-const tile=(v,l)=>'<div class="tile"><b>'+v+'</b><small>'+l+'</small></div>';
+const metric=(name)=>{
+ const entries=games.flatMap(g=>{const p=getPlayer(g,name);return (p.visitLog||[]).map(v=>({v,g}))});
+ const visits=entries.map(x=>x.v),darts=visits.flatMap(v=>v.darts||[]);
+ const score=visits.reduce((t,v)=>t+(v.bust?0:(v.score||0)),0);
+ const singles=darts.filter(d=>d.m===1).length,doubles=darts.filter(d=>d.m===2).length,triples=darts.filter(d=>d.m===3).length,misses=darts.filter(d=>d.n===0).length,bulls=darts.filter(d=>d.n===25||d.n===50).length;
+ const checkouts=visits.filter(v=>v.checkout).length,busts=visits.filter(v=>v.bust).length;
+ const bands=[visits.filter(v=>(v.bust?0:(v.score||0))<40).length,visits.filter(v=>!v.bust&&v.score>=40&&v.score<=59).length,visits.filter(v=>!v.bust&&v.score>=60&&v.score<=99).length,visits.filter(v=>!v.bust&&v.score>=100&&v.score<=139).length,visits.filter(v=>!v.bust&&v.score>=140&&v.score<=179).length,visits.filter(v=>!v.bust&&v.score===180).length];
+ const numbers=Array.from({length:20},(_,i)=>{const n=20-i,hit=darts.filter(d=>d.n===n);return {n,total:hit.length,s:hit.filter(d=>d.m===1).length,d:hit.filter(d=>d.m===2).length,t:hit.filter(d=>d.m===3).length}});
+ const doublesByNumber=Array.from({length:20},(_,i)=>{const n=i+1,h=darts.filter(d=>d.n===n&&d.m===2).length,fin=visits.filter(v=>v.checkout&&(()=>{const last=[...(v.darts||[])].reverse().find(d=>d.pts>0);return !!last&&last.n===n&&last.m===2})()).length;return {n,h,fin}});
+ const finishTotal=doublesByNumber.reduce((t,x)=>t+x.fin,0);
+ const finishSorted=doublesByNumber.slice().sort((x,y)=>y.fin-x.fin);
+ const hitSorted=numbers.slice().sort((x,y)=>y.total-x.total);
+ const matches=games.filter(g=>(g.players||[]).some(p=>p.name===name)).length;
+ const wins=games.filter(g=>won(g,name)).length;
+ const losses=games.filter(g=>g.result!=='draw'&&!won(g,name)&&((g.players||[]).some(p=>p.name===name))).length;
+ return {visits,darts,score,singles,doubles,triples,misses,bulls,checkouts,busts,bands,numbers,doublesByNumber,finishTotal,finishSorted,hitSorted,matches,wins,losses,avg:visits.length?score/visits.length:0,avg3:darts.length?score/darts.length*3:0,best:visits.length?Math.max(...visits.map(v=>v.bust?0:(v.score||0))):0};
+};
+const A=metric(a),B=metric(b);
+let draws=games.filter(g=>g.result==='draw').length;
+const rateA=pct(A.wins,A.matches),rateB=pct(B.wins,B.matches);
+const playerCard=(name,m,cls)=>'<div class="tic-player '+cls+'"><div class="tic-avatar">🎯</div><div class="tic-player-info"><b>'+safe(name)+'</b><span>Moy. <strong>'+m.avg.toFixed(1).replace('.',',')+'</strong></span><small>V : '+m.wins+' | D : '+m.losses+'</small></div><b class="tic-rate">'+rateAFor(m)+'</b></div>';
+function rateAFor(m){return pct(m.wins,m.matches)}
+const tile=(value,label)=>'<div class="tic-mini"><b>'+value+'</b><small>'+label+'</small></div>';
+const table=(headers,rows,cls)=>'<div class="tic-table-wrap"><table class="tic-table '+(cls||'')+'"><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
 const row=(label,x,y)=>'<tr><th>'+label+'</th><td>'+x+'</td><td>'+y+'</td></tr>';
-const statTable=(rows)=>'<div style="overflow-x:auto"><table class="stats-table"><thead><tr><th>Statistique</th><th>'+esc(a)+'</th><th>'+esc(b)+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
-const bandLabels=['Moins de 40','40 à 59','60 à 99','100 à 139','140 à 179','180'];
-const performanceRows=
- row('Parties comparées',games.length,games.length)+
- row('Volées enregistrées',ma.visits.length,mb.visits.length)+
- row('Moyenne / volée',ma.avg.toFixed(1),mb.avg.toFixed(1))+
- row('Moyenne / 3 fléchettes',ma.darts.length?(ma.score/ma.darts.length*3).toFixed(1):'—',mb.darts.length?(mb.score/mb.darts.length*3).toFixed(1):'—')+
- row('Points cumulés',ma.score,mb.score)+
- row('Meilleure volée',ma.visits.length?Math.max(...ma.visits.map(v=>v.bust?0:(v.score||0))):'—',mb.visits.length?Math.max(...mb.visits.map(v=>v.bust?0:(v.score||0))):'—')+
- row('Fléchettes lancées',ma.darts.length,mb.darts.length)+
- row('Sorties réussies',ma.checkouts+' · '+pct(ma.checkouts,ma.visits.length)+' des volées',mb.checkouts+' · '+pct(mb.checkouts,mb.visits.length)+' des volées')+
- row('BUST',ma.busts+' · '+pct(ma.busts,ma.visits.length),mb.busts+' · '+pct(mb.busts,mb.visits.length));
-const dartRows=
- row('Simples',ma.singles+' · '+pct(ma.singles,ma.darts.length),mb.singles+' · '+pct(mb.singles,mb.darts.length))+
- row('Doubles touchés',ma.doubles+' · '+pct(ma.doubles,ma.darts.length),mb.doubles+' · '+pct(mb.doubles,mb.darts.length))+
- row('Triples touchés',ma.triples+' · '+pct(ma.triples,ma.darts.length),mb.triples+' · '+pct(mb.triples,mb.darts.length))+
- row('MISS',ma.misses+' · '+pct(ma.misses,ma.darts.length),mb.misses+' · '+pct(mb.misses,mb.darts.length))+
- row('Bull (25 ou 50)',ma.bulls+' · '+pct(ma.bulls,ma.darts.length),mb.bulls+' · '+pct(mb.bulls,mb.darts.length));
-const bandRows=bandLabels.map((label,i)=>row(label,ma.bands[i]+' · '+pct(ma.bands[i],ma.visits.length),mb.bands[i]+' · '+pct(mb.bands[i],mb.visits.length))).join('');
-const numberRows=ma.numbers.map((x,i)=>{const y=mb.numbers[i];return row(x.n,x.total+' · '+pct(x.total,ma.darts.length)+' (S '+x.s+' / D '+x.d+' / T '+x.t+')',y.total+' · '+pct(y.total,mb.darts.length)+' (S '+y.s+' / D '+y.d+' / T '+y.t+')')}).join('');
-const doubleRows=ma.doublesByNumber.map((x,i)=>{const y=mb.doublesByNumber[i];return row('D'+x.n,x.h+' touchés · '+pct(x.h,ma.darts.length)+' des fléchettes · '+x.fin+' finitions',y.h+' touchés · '+pct(y.h,mb.darts.length)+' des fléchettes · '+y.fin+' finitions')}).join('');
-const bestA=ma.lastDouble.fin?'D'+ma.lastDouble.n:'—',bestB=mb.lastDouble.fin?'D'+mb.lastDouble.n:'—';
-target.innerHTML=
- '<div class="row">'+tile(games.length,'Confrontations')+tile(winsA,'Victoires '+esc(a)) +tile(winsB,'Victoires '+esc(b))+tile(draws,'Égalités')+'</div>'+
- '<h4>Comparaison des performances</h4>'+statTable(performanceRows)+
- '<h4>Précision et répartition des fléchettes</h4>'+statTable(dartRows)+
- '<h4>Répartition des scores</h4>'+statTable(bandRows)+
- '<h4>Pourcentage par numéro · 20 à 1</h4>'+statTable(numberRows)+
- '<h4>Doubles touchés et doubles de finition</h4><div class="row">'+tile(bestA,'Double de finition le plus fréquent · '+esc(a))+tile(bestB,'Double de finition le plus fréquent · '+esc(b))+'</div>'+statTable(doubleRows)+
- '<p class="muted">Les pourcentages des numéros et des doubles sont calculés sur les fléchettes enregistrées. Les finitions comptent les manches terminées sur ce double. Le taux de réussite des tentatives de doubles ne peut pas encore être calculé, car les doubles visés mais ratés ne sont pas enregistrés.</p>'+
- '<h4>Historique des confrontations</h4>'+(details.length?details.join(''):'<p class="muted">Aucune partie enregistrée entre ces deux joueurs pour le moment.</p>');
+const compareHeader='<thead><tr><th>Statistique</th><th class="tic-a-head">'+safe(a)+'</th><th class="tic-b-head">'+safe(b)+'</th></tr></thead>';
+const compareTable=rows=>'<div class="tic-table-wrap"><table class="tic-table">'+compareHeader+'<tbody>'+rows.join('')+'</tbody></table></div>';
+const donut=(m,color)=>{
+ const total=m.darts.length||1,sp=m.singles/total*100,dp=m.doubles/total*100,tp=m.triples/total*100;
+ return '<div class="tic-donut-side"><div class="tic-donut" style="--p1:'+sp+'%;--p2:'+(sp+dp)+'%;--c:'+color+'"><b>'+m.darts.length+'</b><small>touchées</small></div><div class="tic-legend"><span><i class="tic-dot tic-green"></i>Simples '+m.singles+' ('+pct(m.singles,total)+')</span><span><i class="tic-dot tic-blue"></i>Doubles '+m.doubles+' ('+pct(m.doubles,total)+')</span><span><i class="tic-dot tic-pink"></i>Triples '+m.triples+' ('+pct(m.triples,total)+')</span></div></div>';
+};
+const scoreRows=['< 40','40 – 59','60 – 99','100 – 139','140 – 179','180'].map((l,i)=>row(l,A.bands[i]+' ('+pct(A.bands[i],A.visits.length)+')',B.bands[i]+' ('+pct(B.bands[i],B.visits.length)+')'));
+const numberRows=A.numbers.map((x,i)=>{const y=B.numbers[i];return row(x.n,x.total+' ('+pct(x.total,A.darts.length)+') · S '+x.s+' / D '+x.d+' / T '+x.t,y.total+' ('+pct(y.total,B.darts.length)+') · S '+y.s+' / D '+y.d+' / T '+y.t)});
+const doubleRows=A.doublesByNumber.map((x,i)=>{const y=B.doublesByNumber[i];return row('D'+x.n,x.h+' touchés ('+pct(x.h,A.darts.length)+') · '+x.fin+' finitions',y.h+' touchés ('+pct(y.h,B.darts.length)+') · '+y.fin+' finitions')});
+const finishRows=A.doublesByNumber.map((x,i)=>{const y=B.doublesByNumber[i];return row('D'+x.n,x.fin+' ('+pct(x.fin,A.finishTotal)+')',y.fin+' ('+pct(y.fin,B.finishTotal)+')')}).filter((r,i)=>A.doublesByNumber[i].fin||B.doublesByNumber[i].fin);
+const topA=A.hitSorted.slice(0,3),topB=B.hitSorted.slice(0,3);
+const topRows=[0,1,2].map(i=>{const x=topA[i],y=topB[i];return row('N° '+(i+1),(x&&x.total?x.n+' · '+x.total+' ('+pct(x.total,A.darts.length)+')':'—'),(y&&y.total?y.n+' · '+y.total+' ('+pct(y.total,B.darts.length)+')':'—'))});
+const generalRows=[
+ row('Parties jouées',A.matches,B.matches),row('Victoires',A.wins,B.wins),row('Défaites',A.losses,B.losses),row('Taux de victoire',rateA,rateB),row('Volées jouées',A.visits.length,B.visits.length),row('Points cumulés',A.score.toLocaleString('fr-FR'),B.score.toLocaleString('fr-FR'))
+];
+const averageRows=[
+ row('Moyenne / volée','<b class="tic-green-text">'+A.avg.toFixed(1).replace('.',',')+'</b>','<b class="tic-blue-text">'+B.avg.toFixed(1).replace('.',',')+'</b>'),
+ row('Moyenne / 3 fléchettes',A.avg3.toFixed(1).replace('.',','),B.avg3.toFixed(1).replace('.',',')),
+ row('Meilleure volée',A.best,B.best),
+ row('Fléchettes lancées',A.darts.length,B.darts.length)
+];
+const dartRows=[
+ row('Simples',A.singles+' ('+pct(A.singles,A.darts.length)+')',B.singles+' ('+pct(B.singles,B.darts.length)+')'),
+ row('Doubles',A.doubles+' ('+pct(A.doubles,A.darts.length)+')',B.doubles+' ('+pct(B.doubles,B.darts.length)+')'),
+ row('Triples',A.triples+' ('+pct(A.triples,A.darts.length)+')',B.triples+' ('+pct(B.triples,B.darts.length)+')'),
+ row('MISS',A.misses+' ('+pct(A.misses,A.darts.length)+')',B.misses+' ('+pct(B.misses,B.darts.length)+')'),
+ row('Bull',A.bulls+' ('+pct(A.bulls,A.darts.length)+')',B.bulls+' ('+pct(B.bulls,B.darts.length)+')')
+];
+const finishSummaryRows=[
+ row('BUST',A.busts+' ('+pct(A.busts,A.visits.length)+')',B.busts+' ('+pct(B.busts,B.visits.length)+')'),
+ row('Sorties réussies',A.checkouts+' ('+pct(A.checkouts,A.visits.length)+')',B.checkouts+' ('+pct(B.checkouts,B.visits.length)+')'),
+ row('Sorties finies sur double',A.finishTotal+' ('+pct(A.finishTotal,A.checkouts)+')',B.finishTotal+' ('+pct(B.finishTotal,B.checkouts)+')'),
+ row('Double de finition favori',A.finishSorted[0]&&A.finishSorted[0].fin?'D'+A.finishSorted[0].n+' ('+A.finishSorted[0].fin+')':'—',B.finishSorted[0]&&B.finishSorted[0].fin?'D'+B.finishSorted[0].n+' ('+B.finishSorted[0].fin+')':'—')
+];
+const barChart=()=>{
+ const max=Math.max(1,...A.numbers.map(x=>x.total),...B.numbers.map(x=>x.total));
+ return '<div class="tic-chart"><div class="tic-chart-legend"><span><i class="tic-dot tic-green"></i>'+safe(a)+'</span><span><i class="tic-dot tic-blue"></i>'+safe(b)+'</span></div><div class="tic-bars">'+A.numbers.map((x,i)=>{const y=B.numbers[i],ha=x.total/max*100,hb=y.total/max*100;return '<div class="tic-bar-group"><div class="tic-bar-pair"><i class="tic-bar tic-bar-a" style="height:'+ha+'%"></i><i class="tic-bar tic-bar-b" style="height:'+hb+'%"></i></div><small>'+x.n+'</small></div>'}).join('')+'</div></div>';
+};
+const overview='<div class="tic-grid tic-grid-top"><section class="tic-card"><h3>🏆 Statistiques générales</h3>'+compareTable(generalRows)+'</section><section class="tic-card"><h3>▥ Moyennes et efficacité</h3>'+compareTable(averageRows)+'</section></div>'+
+'<section class="tic-card tic-wide"><h3>◎ Répartition des touches</h3><div class="tic-donuts">'+donut(A,'#79f000')+donut(B,'#20baff')+'</div></section>'+
+'<div class="tic-grid"><section class="tic-card"><h3>▥ Scores par volée</h3>'+compareTable(scoreRows)+'</section><section class="tic-card"><h3>⚑ Efficacité et sorties</h3>'+compareTable(finishSummaryRows)+'</section></div>'+
+'<div class="tic-grid"><section class="tic-card"><h3>🏅 Top 3 des numéros touchés</h3>'+compareTable(topRows)+'</section><section class="tic-card"><h3>◎ Doubles (D1 → D20)</h3>'+compareTable([row('Doubles touchés',A.doubles+' ('+pct(A.doubles,A.darts.length)+')',B.doubles+' ('+pct(B.doubles,B.darts.length)+')'),row('Doubles de finition',A.finishTotal,B.finishTotal),row('Meilleur double touché',A.doublesByNumber.slice().sort((x,y)=>y.h-x.h)[0].h?'D'+A.doublesByNumber.slice().sort((x,y)=>y.h-x.h)[0].n:'—',B.doublesByNumber.slice().sort((x,y)=>y.h-x.h)[0].h?'D'+B.doublesByNumber.slice().sort((x,y)=>y.h-x.h)[0].n:'—')])+'</section></div>'+
+'<section class="tic-card tic-wide"><h3>▥ Répartition des touches par numéro (20 → 1)</h3>'+barChart()+'</section>';
+const tabContent={
+ synthesis:overview,
+ numbers:'<section class="tic-card"><h3>◎ Analyse par numéro · 20 à 1</h3>'+compareTable(numberRows)+'</section><section class="tic-card"><h3>Répartition graphique</h3>'+barChart()+'</section><p class="tic-note">Les pourcentages représentent la part des fléchettes enregistrées sur chaque numéro, pas la précision par rapport à la cible visée.</p>',
+ doubles:'<section class="tic-card"><h3>◎ Doubles touchés · D1 à D20</h3>'+compareTable(doubleRows)+'</section><p class="tic-note">Les doubles visés mais manqués ne sont pas encore enregistrés : le taux de réussite des tentatives n’est donc pas calculable. Les pourcentages indiquent la part des fléchettes touchant un double.</p>',
+ finishes:'<section class="tic-card"><h3>⚑ Finitions par double</h3>'+compareTable(finishRows.length?finishRows:[row('Aucune finition enregistrée','0','0')])+'</section><section class="tic-card"><h3>Résumé des sorties</h3>'+compareTable(finishSummaryRows)+'</section>',
+ scores:'<section class="tic-card"><h3>▥ Répartition des scores par volée</h3>'+compareTable(scoreRows)+'</section><section class="tic-card"><h3>Meilleures performances</h3>'+compareTable([row('Meilleure volée',A.best,B.best),row('Moyenne / volée',A.avg.toFixed(1),B.avg.toFixed(1)),row('Moyenne / 3 fléchettes',A.avg3.toFixed(1),B.avg3.toFixed(1))])+'</section>',
+ progress:(()=>{const ordered=games.slice().sort((x,y)=>new Date(x.date)-new Date(y.date));const vals=n=>ordered.map((g,i)=>{const p=getPlayer(g,n),vs=p.visitLog||[],pts=vs.reduce((t,v)=>t+(v.bust?0:(v.score||0)),0);return {i:i+1,avg:vs.length?pts/vs.length:0,date:new Date(g.date).toLocaleDateString('fr-FR')}});const series=(name,cls)=>'<div class="tic-progress-line"><b>'+safe(name)+'</b>'+vals(name).map(x=>'<span class="'+cls+'" title="Partie '+x.i+' · '+x.date+' : '+x.avg.toFixed(1)+' points par volée">'+x.avg.toFixed(1)+'</span>').join('')+'</div>';return '<section class="tic-card"><h3>↗ Progression par confrontation</h3><p class="tic-note">Moyenne de chaque joueur sur les parties enregistrées ensemble.</p>'+series(a,'tic-green-text')+series(b,'tic-blue-text')+'</section>'})()
+};
+target.innerHTML='<div class="tic-shell">'+
+'<div class="tic-heading"><div><span class="tic-kicker">⚖</span><div><h2>Comparaison de joueurs</h2><small>Analyse complète et détaillée</small></div></div><select id="ticMode"><option value="all">Tous les modes</option>'+modeOptions.map(m=>'<option value="'+safe(m)+'" '+(m===selectedMode?'selected':'')+'>'+(modeNames[m]||safe(m))+'</option>').join('')+'</select></div>'+
+'<div class="tic-players">'+playerCard(a,A,'tic-player-a')+'<div class="tic-vs">VS</div>'+playerCard(b,B,'tic-player-b')+'</div>'+
+'<nav class="tic-tabs"><button data-tab="synthesis" class="active">▥ Synthèse</button><button data-tab="numbers">◎ N°</button><button data-tab="doubles">◉ DBL</button><button data-tab="finishes">⚑ Finitions</button><button data-tab="scores">▥ Scores</button><button data-tab="progress">↗ Prog.</button></nav>'+
+'<div class="tic-tab-content">'+(tabContent[target.dataset.compareTab||'synthesis']||overview)+'</div>'+
+'<p class="tic-note">Comparaison calculée sur '+games.length+' partie(s) commune(s). Les taux sont calculés séparément sur les volées ou fléchettes de chaque joueur.</p></div>';
+const mode=$('#ticMode');if(mode)mode.addEventListener('change',()=>{target.dataset.compareMode=mode.value;renderHeadToHead()});
+target.querySelectorAll('.tic-tabs button').forEach(btn=>btn.addEventListener('click',()=>{target.dataset.compareTab=btn.dataset.tab;target.querySelectorAll('.tic-tabs button').forEach(x=>x.classList.toggle('active',x===btn));const box=target.querySelector('.tic-tab-content');if(box)box.innerHTML=tabContent[btn.dataset.tab]||overview}));
 }
 window.tripleImpactOpenStats=function(){try{renderStatsDashboard()}catch(error){console.error('TRIPLE IMPACT statistiques:',error);const status=document.getElementById('updateStatus');if(status){status.textContent='Erreur lors de l’ouverture des statistiques : '+(error&&error.message?error.message:'erreur inconnue');status.className='update-status show warn'}}};$('#statsBtn').onclick=window.tripleImpactOpenStats;$('#playersBtn').onclick=renderPlayers;$('#soundsBtn').onclick=()=>{renderSoundLibrary();requestAnimationFrame(()=>{window.scrollTo({top:0,left:0,behavior:'instant'});document.documentElement.scrollTop=0;document.body.scrollTop=0})};$('#studioBtn').onclick=()=>{renderStudio();show('studio');window.scrollTo({top:0,behavior:'auto'})};$('#studioHomeBtn').onclick=()=>show('home');
 let playerPhotoDBPromise=null,playerPhotoUrls=[];
