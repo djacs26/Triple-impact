@@ -2767,6 +2767,7 @@ const detail=(title,body,open=false)=>'<details class="stats-submenu" '+(open?'o
 const bands=[['Moins de 40',v=>v.score<40],['40 à 59',v=>v.score>=40&&v.score<=59],['60 à 99',v=>v.score>=60&&v.score<=99],['100 à 139',v=>v.score>=100&&v.score<=139],['140 à 179',v=>v.score>=140&&v.score<=179],['180',v=>v.score===180]];
 const bandHtml=bands.map(([label,test])=>{const n=visits.filter(test).length;return tile(n,label+' · '+pct(n,count)+' des volées')}).join('');
 const singles=darts.filter(d=>d.m===1).length,doubles=darts.filter(d=>d.m===2).length,triples=darts.filter(d=>d.m===3).length,misses=darts.filter(d=>d.n===0).length,bulls=darts.filter(d=>d.n===25).length;
+const busts=visits.filter(v=>v.bust).length,checkouts=visits.filter(v=>v.checkout).length,best=visits.length?Math.max(...visits.map(v=>v.bust?0:(v.score||0))):0;
 const hitNumbers=Array.from({length:20},(_,i)=>{const n=20-i,throws=darts.filter(d=>d.n===n),s=throws.filter(d=>d.m===1).length,db=throws.filter(d=>d.m===2).length,tr=throws.filter(d=>d.m===3).length;return {n,total:throws.length,s,db,tr,share:darts.length?throws.length/darts.length*100:0}});
 const doubleHits=Array.from({length:20},(_,i)=>{const n=i+1,h=darts.filter(d=>d.n===n&&d.m===2).length,finishes=visits.filter(v=>v.checkout&&(v.darts||[]).some(d=>d.n===n&&d.m===2)&&[...(v.darts||[])].reverse().find(d=>d.pts>0)?.n===n&&[...(v.darts||[])].reverse().find(d=>d.pts>0)?.m===2).length;return {n,h,finishes}});
 const bestHitNumber=hitNumbers.slice().sort((a,b)=>b.total-a.total)[0],bestDouble=doubleHits.slice().sort((a,b)=>b.h-a.h)[0],doubleFinishes=doubleHits.reduce((a,x)=>a+x.finishes,0);
@@ -2775,7 +2776,7 @@ const numberTable=hitNumbers.map(x=>'<tr><td>'+x.n+'</td><td>'+x.total+'</td><td
 const doubleTable=doubleHits.map(x=>'<tr><td>D'+x.n+'</td><td>'+x.h+'</td><td>'+pct(x.h,doubles)+'</td><td>'+x.finishes+'</td></tr>').join('');
 const finishTable=checkoutByDouble.map(x=>'<tr><td>D'+x.n+'</td><td>'+x.finishes+'</td><td>'+pct(x.finishes,checkouts)+'</td></tr>').join('');
 
-const busts=visits.filter(v=>v.bust).length,checkouts=visits.filter(v=>v.checkout).length,best=visits.length?Math.max(...visits.map(v=>v.bust?0:(v.score||0))):0;
+
 const modeLabels={x01:'X01',cricket:'Cricket',countup:'Compte à rebours',practice:'Entraînement',clock:'Horloge',shanghai:'Shanghai',halve:'Halve-It',baseball:'Baseball',killer:'Killer'};
 const modeOptions=[...new Set(games.map(g=>g.mode))].map(m=>'<option value="'+esc(m)+'" '+(selectedMode===m?'selected':'')+'>'+(modeLabels[m]||m)+'</option>').join('');
 const playerOptions=names.map(n=>'<option value="'+esc(n)+'" '+(selectedPlayer===n?'selected':'')+'>'+esc(n)+'</option>').join('');
