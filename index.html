@@ -2798,15 +2798,66 @@ detail('▸ Classement comparatif de tous les joueurs','<div style="overflow-x:a
 info('Statistiques',content);const root=$('#infoContent');if(root&&!root.dataset.statsBound){root.dataset.statsBound='1';root.addEventListener('change',e=>{if(e.target.id==='statsPlayerFilter'||e.target.id==='statsModeFilter')renderStatsDashboard()});root.addEventListener('click',e=>{if(e.target.closest('#statsRefreshBtn'))renderStatsDashboard();if(e.target.closest('#statsResetBtn')){if(confirm('Remettre toutes les statistiques à zéro ? Les victoires, historiques et comparaisons seront effacés. Les joueurs, musiques et réglages seront conservés.')){stats={games:0,wins:{},draws:0,recent:[],detailGames:[]};save('ti_stats',stats);if(state?.players){state.players.forEach(p=>{p.visitLog=[]});persistActiveGame()}renderStatsDashboard()}}if(e.target.closest('#statsOpenCompare')){const picker=$('#statsComparePicker');if(picker)picker.hidden=!picker.hidden}if(e.target.closest('#statsValidateCompare'))renderHeadToHead()})}
 }
 function renderHeadToHead(){
-const a=$('#statsHeadA')?.value,b=$('#statsHeadB')?.value,target=$('#statsHeadToHead');if(!target)return;if(!a||!b||a===b){target.innerHTML='<p class="muted">Choisis deux joueurs différents pour afficher leur comparaison.</p>';return}
+const a=$('#statsHeadA')?.value,b=$('#statsHeadB')?.value,target=$('#statsHeadToHead');if(!target)return;
+if(!a||!b||a===b){target.innerHTML='<p class="muted">Choisis deux joueurs différents pour afficher leur comparaison.</p>';return}
 const games=(stats.detailGames||[]).filter(g=>(g.players||[]).some(p=>p.name===a)&&(g.players||[]).some(p=>p.name===b));
 let winsA=0,winsB=0,draws=0;
-const metric=n=>{const entries=games.flatMap(g=>(g.players||[]).filter(p=>p.name===n).flatMap(p=>(p.visitLog||[]).map(v=>({v,game:g}))));const visits=entries.map(x=>x.v),darts=visits.flatMap(v=>v.darts||[]),score=visits.reduce((t,v)=>t+(v.bust?0:(v.score||0)),0),bands=[visits.filter(v=>v.score<40).length,visits.filter(v=>v.score>=40&&v.score<=59).length,visits.filter(v=>v.score>=60&&v.score<=99).length,visits.filter(v=>v.score>=100&&v.score<=139).length,visits.filter(v=>v.score>=140&&v.score<=179).length,visits.filter(v=>v.score===180).length];return {visits,darts,score,avg:visits.length?score/visits.length:0,singles:darts.filter(d=>d.m===1).length,doubles:darts.filter(d=>d.m===2).length,triples:darts.filter(d=>d.m===3).length,misses:darts.filter(d=>d.n===0).length,busts:visits.filter(v=>v.bust).length,bands}}
+const pct=(n,total)=>total?(n/total*100).toFixed(1)+' %':'—';
+const metric=name=>{
+ const visits=games.flatMap(g=>(g.players||[]).filter(p=>p.name===name).flatMap(p=>p.visitLog||[]));
+ const darts=visits.flatMap(v=>v.darts||[]);
+ const score=visits.reduce((t,v)=>t+(v.bust?0:(v.score||0)),0);
+ const singles=darts.filter(d=>d.m===1).length,doubles=darts.filter(d=>d.m===2).length,triples=darts.filter(d=>d.m===3).length,misses=darts.filter(d=>d.n===0).length,bulls=darts.filter(d=>d.n===25).length;
+ const checkouts=visits.filter(v=>v.checkout).length,busts=visits.filter(v=>v.bust).length;
+ const bands=[visits.filter(v=>v.score<40).length,visits.filter(v=>v.score>=40&&v.score<=59).length,visits.filter(v=>v.score>=60&&v.score<=99).length,visits.filter(v=>v.score>=100&&v.score<=139).length,visits.filter(v=>v.score>=140&&v.score<=179).length,visits.filter(v=>v.score===180).length];
+ const numbers=Array.from({length:20},(_,i)=>{const n=20-i,hit=darts.filter(d=>d.n===n);return {n,total:hit.length,s:hit.filter(d=>d.m===1).length,d:hit.filter(d=>d.m===2).length,t:hit.filter(d=>d.m===3).length}});
+ const doublesByNumber=Array.from({length:20},(_,i)=>{const n=i+1,h=darts.filter(d=>d.n===n&&d.m===2).length,fin=visits.filter(v=>v.checkout&&(()=>{const last=[...(v.darts||[])].reverse().find(d=>d.pts>0);return last&&last.n===n&&last.m===2})()).length;return {n,h,fin}});
+ const lastDouble=doublesByNumber.reduce((best,x)=>x.fin>best.fin?x:best,{n:0,fin:0});
+ const favoriteNumber=numbers.reduce((best,x)=>x.total>best.total?x:best,{n:0,total:0});
+ return {visits,darts,score,avg:visits.length?score/visits.length:0,singles,doubles,triples,misses,bulls,checkouts,busts,bands,numbers,doublesByNumber,lastDouble,favoriteNumber};
+};
 const ma=metric(a),mb=metric(b);
-const details=games.map(g=>{let winnerA=false,winnerB=false;if(g.result==='draw'){draws++}else if(g.teamMode){const pa=g.players.find(p=>p.name===a),pb=g.players.find(p=>p.name===b),winningTeam=Number(String(g.winner||'').replace('Équipe ',''));winnerA=pa.teamId===winningTeam;winnerB=pb.teamId===winningTeam}else{winnerA=g.winner===a;winnerB=g.winner===b}if(winnerA)winsA++;else if(winnerB)winsB++;else if(g.result!=='draw')draws++;return '<div class="music-card"><strong>'+new Date(g.date).toLocaleDateString('fr-FR')+' · '+esc(({x01:'X01',cricket:'Cricket',countup:'Compte à rebours',practice:'Entraînement',clock:'Horloge',shanghai:'Shanghai',halve:'Halve-It',baseball:'Baseball',killer:'Killer'})[g.mode]||g.mode)+'</strong><small>'+(g.result==='draw'?'Égalité':winnerA?'Victoire de '+esc(a):winnerB?'Victoire de '+esc(b):'Résultat non déterminé')+(g.teamMode?' · équipes':'')+'</small></div>'});
+const details=games.map(g=>{
+ let winnerA=false,winnerB=false;
+ if(g.result==='draw')draws++;
+ else if(g.teamMode){const pa=g.players.find(p=>p.name===a),pb=g.players.find(p=>p.name===b),winningTeam=Number(String(g.winner||'').replace('Équipe ',''));winnerA=!!pa&&pa.teamId===winningTeam;winnerB=!!pb&&pb.teamId===winningTeam}
+ else{winnerA=g.winner===a;winnerB=g.winner===b}
+ if(winnerA)winsA++;else if(winnerB)winsB++;else if(g.result!=='draw')draws++;
+ return '<div class="music-card"><strong>'+new Date(g.date).toLocaleDateString('fr-FR')+' · '+esc(({x01:'X01',cricket:'Cricket',countup:'Compte à rebours',practice:'Entraînement',clock:'Horloge',shanghai:'Shanghai',halve:'Halve-It',baseball:'Baseball',killer:'Killer'})[g.mode]||g.mode)+'</strong><small>'+(g.result==='draw'?'Égalité':winnerA?'Victoire de '+esc(a):winnerB?'Victoire de '+esc(b):'Résultat non déterminé')+(g.teamMode?' · équipes':'')+'</small></div>';
+});
 const tile=(v,l)=>'<div class="tile"><b>'+v+'</b><small>'+l+'</small></div>';
-const table=(label,x,y)=>'<tr><th>'+label+'</th><td>'+x+'</td><td>'+y+'</td></tr>';
-target.innerHTML='<div class="row">'+tile(games.length,'Confrontations')+tile(winsA,'Victoires '+esc(a))+tile(winsB,'Victoires '+esc(b))+tile(draws,'Égalités')+'</div><h4>Comparaison des performances</h4><div style="overflow-x:auto"><table class="stats-table"><thead><tr><th>Statistique</th><th>'+esc(a)+'</th><th>'+esc(b)+'</th></tr></thead><tbody>'+table('Volées',ma.visits.length,mb.visits.length)+table('Moyenne / volée',ma.avg.toFixed(1),mb.avg.toFixed(1))+table('Points cumulés',ma.score,mb.score)+table('Simples',ma.singles,mb.singles)+table('Doubles',ma.doubles,mb.doubles)+table('Triples',ma.triples,mb.triples)+table('MISS',ma.misses,mb.misses)+table('BUST',ma.busts,mb.busts)+['Moins de 40','40 à 59','60 à 99','100 à 139','140 à 179','180'].map((l,i)=>table(l,ma.bands[i],mb.bands[i])).join('')+'</tbody></table></div><h4>Historique des confrontations</h4>'+(details.length?details.join(''):'<p class="muted">Aucune partie enregistrée entre ces deux joueurs pour le moment.</p>')
+const row=(label,x,y)=>'<tr><th>'+label+'</th><td>'+x+'</td><td>'+y+'</td></tr>';
+const statTable=(rows)=>'<div style="overflow-x:auto"><table class="stats-table"><thead><tr><th>Statistique</th><th>'+esc(a)+'</th><th>'+esc(b)+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+const bandLabels=['Moins de 40','40 à 59','60 à 99','100 à 139','140 à 179','180'];
+const performanceRows=
+ row('Parties comparées',games.length,games.length)+
+ row('Volées enregistrées',ma.visits.length,mb.visits.length)+
+ row('Moyenne / volée',ma.avg.toFixed(1),mb.avg.toFixed(1))+
+ row('Moyenne / 3 fléchettes',ma.darts.length?(ma.score/ma.darts.length*3).toFixed(1):'—',mb.darts.length?(mb.score/mb.darts.length*3).toFixed(1):'—')+
+ row('Points cumulés',ma.score,mb.score)+
+ row('Meilleure volée',ma.visits.length?Math.max(...ma.visits.map(v=>v.bust?0:(v.score||0))):'—',mb.visits.length?Math.max(...mb.visits.map(v=>v.bust?0:(v.score||0))):'—')+
+ row('Fléchettes lancées',ma.darts.length,mb.darts.length)+
+ row('Sorties réussies',ma.checkouts+' · '+pct(ma.checkouts,ma.visits.length)+' des volées',mb.checkouts+' · '+pct(mb.checkouts,mb.visits.length)+' des volées')+
+ row('BUST',ma.busts+' · '+pct(ma.busts,ma.visits.length),mb.busts+' · '+pct(mb.busts,mb.visits.length));
+const dartRows=
+ row('Simples',ma.singles+' · '+pct(ma.singles,ma.darts.length),mb.singles+' · '+pct(mb.singles,mb.darts.length))+
+ row('Doubles touchés',ma.doubles+' · '+pct(ma.doubles,ma.darts.length),mb.doubles+' · '+pct(mb.doubles,mb.darts.length))+
+ row('Triples touchés',ma.triples+' · '+pct(ma.triples,ma.darts.length),mb.triples+' · '+pct(mb.triples,mb.darts.length))+
+ row('MISS',ma.misses+' · '+pct(ma.misses,ma.darts.length),mb.misses+' · '+pct(mb.misses,mb.darts.length))+
+ row('Bull (25 ou 50)',ma.bulls+' · '+pct(ma.bulls,ma.darts.length),mb.bulls+' · '+pct(mb.bulls,mb.darts.length));
+const bandRows=bandLabels.map((label,i)=>row(label,ma.bands[i]+' · '+pct(ma.bands[i],ma.visits.length),mb.bands[i]+' · '+pct(mb.bands[i],mb.visits.length))).join('');
+const numberRows=ma.numbers.map((x,i)=>{const y=mb.numbers[i];return row(x.n,x.total+' · '+pct(x.total,ma.darts.length)+' (S '+x.s+' / D '+x.d+' / T '+x.t+')',y.total+' · '+pct(y.total,mb.darts.length)+' (S '+y.s+' / D '+y.d+' / T '+y.t+')')}).join('');
+const doubleRows=ma.doublesByNumber.map((x,i)=>{const y=mb.doublesByNumber[i];return row('D'+x.n,x.h+' touchés · '+pct(x.h,ma.darts.length)+' des fléchettes · '+x.fin+' finitions',y.h+' touchés · '+pct(y.h,mb.darts.length)+' des fléchettes · '+y.fin+' finitions')}).join('');
+const bestA=ma.lastDouble.fin?'D'+ma.lastDouble.n:'—',bestB=mb.lastDouble.fin?'D'+mb.lastDouble.n:'—';
+target.innerHTML=
+ '<div class="row">'+tile(games.length,'Confrontations')+tile(winsA,'Victoires '+esc(a)) +tile(winsB,'Victoires '+esc(b))+tile(draws,'Égalités')+'</div>'+
+ '<h4>Comparaison des performances</h4>'+statTable(performanceRows)+
+ '<h4>Précision et répartition des fléchettes</h4>'+statTable(dartRows)+
+ '<h4>Répartition des scores</h4>'+statTable(bandRows)+
+ '<h4>Pourcentage par numéro · 20 à 1</h4>'+statTable(numberRows)+
+ '<h4>Doubles touchés et doubles de finition</h4><div class="row">'+tile(bestA,'Double de finition le plus fréquent · '+esc(a))+tile(bestB,'Double de finition le plus fréquent · '+esc(b))+'</div>'+statTable(doubleRows)+
+ '<p class="muted">Les pourcentages des numéros et des doubles sont calculés sur les fléchettes enregistrées. Les finitions comptent les manches terminées sur ce double. Le taux de réussite des tentatives de doubles ne peut pas encore être calculé, car les doubles visés mais ratés ne sont pas enregistrés.</p>'+
+ '<h4>Historique des confrontations</h4>'+(details.length?details.join(''):'<p class="muted">Aucune partie enregistrée entre ces deux joueurs pour le moment.</p>');
 }
 window.tripleImpactOpenStats=function(){try{renderStatsDashboard()}catch(error){console.error('TRIPLE IMPACT statistiques:',error);const status=document.getElementById('updateStatus');if(status){status.textContent='Erreur lors de l’ouverture des statistiques : '+(error&&error.message?error.message:'erreur inconnue');status.className='update-status show warn'}}};$('#statsBtn').onclick=window.tripleImpactOpenStats;$('#playersBtn').onclick=renderPlayers;$('#soundsBtn').onclick=()=>{renderSoundLibrary();requestAnimationFrame(()=>{window.scrollTo({top:0,left:0,behavior:'instant'});document.documentElement.scrollTop=0;document.body.scrollTop=0})};$('#studioBtn').onclick=()=>{renderStudio();show('studio');window.scrollTo({top:0,behavior:'auto'})};$('#studioHomeBtn').onclick=()=>show('home');
 let playerPhotoDBPromise=null,playerPhotoUrls=[];
