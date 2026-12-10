@@ -3102,42 +3102,33 @@ function toggleDartEventMusicAssignment(event,id){const ids=dartEventMusicIds(ev
 function pickDartEventMusic(records,event){if(records.length<2)return records[0];const previous=matchEventLastPlayed[event],choices=records.filter(r=>r.id!==previous);return choices[Math.floor(Math.random()*choices.length)]}
 async function playDartEventMusic(event){if(!dartEventMusicEnabled(event))return;const ids=dartEventMusicIds(event);if(!ids.length)return;try{const records=(await Promise.all(ids.map(getMusicRecord))).filter(r=>r&&r.blob);if(!records.length)return;const record=pickDartEventMusic(records,event);matchEventLastPlayed[event]=record.id;if(matchEventAudio){matchEventAudio.pause();matchEventAudio.onended=null;matchEventAudio.removeAttribute('src');matchEventAudio.load()}if(matchEventObjectUrl)URL.revokeObjectURL(matchEventObjectUrl);if(matchMusicAudio&&!matchMusicResumeState){matchMusicResumeState={time:matchMusicAudio.currentTime||0,wasPlaying:!matchMusicAudio.paused};matchMusicAudio.pause()}matchEventObjectUrl=URL.createObjectURL(record.blob);matchEventAudio=new Audio(matchEventObjectUrl);matchEventAudio.volume=matchMusicBaseVolume*audioVolumeFor('effects');matchEventAudio.onended=()=>{resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech()};matchEventAudio.onerror=()=>{resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech()};await matchEventAudio.play()}catch(error){console.warn('Musique événementielle indisponible :',error);resumeMatchPlaylistAfterEvent()}}
 const genericScoreShuffleBags=new Map(Object.entries(load('ti_score_shuffle_bags',{}))),genericScoreLastByCategory=new Map(Object.entries(load('ti_score_last_by_category',{})));
-const globalScoreShuffleState={bag:load('ti_score_global_shuffle_bag',[]),last:load('ti_score_global_last_track',null)};
+const globalScoreShuffleState={bag:load('ti_score_global_shuffle_bag',[]),played:load('ti_score_global_played_ids',[]),last:load('ti_score_global_last_track',null)};
 function scoreMusicCategoryForTotal(total){if(total===180||total===60||total===26||total===13)return String(total);if(total>=0&&total<=30)return 'small';if(total>=31&&total<=59)return 'medium';if(total>=61&&total<=100)return 'good';if(total>=101&&total<=179)return 'big';return null}
 function chooseRandomScoreEffect(allRecords,category){
-  // Une seule rotation commune à toutes les musiques d'effets : aucun titre ne revient avant la fin du cycle.
   const uniqueRecords=[...new Map(allRecords.filter(r=>r&&r.blob&&Array.isArray(r.categories)).map(r=>[r.id,r])).values()];
   const playable=uniqueRecords.filter(r=>r.categories.some(c=>['small','medium','good','big','13','26','60','180','exit','win'].includes(c)));
   if(!playable.length)return null;
   const byId=new Map(playable.map(r=>[r.id,r]));
   let bag=Array.isArray(globalScoreShuffleState.bag)?globalScoreShuffleState.bag.filter(id=>byId.has(id)):[];
-  // Ajoute les nouveaux titres sans réinitialiser ceux déjà joués pendant le cycle.
-  const queued=new Set(bag);
-  const known=new Set([...bag,globalScoreShuffleState.last].filter(Boolean));
+  let played=Array.isArray(globalScoreShuffleState.played)?globalScoreShuffleState.played.filter(id=>byId.has(id)):[];
+  const known=new Set([...bag,...played]);
   const newlyAdded=playable.map(r=>r.id).filter(id=>!known.has(id));
   if(newlyAdded.length)bag.push(...newlyAdded);
-  // Ne mélange à nouveau que lorsque tous les titres éligibles de la bibliothèque ont été consommés.
-  if(!bag.length&&playable.every(r=>r.id===globalScoreShuffleState.last||!known.has(r.id))){
-    bag=playable.map(r=>r.id);
-  }
-  if(!bag.length){
-    // Tous les titres restants appartiennent à d'autres catégories : on attend un événement compatible.
-    globalScoreShuffleState.bag=[];
-    save('ti_score_global_shuffle_bag',[]);
-    return null;
-  }
-  // Mélange uniquement au début d'un cycle, ou lorsque des titres sont ajoutés.
-  if(!Array.isArray(globalScoreShuffleState.bag)||globalScoreShuffleState.bag.length===0||newlyAdded.length){
+  if(!bag.length&&playable.every(r=>played.includes(r.id))){
+    bag=playable.map(r=>r.id);played=[];
     for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
     if(bag.length>1&&bag[0]===globalScoreShuffleState.last){[bag[0],bag[1]]=[bag[1],bag[0]]}
   }
   const eligibleCategories=category==='match-end'?['exit','win']:[category];
   const index=bag.findIndex(id=>{const r=byId.get(id);return r&&r.categories.some(c=>eligibleCategories.includes(c))});
-  if(index<0){globalScoreShuffleState.bag=bag;save('ti_score_global_shuffle_bag',bag);return null}
-  const id=bag.splice(index,1)[0];
-  globalScoreShuffleState.bag=bag;globalScoreShuffleState.last=id;
-  save('ti_score_global_shuffle_bag',bag);save('ti_score_global_last_track',id);
-  // Les anciennes rotations par catégorie ne sont plus utilisées.
+  if(index<0){
+    globalScoreShuffleState.bag=bag;globalScoreShuffleState.played=played;
+    save('ti_score_global_shuffle_bag',bag);save('ti_score_global_played_ids',played);
+    return null;
+  }
+  const id=bag.splice(index,1)[0];played.push(id);
+  globalScoreShuffleState.bag=bag;globalScoreShuffleState.played=played;globalScoreShuffleState.last=id;
+  save('ti_score_global_shuffle_bag',bag);save('ti_score_global_played_ids',played);save('ti_score_global_last_track',id);
   return byId.get(id)||null;
 }
 async function playMatchEndMusic(winnerName){if(!scoreEffectsEnabled){playPlayerSound(winnerName,'win');return}try{const records=await getAllMusicRecords();const record=chooseRandomScoreEffect(records,'match-end');if(!record){return}if(!record){playPlayerSound(winnerName,'win');return}if(matchEventAudio){matchEventAudio.pause();matchEventAudio.onended=null;matchEventAudio.onerror=null;matchEventAudio.removeAttribute('src');matchEventAudio.load()}if(matchEventObjectUrl)URL.revokeObjectURL(matchEventObjectUrl);if(matchMusicAudio&&!matchMusicResumeState){matchMusicResumeState={time:matchMusicAudio.currentTime||0,wasPlaying:!matchMusicAudio.paused};matchMusicAudio.pause()}matchEventObjectUrl=URL.createObjectURL(record.blob);matchEventAudio=new Audio(matchEventObjectUrl);matchEventAudio.volume=matchMusicBaseVolume*audioVolumeFor('effects');matchEventAudio.onended=async()=>{await resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech()};matchEventAudio.onerror=async()=>{await resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech()};await matchEventAudio.play()}catch(error){console.warn('Musique de fin de partie indisponible :',error);playPlayerSound(winnerName,'win');}}
