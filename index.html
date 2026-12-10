@@ -3103,32 +3103,40 @@ function pickDartEventMusic(records,event){if(records.length<2)return records[0]
 async function playDartEventMusic(event){if(!dartEventMusicEnabled(event))return;const ids=dartEventMusicIds(event);if(!ids.length)return;try{const records=(await Promise.all(ids.map(getMusicRecord))).filter(r=>r&&r.blob);if(!records.length)return;const record=pickDartEventMusic(records,event);matchEventLastPlayed[event]=record.id;if(matchEventAudio){matchEventAudio.pause();matchEventAudio.onended=null;matchEventAudio.removeAttribute('src');matchEventAudio.load()}if(matchEventObjectUrl)URL.revokeObjectURL(matchEventObjectUrl);if(matchMusicAudio&&!matchMusicResumeState){matchMusicResumeState={time:matchMusicAudio.currentTime||0,wasPlaying:!matchMusicAudio.paused};matchMusicAudio.pause()}matchEventObjectUrl=URL.createObjectURL(record.blob);matchEventAudio=new Audio(matchEventObjectUrl);matchEventAudio.volume=matchMusicBaseVolume*audioVolumeFor('effects');matchEventAudio.onended=()=>{resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech()};matchEventAudio.onerror=()=>{resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech()};await matchEventAudio.play()}catch(error){console.warn('Musique événementielle indisponible :',error);resumeMatchPlaylistAfterEvent()}}
 const genericScoreShuffleBags=new Map(Object.entries(load('ti_score_shuffle_bags',{})));
 const genericScoreLastByCategory=new Map(Object.entries(load('ti_score_last_by_category',{})));
+const genericScorePlayedByCategory=new Map(Object.entries(load('ti_score_played_by_category',{})));
 function scoreMusicCategoryForTotal(total){if(total===180||total===60||total===26||total===13)return String(total);if(total>=0&&total<=30)return 'small';if(total>=31&&total<=59)return 'medium';if(total>=61&&total<=100)return 'good';if(total>=101&&total<=179)return 'big';return null}
 function chooseRandomScoreEffect(records,category){
-  // Rotation indépendante par catégorie : un titre Petit score ne revient pas avant épuisement de Petit score.
-  const unique=[...new Map(records.filter(r=>r&&r.blob&&Array.isArray(r.categories)&&r.categories.includes(category)).map(r=>[r.id,r])).values()];
+  // Même rotation sans répétition pour chaque catégorie, événement spécial et fin de match.
+  const belongsToCategory=r=>category==='match-end'?(r.categories.includes('exit')||r.categories.includes('win')):r.categories.includes(category);
+  const unique=[...new Map(records.filter(r=>r&&r.blob&&Array.isArray(r.categories)&&belongsToCategory(r)).map(r=>[r.id,r])).values()];
   if(!unique.length)return null;
   const ids=unique.map(r=>r.id),valid=new Set(ids);
   let bag=(genericScoreShuffleBags.get(category)||[]).filter(id=>valid.has(id));
+  let played=(genericScorePlayedByCategory.get(category)||[]).filter(id=>valid.has(id));
   const last=genericScoreLastByCategory.get(category);
-  const alreadyQueued=new Set(bag);
-  // Les nouveaux morceaux ajoutés à la catégorie entrent dans le cycle en cours.
-  const added=ids.filter(id=>id!==last&&!alreadyQueued.has(id));
+  const playedSet=new Set(played),queuedSet=new Set(bag);
+  // Un morceau ajouté rejoint le cycle en cours, sans réintroduire ceux déjà joués.
+  const added=ids.filter(id=>!playedSet.has(id)&&!queuedSet.has(id));
   if(added.length)bag.push(...added);
-  // Si tous les morceaux actuels ont été joués, on démarre un nouveau cycle.
+  const shuffle=list=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}};
+  // Le cycle ne repart que lorsque toute la catégorie a été jouée.
   if(!bag.length){
-    bag=ids.slice();
-    for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+    bag=ids.filter(id=>!playedSet.has(id));
+    if(!bag.length){bag=ids.slice();played=[]}
+    shuffle(bag);
     if(bag.length>1&&bag[0]===last){[bag[0],bag[1]]=[bag[1],bag[0]]}
   }else if(added.length){
-    // Mélange les nouveaux morceaux dans le reste du cycle, sans remettre les morceaux déjà joués.
-    for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+    shuffle(bag);
     if(bag.length>1&&bag[0]===last){[bag[0],bag[1]]=[bag[1],bag[0]]}
   }
   const id=bag.shift();
+  if(!id)return null;
+  played=played.filter(x=>x!==id);played.push(id);
   genericScoreShuffleBags.set(category,bag);
+  genericScorePlayedByCategory.set(category,played);
   genericScoreLastByCategory.set(category,id);
   save('ti_score_shuffle_bags',Object.fromEntries(genericScoreShuffleBags));
+  save('ti_score_played_by_category',Object.fromEntries(genericScorePlayedByCategory));
   save('ti_score_last_by_category',Object.fromEntries(genericScoreLastByCategory));
   return unique.find(r=>r.id===id)||null;
 }
