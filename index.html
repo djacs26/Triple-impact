@@ -2472,6 +2472,55 @@ input::placeholder,textarea::placeholder{color:#7f9182!important}
 .tic-progress-line span{padding:4px 5px;background:#17231a;border-radius:5px;white-space:nowrap}
 @media(min-width:520px){.tic-shell{padding:14px}.tic-card{padding:12px}.tic-card h3{font-size:15px}.tic-table{font-size:12px}.tic-table th,.tic-table td{padding:8px 6px}.tic-player{padding:12px}.tic-player-info>b{font-size:17px}.tic-player-info>span{font-size:15px}.tic-tabs button{font-size:12px;padding:10px}.tic-donut{width:86px;height:86px;flex-basis:86px}.tic-legend{font-size:11px}.tic-bars{height:160px}}
 @media(max-width:350px){.tic-player{gap:3px;padding:6px 4px}.tic-avatar{width:30px;height:30px;flex-basis:30px;font-size:18px}.tic-player-info>b{font-size:11px}.tic-player-info>span{font-size:10px}.tic-rate{font-size:9px;padding:3px}.tic-tabs button{font-size:8px}.tic-table{font-size:8px}.tic-donut{width:54px;height:54px;flex-basis:54px}.tic-legend{font-size:8px}}
+
+/* V273 — panneau Options de partie entièrement visible et défilant sur téléphone */
+@media (max-width:600px){
+  #gameOptions[open]>.game-options-list{
+    position:fixed!important;
+    top:max(54px,calc(env(safe-area-inset-top) + 46px))!important;
+    left:8px!important;
+    right:8px!important;
+    bottom:max(8px,env(safe-area-inset-bottom))!important;
+    z-index:99999!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-content:start!important;
+    justify-content:stretch!important;
+    width:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:12px!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    border:1px solid var(--line)!important;
+    border-radius:14px!important;
+    background:#101b27!important;
+    box-shadow:0 16px 42px #000c!important;
+  }
+  #gameOptions[open]>.game-options-list>details,
+  #gameOptions[open]>.game-options-list>button{width:100%!important;min-width:0!important}
+  #gameOptions[open]>.game-options-list>details[open]{
+    display:block!important;
+    width:100%!important;
+  }
+  #gameOptions[open] .orientation-settings-panel,
+  #gameOptions[open] .audio-settings-panel,
+  #gameOptions[open] .chance-popover{
+    position:static!important;
+    display:grid!important;
+    width:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+    overflow:visible!important;
+    margin-top:7px!important;
+  }
+  #gameOptions[open] .audio-settings-panel input[type="range"]{
+    min-height:28px!important;
+    touch-action:pan-y;
+  }
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./logo.jpg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
