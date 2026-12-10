@@ -3113,7 +3113,7 @@ function chooseRandomScoreEffect(allRecords,category){
   let played=Array.isArray(globalScoreShuffleState.played)?globalScoreShuffleState.played.filter(id=>byId.has(id)):[];
   const known=new Set([...bag,...played]);
   const newlyAdded=playable.map(r=>r.id).filter(id=>!known.has(id));
-  if(newlyAdded.length)bag.push(...newlyAdded);
+  if(newlyAdded.length){bag.push(...newlyAdded);if(!globalScoreShuffleState.bag.length&&!played.length){for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}}
   if(!bag.length&&playable.every(r=>played.includes(r.id))){
     bag=playable.map(r=>r.id);played=[];
     for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
