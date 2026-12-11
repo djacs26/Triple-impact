@@ -2765,6 +2765,75 @@ body:has(#game.hidden){
 .app.team-match-active>#game.team-mode-layout.x01-layout>.panel:last-child{display:none!important}
 .app.team-match-active>#game.team-mode-layout.x01-layout>#killerPanel{display:none!important}
 
+
+/* V304 — priorité CSS corrigée : le layout X01 historique ne doit plus écraser la saisie équipes */
+#game.team-mode-layout.x01-layout>.entry-panel{
+ display:flex!important;position:relative!important;flex:0 0 auto!important;
+ flex-direction:column!important;width:100%!important;height:auto!important;
+ min-width:0!important;min-height:0!important;max-height:none!important;
+ overflow:visible!important;gap:8px!important;padding:10px!important;
+}
+#game.team-mode-layout.x01-layout>.entry-panel .multiplier{
+ display:grid!important;position:static!important;flex:0 0 auto!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;
+ height:auto!important;min-height:0!important;margin:0!important;overflow:visible!important;
+}
+#game.team-mode-layout.x01-layout>.entry-panel .multiplier button{
+ position:static!important;display:block!important;flex:none!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+#game.team-mode-layout.x01-layout>.entry-panel .keypad{
+ display:grid!important;position:relative!important;flex:0 0 264px!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,48px)!important;grid-auto-rows:48px!important;
+ grid-auto-flow:row!important;align-content:start!important;justify-content:stretch!important;
+ width:100%!important;height:264px!important;min-height:264px!important;
+ max-height:264px!important;overflow:visible!important;
+ gap:6px!important;margin:0!important;padding:0!important;
+ pointer-events:auto!important;
+}
+#game.team-mode-layout.x01-layout>.entry-panel .keypad button{
+ display:grid!important;position:static!important;place-items:center!important;
+ box-sizing:border-box!important;flex:none!important;
+ width:100%!important;height:48px!important;min-width:0!important;
+ min-height:48px!important;max-height:48px!important;margin:0!important;
+ padding:4px 2px!important;font-size:15px!important;line-height:1!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+#game.team-mode-layout.x01-layout>.entry-panel .keypad .bull{grid-column:span 2!important}
+#game.team-mode-layout.x01-layout>.entry-panel .keypad .miss{grid-column:span 3!important}
+#game.team-mode-layout.x01-layout>.entry-panel .entry-slots{
+ display:grid!important;position:static!important;flex:0 0 auto!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ width:100%!important;height:auto!important;min-height:34px!important;
+ gap:5px!important;margin:0!important;padding:0!important;overflow:visible!important;
+}
+#game.team-mode-layout.x01-layout>.entry-panel .entry-slot{
+ display:block!important;position:static!important;box-sizing:border-box!important;
+ min-width:0!important;min-height:34px!important;height:auto!important;
+ padding:7px 3px!important;font-size:10px!important;line-height:1.15!important;
+}
+#game.team-mode-layout.x01-layout>.entry-panel .dart-selects{display:none!important}
+#game.team-mode-layout.x01-layout>.entry-panel>.row{
+ display:flex!important;position:static!important;flex:0 0 auto!important;
+ min-height:24px!important;height:auto!important;margin:2px 0!important;
+}
+#game.team-mode-layout.x01-layout>.entry-panel .actions{
+ display:grid!important;position:static!important;flex:0 0 auto!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ height:auto!important;min-height:0!important;gap:6px!important;margin:0!important;padding:0!important;
+}
+#game.team-mode-layout.x01-layout>.entry-panel .actions .btn{
+ position:static!important;flex:none!important;min-width:0!important;
+ min-height:46px!important;height:auto!important;max-height:none!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+#game.team-mode-layout.x01-layout>.entry-panel .turn-status{
+ display:flex!important;position:static!important;flex:0 0 auto!important;
+ min-height:28px!important;height:auto!important;margin:2px 0 0!important;
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./logo.jpg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
