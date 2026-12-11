@@ -2566,15 +2566,7 @@ body:has(#game.hidden){
 .team-color-cyan{border-color:#19baff}.team-color-gold{border-color:#f6c45b}.team-color-pink{border-color:#f15cae}.team-color-violet{border-color:#a88bff}.team-color-orange{border-color:#ff9b43}.team-color-blue{border-color:#518cff}.team-color-red{border-color:#ff626b}.team-color-teal{border-color:#37d6bd}.team-color-white{border-color:#cdd8d0}
 .team-match-turn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px;border:1px solid var(--lime);border-radius:12px;background:linear-gradient(100deg,#152c16,#08120c);box-shadow:0 0 12px #a5ff2930}
 .team-match-turn span,.team-match-turn small{font-size:10px;color:var(--muted);font-weight:900}.team-match-turn b{font-size:clamp(15px,1.6vw,23px);color:var(--lime)}
-@media(orientation:landscape) and (max-height:1200px){
- #game.team-mode-layout.x01-layout:not(.hidden){grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr)!important;grid-template-rows:32px minmax(0,1fr)!important}
- #game.team-mode-layout #gameBoard{grid-column:1!important;grid-row:2!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:7px!important;align-content:stretch!important;overflow:hidden!important}
- #game.team-mode-layout .team-match-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
- #game.team-mode-layout .entry-panel{grid-column:2!important;grid-row:2!important;min-height:0!important;overflow-y:auto!important;margin:0!important}
- #game.team-mode-layout .entry-panel .keypad{grid-template-columns:repeat(5,minmax(0,1fr))}
- #game.team-mode-layout .entry-panel .keypad button{min-height:clamp(34px,7vh,58px)}
- #game.team-mode-layout .team-match-turn{padding:6px}
-}
+
 @media(orientation:portrait) and (max-width:700px){
  #game.team-mode-layout .team-match-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
  #game.team-mode-layout .team-match-card{min-height:125px}
@@ -2593,499 +2585,185 @@ body:has(#game.hidden){
 .setup-player-choice input{width:22px;height:22px;accent-color:var(--lime)}
 .setup-player-choice small{font-size:10px;color:var(--muted)}
 
-/* V291 — correction responsive du tableau équipes : maquette mobile réellement lisible */
-#game.team-mode-layout.x01-layout:not(.hidden){min-width:0!important;min-height:0!important}
-#game.team-mode-layout #gameBoard{
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-  grid-template-rows:auto minmax(0,1fr) auto!important;gap:8px!important;
-  min-width:0!important;min-height:0!important;overflow:hidden!important;
-}
-#game.team-mode-layout .team-match-heading{min-width:0!important;flex-wrap:wrap}
-#game.team-mode-layout .team-match-cards{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  grid-auto-rows:minmax(0,1fr)!important;gap:8px!important;
-  min-width:0!important;min-height:0!important;max-height:100%!important;
-  overflow-y:auto!important;overflow-x:hidden!important;align-content:stretch!important;
-}
-#game.team-mode-layout .team-match-card{
-  min-width:0!important;min-height:0!important;overflow:hidden!important;
-  padding:clamp(7px,1vw,12px)!important;
-}
-#game.team-mode-layout .team-match-card header{min-width:0!important;flex-wrap:wrap!important;gap:4px!important}
-#game.team-mode-layout .team-match-card header b{
-  min-width:0!important;flex:1 1 60%!important;overflow-wrap:anywhere!important;
-  word-break:normal!important;font-size:clamp(11px,1.15vw,16px)!important;line-height:1.15!important;
-}
-#game.team-mode-layout .team-match-card header strong{
-  flex:0 0 auto!important;font-size:clamp(22px,2.5vw,38px)!important;line-height:1!important;
-}
-#game.team-mode-layout .team-match-members{min-width:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
-#game.team-mode-layout .team-match-member{min-width:0!important;overflow:hidden!important;font-size:clamp(10px,1vw,14px)!important}
-#game.team-mode-layout .team-match-member span{display:block!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.15!important}
-#game.team-mode-layout .team-match-member small{font-size:8px!important;line-height:1.1!important;text-align:center!important}
-#game.team-mode-layout .team-match-turn{min-width:0!important;flex-wrap:wrap!important;gap:6px 10px!important}
-#game.team-mode-layout .team-match-turn b{overflow-wrap:anywhere!important}
 
-/* Portrait : aucun panneau coupé, les équipes restent lisibles au-dessus du clavier */
-@media screen and (max-width:700px) and (orientation:portrait){
-  .app:has(#game.team-mode-layout.x01-layout:not(.hidden)){
-    display:flex!important;flex-direction:column!important;width:100%!important;
-    height:100dvh!important;min-height:0!important;max-height:100dvh!important;
-    overflow:hidden!important;padding:3px 6px max(3px,env(safe-area-inset-bottom))!important;gap:0!important;
-  }
-  .app:has(#game.team-mode-layout.x01-layout:not(.hidden))>main#home,
-  .app:has(#game.team-mode-layout.x01-layout:not(.hidden))>#updateStatus,
-  .app:has(#game.team-mode-layout.x01-layout:not(.hidden))>.top,
-  .app:has(#game.team-mode-layout.x01-layout:not(.hidden))>.footer{display:none!important}
-  #game.team-mode-layout.x01-layout:not(.hidden){
-    display:flex!important;flex:1 1 0!important;flex-direction:column!important;
-    width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
-    max-height:none!important;overflow:hidden!important;gap:4px!important;padding:0!important;margin:0!important;
-  }
-  #game.team-mode-layout.x01-layout>.gamebar{flex:0 0 31px!important;min-height:31px!important}
-  #game.team-mode-layout.x01-layout>#gameBoard{
-    flex:0 0 clamp(235px,39dvh,330px)!important;height:clamp(235px,39dvh,330px)!important;
-    max-height:clamp(235px,39dvh,330px)!important;overflow:hidden!important;margin:0!important;
-  }
-  #game.team-mode-layout.x01-layout .team-match-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  #game.team-mode-layout.x01-layout .team-match-card header{align-items:center!important}
-  #game.team-mode-layout.x01-layout .team-match-card header b{flex:1 1 100%!important;font-size:12px!important}
-  #game.team-mode-layout.x01-layout .team-match-card header strong{font-size:clamp(22px,6vw,32px)!important}
-  #game.team-mode-layout.x01-layout .team-match-member .game-player-photo{width:34px!important;height:34px!important}
-  #game.team-mode-layout.x01-layout .team-match-turn{padding:5px!important}
-  #game.team-mode-layout.x01-layout>.entry-panel{
-    flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
-    -webkit-overflow-scrolling:touch!important;
-  }
+/* V303 — interface équipes exclusivement verticale, mise en page unifiée */
+.app.team-match-active{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;
+ overflow-x:hidden!important;overflow-y:visible!important;margin:0 auto!important;
+ padding:5px 8px max(14px,env(safe-area-inset-bottom))!important;gap:8px!important;
 }
-
-/* Paysage : deux vrais panneaux côte à côte ; ne jamais laisser l'accueil derrière la partie */
-@media screen and (orientation:landscape) and (max-height:1200px){
-  .app:has(#game.team-mode-layout.x01-layout:not(.hidden))>main#home,
-  .app:has(#game.team-mode-layout.x01-layout:not(.hidden))>#updateStatus,
-  .app:has(#game.team-mode-layout.x01-layout:not(.hidden))>.top,
-  .app:has(#game.team-mode-layout.x01-layout:not(.hidden))>.footer{display:none!important}
-  .app:has(#game.team-mode-layout.x01-layout:not(.hidden)){
-    display:flex!important;flex-direction:column!important;width:100%!important;height:100dvh!important;
-    min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
-    padding:4px 10px max(4px,env(safe-area-inset-bottom))!important;gap:0!important;
-  }
-  #game.team-mode-layout.x01-layout:not(.hidden){
-    display:grid!important;flex:1 1 0!important;width:100%!important;height:100%!important;
-    min-width:0!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;
-    grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;
-    grid-template-rows:32px minmax(0,1fr)!important;gap:6px 10px!important;padding:0!important;
-  }
-  #game.team-mode-layout.x01-layout>.gamebar{grid-column:1/-1!important;grid-row:1!important;min-height:32px!important}
-  #game.team-mode-layout.x01-layout>#gameBoard{
-    grid-column:1!important;grid-row:2!important;width:100%!important;height:100%!important;
-    min-width:0!important;min-height:0!important;max-height:100%!important;
-    grid-template-rows:auto minmax(0,1fr) auto!important;
-  }
-  #game.team-mode-layout.x01-layout>.entry-panel{
-    grid-column:2!important;grid-row:2!important;display:flex!important;flex-direction:column!important;
-    width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
-    max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;
-    margin:0!important;padding:6px 9px!important;gap:4px!important;
-  }
-  #game.team-mode-layout.x01-layout>.entry-panel .multiplier{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-  #game.team-mode-layout.x01-layout>.entry-panel .keypad{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.app.team-match-active>.top,
+.app.team-match-active>#updateStatus,
+.app.team-match-active>main#home,
+.app.team-match-active>#studio,
+.app.team-match-active>#setup,
+.app.team-match-active>#info,
+.app.team-match-active>.footer{display:none!important}
+.app.team-match-active>#game.team-mode-layout.x01-layout:not(.hidden){
+ display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+ align-items:stretch!important;gap:8px!important;
+ width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;
+ max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;
+ grid-template-columns:none!important;grid-template-rows:none!important;
 }
-
-/* V292 — verrouillage fiable de la vue match équipes */
-.app.team-match-active{display:flex!important;flex-direction:column!important;width:100%!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;margin:0 auto!important;padding:5px 8px max(5px,env(safe-area-inset-bottom))!important;gap:0!important}
-.app.team-match-active>.top,.app.team-match-active>#updateStatus,.app.team-match-active>main#home,.app.team-match-active>#studio,.app.team-match-active>#setup,.app.team-match-active>#info,.app.team-match-active>.footer{display:none!important}
-.app.team-match-active>#game.team-mode-layout.x01-layout:not(.hidden){display:grid!important;flex:1 1 0!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;max-height:100%!important;overflow:hidden!important;padding:0!important;margin:0!important}
-.app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar{grid-column:1/-1!important;grid-row:1!important;min-width:0!important;min-height:32px!important}
-.app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{grid-column:1!important;grid-row:2!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto!important;min-width:0!important;min-height:0!important;height:100%!important;max-height:100%!important;overflow:hidden!important;margin:0!important}
-.app.team-match-active>#game.team-mode-layout.x01-layout>.entry-panel{grid-column:2!important;grid-row:2!important;display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;height:100%!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important}
-.app.team-match-active .team-match-heading{min-width:0!important;overflow:hidden!important}
-.app.team-match-active .team-match-cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;min-width:0!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;align-content:stretch!important}
-.app.team-match-active .team-match-card{min-width:0!important;min-height:0!important;overflow:hidden!important}
-.app.team-match-active .team-match-card header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;min-width:0!important;gap:5px!important}
-.app.team-match-active .team-match-card header b{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;font-size:clamp(11px,1.1vw,16px)!important;line-height:1.15!important}
-.app.team-match-active .team-match-card header strong{flex:0 0 auto!important;font-size:clamp(23px,2.4vw,38px)!important;line-height:1!important}
-.app.team-match-active .team-match-member span{white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
-@media screen and (orientation:landscape) and (max-height:1200px){
- .app.team-match-active>#game.team-mode-layout.x01-layout:not(.hidden){grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;grid-template-rows:32px minmax(0,1fr)!important;gap:7px 10px!important}
- .app.team-match-active .team-match-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar{
+ position:relative!important;display:flex!important;flex:0 0 auto!important;
+ align-items:center!important;justify-content:space-between!important;
+ min-width:0!important;min-height:42px!important;height:auto!important;
+ grid-column:auto!important;grid-row:auto!important;overflow:visible!important;
 }
-@media screen and (orientation:portrait){
- .app.team-match-active>#game.team-mode-layout.x01-layout:not(.hidden){display:flex!important;flex-direction:column!important;gap:5px!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar{flex:0 0 32px!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{flex:0 0 clamp(235px,38dvh,310px)!important;height:clamp(235px,38dvh,310px)!important;max-height:clamp(235px,38dvh,310px)!important}
- .app.team-match-active .team-match-cards{grid-template-columns:1fr!important;grid-auto-rows:minmax(92px,1fr)!important}
- .app.team-match-active .team-match-card{padding:7px 10px!important}
- .app.team-match-active .team-match-member .game-player-photo{width:32px!important;height:32px!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout>.entry-panel{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important}
+.app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{
+ position:relative!important;display:grid!important;flex:0 0 auto!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:auto auto auto auto!important;grid-auto-flow:row!important;
+ gap:8px!important;width:100%!important;height:auto!important;min-width:0!important;
+ min-height:0!important;max-height:none!important;overflow:visible!important;
+ grid-column:auto!important;grid-row:auto!important;margin:0!important;padding:0!important;
 }
-
-/* V294 — véritable interface de jeu équipes en portrait, paysage inchangé */
-@media screen and (orientation:portrait) and (max-width:700px){
- .app.team-match-active>#game.team-mode-layout.x01-layout:not(.hidden){
-  display:flex!important;flex-direction:column!important;gap:6px!important;
-  height:100%!important;min-height:0!important;overflow:hidden!important;
- }
- .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar{
-  flex:0 0 34px!important;min-height:34px!important;max-height:34px!important;
- }
- .app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{
-  flex:0 0 clamp(210px,34dvh,285px)!important;
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-  grid-template-rows:auto minmax(0,1fr) auto!important;gap:6px!important;
-  width:100%!important;height:clamp(210px,34dvh,285px)!important;
-  max-height:clamp(210px,34dvh,285px)!important;min-height:0!important;
-  overflow:hidden!important;padding:0!important;margin:0!important;
- }
- .app.team-match-active .team-match-heading{
-  display:flex!important;min-height:34px!important;padding:6px 9px!important;
-  align-items:center!important;flex-wrap:nowrap!important;
- }
- .app.team-match-active .team-match-heading b{font-size:12px!important;white-space:nowrap!important}
- .app.team-match-active .team-match-heading span{font-size:9px!important;white-space:nowrap!important}
- .app.team-match-active .team-match-cards{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  grid-auto-rows:minmax(0,1fr)!important;gap:7px!important;
-  min-height:0!important;max-height:100%!important;overflow-y:auto!important;
-  align-content:stretch!important;
- }
- .app.team-match-active .team-match-card{
-  min-height:0!important;padding:7px 8px!important;border-width:2px!important;
-  border-radius:13px!important;justify-content:space-between!important;
- }
- .app.team-match-active .team-match-card header{
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:center!important;gap:3px!important;padding-bottom:5px!important;
- }
- .app.team-match-active .team-match-card header b{
-  flex:none!important;width:100%!important;text-align:center!important;
-  font-size:clamp(11px,3vw,14px)!important;line-height:1.1!important;
- }
- .app.team-match-active .team-match-card header strong{
-  font-size:clamp(24px,7vw,34px)!important;line-height:1!important;
- }
- .app.team-match-active .team-match-members{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:4px!important;padding:4px 0!important;margin:auto 0!important;
- }
- .app.team-match-active .team-match-member{
-  display:flex!important;min-width:0!important;gap:3px!important;
-  font-size:11px!important;line-height:1.1!important;
- }
- .app.team-match-active .team-match-member .game-player-photo{
-  width:clamp(28px,8vw,40px)!important;height:clamp(28px,8vw,40px)!important;
- }
- .app.team-match-active .team-match-member span{
-  display:block!important;max-width:100%!important;white-space:normal!important;
-  overflow-wrap:anywhere!important;font-size:10px!important;
- }
- .app.team-match-active .team-match-member small{font-size:8px!important}
- .app.team-match-active .team-match-card footer{font-size:9px!important;padding-top:4px!important}
- .app.team-match-active .team-match-turn{
-  display:flex!important;min-height:38px!important;padding:5px 8px!important;
-  gap:7px!important;justify-content:center!important;align-items:center!important;
-  flex-wrap:nowrap!important;
- }
- .app.team-match-active .team-match-turn span{font-size:9px!important}
- .app.team-match-active .team-match-turn b{font-size:clamp(15px,4vw,20px)!important}
- .app.team-match-active .team-match-turn small{font-size:9px!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout>.entry-panel{
-  flex:1 1 0!important;display:flex!important;flex-direction:column!important;
-  min-width:0!important;min-height:0!important;width:100%!important;
-  max-height:none!important;height:auto!important;overflow-y:auto!important;
-  overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;
-  padding:7px!important;margin:0!important;gap:5px!important;
- }
- .app.team-match-active .entry-panel #entryHelp,
- .app.team-match-active .entry-panel #modeHint{display:none!important}
- .app.team-match-active .entry-panel .multiplier{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  flex:0 0 auto!important;gap:5px!important;margin:0 0 3px!important;
- }
- .app.team-match-active .entry-panel .multiplier button{
-  min-height:42px!important;padding:7px 3px!important;font-size:13px!important;
- }
- .app.team-match-active .entry-panel .keypad{
-  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  flex:0 0 auto!important;gap:5px!important;
- }
- .app.team-match-active .entry-panel .keypad button{
-  min-width:0!important;min-height:clamp(38px,5.6dvh,48px)!important;
-  padding:5px 2px!important;font-size:14px!important;border-radius:10px!important;
- }
- .app.team-match-active .entry-panel .entry-slots{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  flex:0 0 auto!important;gap:5px!important;margin:3px 0!important;
- }
- .app.team-match-active .entry-panel .entry-slot{min-height:32px!important;padding:6px 3px!important;font-size:10px!important}
- .app.team-match-active .entry-panel .row{
-  flex:0 0 auto!important;gap:6px!important;margin:2px 0!important;font-size:11px!important;
- }
- .app.team-match-active .entry-panel .actions{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  flex:0 0 auto!important;gap:5px!important;
- }
- .app.team-match-active .entry-panel .actions .btn{
-  min-width:0!important;min-height:42px!important;padding:6px 3px!important;
-  font-size:10px!important;line-height:1.15!important;
- }
- .app.team-match-active .entry-panel .turn-status{
-  flex:0 0 auto!important;order:10!important;padding-top:5px!important;
-  margin:2px 0 0!important;border-top:1px solid var(--line)!important;
- }
- .app.team-match-active>#game.team-mode-layout.x01-layout>.panel:last-child{display:none!important}
+.app.team-match-active .team-match-heading{
+ grid-column:1!important;grid-row:1!important;display:flex!important;
+ min-width:0!important;min-height:44px!important;padding:8px 12px!important;
+ align-items:center!important;justify-content:space-between!important;gap:8px!important;
 }
-
-/* V295 — arène équipes complète inspirée de la maquette validée */
-.team-match-arena{display:none;position:relative;min-width:0;min-height:0;border:1px solid #536a56;border-radius:16px;background:radial-gradient(ellipse at center,#1b3322 0%,#0b150e 68%);overflow:hidden}
-.team-arena-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:min(42%,190px)}
-.team-arena-vs{font-size:clamp(9px,1vw,13px);font-weight:950;color:#d9e7d8;text-align:center;white-space:nowrap}
-.team-arena-vs b{color:#c8ff43;font-size:1.35em;padding:0 4px}
-.team-arena-dartboard{display:block;width:100%;height:auto;filter:drop-shadow(0 0 12px #9bff0050)}
-.team-arena-score{position:absolute;display:flex;flex-direction:column;gap:2px;max-width:38%;font-size:clamp(9px,1vw,13px);font-weight:850;color:#eaf3eb;background:#102016c9;border:1px solid #55705a;border-radius:10px;padding:5px 8px;min-width:72px}
-.team-arena-score b{font-size:clamp(20px,3vw,34px);line-height:1;color:#fff}
-.team-arena-score-tl{left:8px;top:8px;text-align:left}.team-arena-score-tr{right:8px;top:8px;text-align:right}.team-arena-score-bl{left:8px;bottom:8px;text-align:left}.team-arena-score-br{right:8px;bottom:8px;text-align:right}
-@media screen and (orientation:portrait) and (max-width:700px){
- .app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{grid-template-rows:auto minmax(0,1fr) auto!important}
- .app.team-match-active .team-match-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .app.team-match-active .team-match-card{padding:5px 6px!important}
- .app.team-match-active .team-match-card header{flex-direction:row!important;justify-content:space-between!important;align-items:center!important}
- .app.team-match-active .team-match-card header b{flex:1 1 auto!important;text-align:left!important;font-size:11px!important}
- .app.team-match-active .team-match-card header strong{font-size:23px!important}
- .app.team-match-active .team-match-members{padding:3px 0!important}
- .app.team-match-active .team-match-member .game-player-photo{width:30px!important;height:30px!important}
- .app.team-match-active .team-match-member span{font-size:9px!important}
- .app.team-match-active .team-match-card footer{font-size:8px!important}
- .app.team-match-active .team-match-arena{display:block!important;min-height:130px!important}
- .app.team-match-active .team-arena-center{width:min(36%,145px)!important;gap:1px!important}
- .app.team-match-active .team-arena-score{min-width:64px!important;padding:4px 6px!important;font-size:9px!important}
- .app.team-match-active .team-arena-score b{font-size:clamp(19px,6vw,27px)!important}
+.app.team-match-active .team-match-heading b{font-size:14px!important}
+.app.team-match-active .team-match-heading span{font-size:10px!important;white-space:normal!important}
+.app.team-match-active .team-match-cards{
+ grid-column:1!important;grid-row:2!important;display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(142px,auto)!important;gap:8px!important;
+ width:100%!important;min-width:0!important;min-height:0!important;
+ max-height:none!important;overflow:visible!important;align-content:stretch!important;
 }
-@media screen and (orientation:landscape) and (max-height:1200px){
- .app.team-match-active .team-match-arena{display:none!important}
+.app.team-match-active .team-match-card{
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+ min-width:0!important;min-height:142px!important;height:auto!important;
+ padding:8px!important;border-width:2px!important;border-radius:14px!important;
+ overflow:visible!important;
 }
-
-@media screen and (orientation:portrait) and (max-width:700px){
- .app.team-match-active .team-arena-score{align-items:center;text-align:center!important;gap:2px!important}
- .app.team-match-active .team-arena-score .game-player-photo{display:block!important;visibility:visible;width:23px!important;height:23px!important;border-radius:50%!important;object-fit:cover!important;border:1.5px solid var(--lime)!important}
+.app.team-match-active .team-match-card header{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:5px!important;padding-bottom:6px!important;
 }
-
-/* V296 — reconstruction du bloc équipes portrait : cartes, cible et scores sans chevauchement */
-@media screen and (orientation:portrait) and (max-width:700px){
- .app.team-match-active>#game.team-mode-layout.x01-layout:not(.hidden){
-  display:flex!important;flex-direction:column!important;gap:6px!important;
-  height:100%!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
-  padding-bottom:max(8px,env(safe-area-inset-bottom))!important;
- }
- .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar{flex:0 0 34px!important;min-height:34px!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{
-  flex:0 0 auto!important;display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  grid-template-rows:40px 142px 188px 48px!important;
-  gap:7px!important;width:100%!important;height:auto!important;
-  min-height:0!important;max-height:none!important;overflow:visible!important;
-  padding:0!important;margin:0!important;
- }
- .app.team-match-active .team-match-heading{
-  grid-column:1!important;grid-row:1!important;display:flex!important;
-  min-width:0!important;min-height:40px!important;padding:6px 10px!important;
-  align-items:center!important;justify-content:space-between!important;gap:5px!important;
-  overflow:hidden!important;
- }
- .app.team-match-active .team-match-heading b{font-size:12px!important;white-space:nowrap!important}
- .app.team-match-active .team-match-heading span{font-size:9px!important;white-space:nowrap!important}
- .app.team-match-active .team-match-cards{
-  grid-column:1!important;grid-row:2!important;
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  grid-auto-rows:minmax(0,1fr)!important;gap:8px!important;
-  min-width:0!important;min-height:0!important;max-height:none!important;
-  overflow:visible!important;align-content:stretch!important;
- }
- .app.team-match-active .team-match-card{
-  display:flex!important;min-width:0!important;min-height:0!important;
-  padding:7px 8px!important;border-width:2px!important;border-radius:14px!important;
-  overflow:hidden!important;justify-content:space-between!important;
- }
- .app.team-match-active .team-match-card header{
-  display:flex!important;flex-direction:row!important;align-items:center!important;
-  justify-content:space-between!important;gap:4px!important;padding-bottom:5px!important;
- }
- .app.team-match-active .team-match-card header b{
-  display:block!important;flex:1 1 auto!important;min-width:0!important;
-  font-size:clamp(11px,3vw,14px)!important;line-height:1.15!important;
-  white-space:normal!important;overflow-wrap:anywhere!important;text-align:left!important;
- }
- .app.team-match-active .team-match-card header strong{
-  flex:0 0 auto!important;font-size:clamp(22px,6vw,31px)!important;line-height:1!important;
- }
- .app.team-match-active .team-match-members{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:4px!important;padding:4px 0!important;margin:0!important;
- }
- .app.team-match-active .team-match-member{
-  display:flex!important;min-width:0!important;gap:3px!important;
-  align-items:center!important;font-size:10px!important;line-height:1.1!important;
- }
- .app.team-match-active .team-match-member .game-player-photo{
-  display:block!important;visibility:visible!important;width:30px!important;height:30px!important;
-  flex:0 0 30px!important;object-fit:cover!important;border-radius:50%!important;
- }
- .app.team-match-active .team-match-member span{
-  display:block!important;max-width:100%!important;white-space:normal!important;
-  overflow-wrap:anywhere!important;font-size:9px!important;text-align:center!important;
- }
- .app.team-match-active .team-match-member small{font-size:7px!important;text-align:center!important}
- .app.team-match-active .team-match-card footer{font-size:8px!important;padding-top:4px!important}
- .app.team-match-active .team-match-arena{
-  grid-column:1!important;grid-row:3!important;
-  display:grid!important;position:relative!important;
-  grid-template-columns:minmax(0,1fr) minmax(112px,38%) minmax(0,1fr)!important;
-  grid-template-rows:repeat(2,minmax(0,1fr))!important;
-  gap:6px!important;width:100%!important;height:188px!important;min-height:188px!important;
-  max-height:188px!important;padding:7px!important;overflow:hidden!important;
-  border:1px solid #536a56!important;border-radius:15px!important;
- }
- .app.team-match-active .team-arena-score{
-  position:static!important;inset:auto!important;transform:none!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:center!important;gap:2px!important;min-width:0!important;max-width:none!important;
-  width:100%!important;height:100%!important;padding:4px 3px!important;
-  overflow:hidden!important;text-align:center!important;border:1px solid #667d6b!important;
-  border-radius:11px!important;background:#102016!important;font-size:9px!important;
- }
- .app.team-match-active .team-arena-score-tl{grid-column:1!important;grid-row:1!important}
- .app.team-match-active .team-arena-score-bl{grid-column:1!important;grid-row:2!important}
- .app.team-match-active .team-arena-score-tr{grid-column:3!important;grid-row:1!important}
- .app.team-match-active .team-arena-score-br{grid-column:3!important;grid-row:2!important}
- .app.team-match-active .team-arena-score .game-player-photo{
-  display:block!important;visibility:visible!important;width:25px!important;height:25px!important;
-  flex:0 0 25px!important;object-fit:cover!important;border-radius:50%!important;
-  border:1.5px solid var(--lime)!important;
- }
- .app.team-match-active .team-arena-score b{
-  display:block!important;font-size:clamp(17px,5vw,24px)!important;line-height:1!important;
- }
- .app.team-match-active .team-arena-center{
-  position:static!important;left:auto!important;top:auto!important;transform:none!important;
-  display:flex!important;grid-column:2!important;grid-row:1/3!important;
-  width:100%!important;max-width:none!important;min-width:0!important;
-  align-self:center!important;justify-self:center!important;gap:5px!important;
- }
- .app.team-match-active .team-arena-vs{
-  display:flex!important;justify-content:center!important;align-items:center!important;
-  gap:3px!important;width:100%!important;font-size:8px!important;white-space:normal!important;
- }
- .app.team-match-active .team-arena-vs b{font-size:13px!important;padding:0 2px!important}
- .app.team-match-active .team-arena-dartboard{
-  display:block!important;width:min(100%,140px)!important;height:auto!important;
-  max-height:145px!important;object-fit:contain!important;
- }
- .app.team-match-active .team-match-turn{
-  grid-column:1!important;grid-row:4!important;
-  display:flex!important;position:static!important;min-width:0!important;
-  min-height:48px!important;padding:5px 8px!important;gap:7px!important;
-  justify-content:center!important;align-items:center!important;overflow:hidden!important;
- }
- .app.team-match-active .team-match-turn span{font-size:9px!important}
- .app.team-match-active .team-match-turn b{font-size:clamp(16px,4vw,21px)!important}
- .app.team-match-active .team-match-turn small{font-size:9px!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout>.entry-panel{
-  flex:0 0 auto!important;display:flex!important;flex-direction:column!important;
-  width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
-  max-height:none!important;overflow:visible!important;padding:8px!important;margin:0!important;gap:6px!important;
- }
- .app.team-match-active .entry-panel #entryHelp,
- .app.team-match-active .entry-panel #modeHint{display:none!important}
- .app.team-match-active .entry-panel .multiplier{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:6px!important;margin:0!important;flex:0 0 auto!important;
- }
- .app.team-match-active .entry-panel .multiplier button{min-height:42px!important;padding:6px 3px!important;font-size:13px!important}
- .app.team-match-active .entry-panel .keypad{
-  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  gap:6px!important;flex:0 0 auto!important;
- }
- .app.team-match-active .entry-panel .keypad button{
-  min-width:0!important;min-height:clamp(42px,5.3dvh,52px)!important;
-  padding:5px 2px!important;font-size:15px!important;border-radius:10px!important;
- }
- .app.team-match-active .entry-panel .entry-slots{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:5px!important;margin:2px 0!important;flex:0 0 auto!important;
- }
- .app.team-match-active .entry-panel .entry-slot{min-height:32px!important;padding:6px 3px!important;font-size:10px!important}
- .app.team-match-active .entry-panel .row{flex:0 0 auto!important;gap:6px!important;margin:2px 0!important;font-size:11px!important}
- .app.team-match-active .entry-panel .actions{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:5px!important;flex:0 0 auto!important;
- }
- .app.team-match-active .entry-panel .actions .btn{
-  min-width:0!important;min-height:42px!important;padding:6px 3px!important;
-  font-size:10px!important;line-height:1.15!important;
- }
- .app.team-match-active .entry-panel .turn-status{flex:0 0 auto!important;padding-top:5px!important;margin:2px 0 0!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout>.panel:last-child{display:none!important}
+.app.team-match-active .team-match-card header b{
+ flex:1 1 auto!important;min-width:0!important;font-size:12px!important;
+ line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important;
 }
-
-
-/* V299 — styles équipes simplifiés, sans positionnement qui recouvre les commandes */
-.app.team-match-active{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important}
-.app.team-match-active>#game.team-mode-layout.x01-layout:not(.hidden){display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;gap:8px!important;padding:0 0 max(16px,env(safe-area-inset-bottom))!important}
-.app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar{position:relative!important;z-index:2!important;flex:0 0 auto!important;min-height:36px!important}
-.app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{position:relative!important;z-index:1!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:44px auto 58px 52px!important;gap:8px!important;flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:0!important;margin:0!important}
-.app.team-match-active .team-match-heading{grid-row:1!important;min-height:44px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:8px 12px!important}
-.app.team-match-active .team-match-cards{grid-row:2!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;overflow:visible!important}
-.app.team-match-active .team-match-card{position:relative!important;min-width:0!important;overflow:hidden!important}
+.app.team-match-active .team-match-card header strong{
+ flex:0 0 auto!important;font-size:clamp(23px,6vw,32px)!important;line-height:1!important;
+}
+.app.team-match-active .team-match-members{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:5px!important;margin:auto 0!important;padding:6px 0!important;
+}
+.app.team-match-active .team-match-member{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:4px!important;min-width:0!important;
+ font-size:10px!important;line-height:1.15!important;text-align:center!important;
+}
+.app.team-match-active .team-match-member .game-player-photo{
+ display:block!important;visibility:visible!important;width:32px!important;height:32px!important;
+ flex:0 0 32px!important;object-fit:cover!important;border-radius:50%!important;
+}
+.app.team-match-active .team-match-member span{
+ display:block!important;max-width:100%!important;overflow-wrap:anywhere!important;
+ white-space:normal!important;font-size:10px!important;text-align:center!important;
+}
+.app.team-match-active .team-match-member small{font-size:8px!important}
+.app.team-match-active .team-match-card footer{font-size:9px!important;padding-top:5px!important}
 .app.team-match-active .team-match-arena{display:none!important}
-.app.team-match-active .team-match-vs{position:relative!important;z-index:1!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-height:58px!important;padding:7px 12px!important;border:1px solid #536a56!important;border-radius:16px!important;background:radial-gradient(ellipse at center,#254326 0%,#101d14 58%,#0a120d 100%)!important;box-shadow:0 0 18px #aaff2520!important;color:#e9f4e9!important;font-weight:900!important}
-.app.team-match-active .team-match-vs b{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:50%!important;background:linear-gradient(145deg,#d5ff65,#83d91e)!important;color:#10200c!important;font-size:19px!important;box-shadow:0 0 18px #aaff2570!important}
-.app.team-match-active .team-match-turn{position:relative!important;z-index:1!important;grid-row:4!important;min-height:52px!important;padding:7px 10px!important;border:1px solid var(--lime)!important;border-radius:14px!important;background:linear-gradient(100deg,#1b321b,#0b160e 50%,#1b321b)!important}
-.app.team-match-active>#game.team-mode-layout.x01-layout>.entry-panel{position:relative!important;z-index:5!important;display:flex!important;flex:0 0 auto!important;flex-direction:column!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:10px!important;margin:0!important;gap:8px!important;pointer-events:auto!important}
-.app.team-match-active .entry-panel button{position:relative!important;z-index:6!important;pointer-events:auto!important;touch-action:manipulation!important}
-.app.team-match-active .entry-panel .multiplier{display:grid!important;position:static!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;flex:0 0 auto!important;gap:7px!important;margin:0!important}
-.app.team-match-active .entry-panel .keypad{display:grid!important;position:static!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:52px!important;flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;pointer-events:auto!important}
-.app.team-match-active .entry-panel .keypad button{position:static!important;display:grid!important;place-items:center!important;min-width:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:4px!important;pointer-events:auto!important}
-.app.team-match-active .entry-panel .entry-slots{display:grid!important;position:static!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;flex:0 0 auto!important;gap:6px!important;width:100%!important;height:auto!important;margin:0!important;padding:0!important}
-.app.team-match-active .entry-panel .actions{display:grid!important;position:static!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;flex:0 0 auto!important;gap:6px!important;margin:0!important;padding:0!important}
-.app.team-match-active .entry-panel .actions .btn{position:static!important;min-width:0!important;min-height:46px!important;padding:7px 4px!important;pointer-events:auto!important}
-.app.team-match-active .entry-panel #entryHelp,.app.team-match-active .entry-panel #modeHint{display:none!important}
-@media(orientation:landscape) and (max-height:1200px){
- .app.team-match-active{height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout:not(.hidden){display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr)!important;grid-template-rows:32px minmax(0,1fr)!important;height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;gap:7px!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{grid-column:1!important;grid-row:2!important;min-height:0!important;overflow:hidden!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout>.entry-panel{grid-column:2!important;grid-row:2!important;min-height:0!important;overflow-y:auto!important}
- .app.team-match-active .team-match-arena{display:none!important}
+.app.team-match-active .team-match-vs{
+ grid-column:1!important;grid-row:3!important;position:relative!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:12px!important;min-width:0!important;min-height:58px!important;padding:7px 12px!important;
+ border:1px solid #536a56!important;border-radius:16px!important;
+ background:radial-gradient(ellipse at center,#254326 0%,#101d14 58%,#0a120d 100%)!important;
+ color:#e9f4e9!important;font-weight:900!important;
 }
-
-/* V301 — correction ciblée de la saisie et des cartes équipes sur mobile */
-@media screen and (max-width:700px) and (orientation:portrait){
- .app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{
-  grid-template-rows:44px auto 58px 52px!important;
-  height:auto!important;max-height:none!important;overflow:visible!important;
- }
- .app.team-match-active .team-match-cards{
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  grid-auto-rows:minmax(150px,auto)!important;
-  max-height:none!important;overflow:visible!important;
- }
- .app.team-match-active .team-match-card{min-height:150px!important;height:auto!important}
- .app.team-match-active .team-match-vs{min-height:58px!important}
- .app.team-match-active .team-match-turn{min-height:52px!important}
- .app.team-match-active>#game.team-mode-layout.x01-layout>.entry-panel{
-  flex:0 0 auto!important;height:auto!important;max-height:none!important;overflow:visible!important;
- }
- .app.team-match-active .entry-panel .keypad{
-  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  grid-template-rows:repeat(5,42px)!important;grid-auto-rows:42px!important;
-  flex:0 0 auto!important;height:auto!important;min-height:210px!important;
-  align-content:start!important;overflow:visible!important;
- }
- .app.team-match-active .entry-panel .keypad button{
-  display:grid!important;position:static!important;height:42px!important;min-height:42px!important;
-  max-height:42px!important;align-self:stretch!important;box-sizing:border-box!important;
- }
+.app.team-match-active .team-match-vs b{
+ display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+ flex:0 0 42px!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#d5ff65,#83d91e)!important;
+ color:#10200c!important;font-size:19px!important;
 }
+.app.team-match-active .team-match-turn{
+ grid-column:1!important;grid-row:4!important;display:flex!important;
+ position:relative!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:wrap!important;gap:6px 10px!important;min-width:0!important;min-height:52px!important;
+ padding:8px 10px!important;border:1px solid var(--lime)!important;border-radius:14px!important;
+}
+.app.team-match-active .team-match-turn span,
+.app.team-match-active .team-match-turn small{font-size:10px!important}
+.app.team-match-active .team-match-turn b{font-size:clamp(16px,4.5vw,22px)!important}
 
+/* Zone de saisie : cinq rangées fixes, toutes les touches visibles et tactiles */
+.app.team-match-active>#game.team-mode-layout.x01-layout>.entry-panel{
+ position:relative!important;display:flex!important;flex:0 0 auto!important;
+ flex-direction:column!important;gap:8px!important;width:100%!important;height:auto!important;
+ min-width:0!important;min-height:0!important;max-height:none!important;
+ overflow:visible!important;margin:0!important;padding:10px!important;
+ grid-column:auto!important;grid-row:auto!important;pointer-events:auto!important;
+}
+.app.team-match-active .entry-panel #entryHelp,
+.app.team-match-active .entry-panel #modeHint{display:none!important}
+.app.team-match-active .entry-panel .multiplier{
+ display:grid!important;position:static!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ flex:0 0 auto!important;gap:7px!important;margin:0!important;
+}
+.app.team-match-active .entry-panel .multiplier button{
+ position:static!important;min-width:0!important;min-height:44px!important;
+ height:44px!important;padding:6px 3px!important;font-size:13px!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+.app.team-match-active .entry-panel .keypad{
+ display:grid!important;position:static!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,48px)!important;grid-auto-rows:48px!important;
+ grid-auto-flow:row!important;align-content:start!important;justify-content:stretch!important;
+ flex:0 0 auto!important;gap:6px!important;width:100%!important;height:264px!important;
+ min-height:264px!important;max-height:none!important;overflow:visible!important;
+ margin:0!important;padding:0!important;pointer-events:auto!important;
+}
+.app.team-match-active .entry-panel .keypad button{
+ display:grid!important;position:static!important;place-items:center!important;
+ box-sizing:border-box!important;width:100%!important;height:48px!important;
+ min-width:0!important;min-height:48px!important;max-height:48px!important;
+ margin:0!important;padding:4px 2px!important;font-size:15px!important;
+ line-height:1!important;border-radius:9px!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+.app.team-match-active .entry-panel .keypad .bull{grid-column:span 2!important}
+.app.team-match-active .entry-panel .keypad .miss{grid-column:span 3!important}
+.app.team-match-active .entry-panel .entry-slots{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ flex:0 0 auto!important;gap:5px!important;width:100%!important;margin:0!important;
+}
+.app.team-match-active .entry-panel .entry-slot{
+ min-width:0!important;min-height:34px!important;padding:7px 3px!important;
+ font-size:10px!important;text-align:center!important;
+}
+.app.team-match-active .entry-panel .row{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:space-between!important;flex-wrap:wrap!important;gap:6px!important;
+ margin:2px 0!important;font-size:12px!important;
+}
+.app.team-match-active .entry-panel .actions{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ flex:0 0 auto!important;gap:6px!important;margin:0!important;padding:0!important;
+}
+.app.team-match-active .entry-panel .actions .btn{
+ position:static!important;min-width:0!important;min-height:46px!important;
+ height:auto!important;padding:7px 4px!important;font-size:11px!important;
+ line-height:1.15!important;pointer-events:auto!important;touch-action:manipulation!important;
+}
+.app.team-match-active .entry-panel .turn-status{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:space-between!important;gap:8px!important;padding-top:7px!important;
+ margin:2px 0 0!important;border-top:1px solid var(--line)!important;
+}
+.app.team-match-active>#game.team-mode-layout.x01-layout>.panel:last-child{display:none!important}
+.app.team-match-active>#game.team-mode-layout.x01-layout>#killerPanel{display:none!important}
 
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./logo.jpg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
@@ -3168,7 +2846,7 @@ window.tripleImpactCheckUpdates = async function () {
 <div class="grid"><button class="tile" id="statsBtn" type="button" onclick="window.tripleImpactOpenStats && window.tripleImpactOpenStats()"><div class="ico">STAT</div><b>Statistiques</b><small>Parties, victoires, moyennes et historiques</small></button><button class="tile" id="playersBtn"><div class="ico">TEAM</div><b>Joueurs & équipe</b><small>La Team Grosse Beteu</small></button><button class="tile" id="rulesBtn"><div class="ico">GUIDE</div><b>Règles & aide</b><small>Règlements et variantes clairement séparés</small></button><button class="tile" id="soundsBtn"><div class="ico">♫</div><b>Bibliothèque de sons</b><small>Choisis, testes et actives les sons de chaque joueur</small></button><button class="tile primary" id="studioBtn"><div class="ico">STUDIO</div><b>Studio Audio</b><small>Découper des morceaux et gérer les versions originales et modifiées</small></button></div></main>
 <section id="studio" class="hidden"><div class="gamebar"><div><h2>Studio Audio</h2><small class="muted">Découpe, écoute et organise tes extraits</small></div><button class="btn secondary" id="studioHomeBtn" type="button">← Accueil</button></div><div class="panel" id="studioContent"><p class="muted">Chargement du Studio Audio…</p></div></section>
 <section id="setup" class="hidden"><div class="gamebar"><div><h2 id="setupTitle">Nouvelle partie</h2><small class="muted">Configuration</small></div><button class="btn secondary" id="backHome">← Accueil</button></div><div class="panel"><div id="setupFields"></div><div id="setupNotice" aria-live="polite"></div><div class="section"><h3>Joueurs</h3><small>1 à 20 joueurs</small></div><div id="playerInputs" class="player-list"></div><small class="muted">Appuie sur « + Ajouter » pour choisir un joueur dans ta liste « Joueurs & équipe ». Ajoute-les un par un dans l’ordre souhaité, puis utilise ↑ et ↓ si tu veux modifier cet ordre. Le premier commence.</small><div class="row"><button class="btn secondary" id="addPlayer">+ Ajouter</button><button class="btn" id="startGame">Démarrer la partie →</button></div></div><div id="setupRules" class="panel rules"></div></section>
-<section id="game" class="hidden"><div class="gamebar"><div><h2 id="gameTitle">Partie</h2><small id="gameSubtitle" class="muted"></small></div><details class="game-options" id="gameOptions"><summary class="btn secondary smallbtn">⚙ Options de partie</summary><div class="game-options-list"><details class="orientation-settings" id="orientationSettings"><summary class="btn secondary smallbtn">▭ Affichage</summary><div class="orientation-settings-panel"><label for="landscapeMode">Écran horizontal</label><label class="orientation-toggle"><input id="landscapeMode" type="checkbox"> Forcer le mode paysage</label><small id="orientationStatus">Désactivé : orientation habituelle.</small></div></details><details class="audio-settings" id="audioSettings"><summary class="btn secondary smallbtn">♫ Réglages audio</summary><div class="audio-settings-panel"><label for="commentaryVolume">Commentaires <strong id="commentaryVolumeValue">100 %</strong></label><input id="commentaryVolume" type="range" min="0" max="100" step="5" value="100"><label for="effectsVolume">Effets sonores <strong id="effectsVolumeValue">100 %</strong></label><input id="effectsVolume" type="range" min="0" max="100" step="5" value="100"><label for="musicVolume">Musique <strong id="musicVolumeValue">100 %</strong></label><input id="musicVolume" type="range" min="0" max="100" step="5" value="100"><small>Réglages indépendants, conservés automatiquement.</small></div></details><details class="chance-settings" id="chanceSettings"><summary class="btn secondary smallbtn">Aléatoire <span id="chanceButtonValue">50 %</span></summary><div class="chance-popover"><label for="scoreEventChance">Chance de jouer les effets : <strong id="scoreEventChanceValue">50 %</strong></label><input id="scoreEventChance" type="range" min="0" max="100" step="5" value="50"><div class="chance-scale"><span>0 %</span><span>100 %</span></div><small class="muted">Uniquement 13, 26, 60, 180 et 1 + 1 + 1.</small></div></details><button class="btn secondary smallbtn" id="gameSoundsBtn" type="button" aria-pressed="true">♫ Effets ON</button><button class="btn secondary smallbtn" id="commentaryBtn" type="button" aria-pressed="true">♫ Compteur ON</button><button class="btn secondary smallbtn" id="matchMusicBtn" type="button">♫ Musique</button></div></details></div><button class="btn danger smallbtn" id="quitGame" type="button">✕ Quitter la partie</button><div id="gameNotice"></div><div id="gameBoard" class="scoregrid"></div><div id="killerPanel" class="killer-panel hidden"></div><div class="panel entry-panel"><button type="button" id="clockStartBtn" class="btn hidden" style="width:100%;min-height:48px;margin:0 0 9px;font-weight:1000">▶ START LE CHRONO</button><p class="muted" id="entryHelp">Choisis Simple, Double ou Triple, puis touche le numéro de la cible. MISS enregistre une fléchette manquée.</p><div class="multiplier" id="multiplier"><button type="button" data-mult="1" class="selected">SIMPLE</button><button type="button" data-mult="2">DOUBLE</button><button type="button" data-mult="3">TRIPLE</button></div><div class="keypad" id="keypad"><button type="button" data-target="1">1</button><button type="button" data-target="2">2</button><button type="button" data-target="3">3</button><button type="button" data-target="4">4</button><button type="button" data-target="5">5</button><button type="button" data-target="6">6</button><button type="button" data-target="7">7</button><button type="button" data-target="8">8</button><button type="button" data-target="9">9</button><button type="button" data-target="10">10</button><button type="button" data-target="11">11</button><button type="button" data-target="12">12</button><button type="button" data-target="13">13</button><button type="button" data-target="14">14</button><button type="button" data-target="15">15</button><button type="button" data-target="16">16</button><button type="button" data-target="17">17</button><button type="button" data-target="18">18</button><button type="button" data-target="19">19</button><button type="button" data-target="20">20</button><button type="button" class="bull" data-target="25">BULL 25 / 50</button><button type="button" class="miss" id="missKey">ZÉRO</button></div><div class="entry-slots" id="entrySlots"><div class="entry-slot">Fléchette 1</div><div class="entry-slot">Fléchette 2</div><div class="entry-slot">Fléchette 3</div></div><div class="dart-selects"><select id="d1" aria-label="Première fléchette"></select><select id="d2" aria-label="Deuxième fléchette"></select><select id="d3" aria-label="Troisième fléchette"></select></div><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Total de la volée : <span id="visitTotal" style="color:var(--lime)">0</span></b><span class="muted" id="dartHint">Saisie automatique après 3 fléchettes</span></div><div class="actions"><button class="btn" id="submitVisit" hidden aria-hidden="true" tabindex="-1">Valider la volée</button><button class="btn secondary" id="eraseDart">⌫ Effacer dernière fléchette</button><button class="btn secondary" id="undo">↶ Retour illimité</button><button class="btn danger" id="bustBtn">BUST</button></div><p class="rules" id="modeHint"></p><div class="row turn-status" style="justify-content:space-between"><b id="turnLabel">Au tour de…</b><span class="badge" id="roundLabel">VOLÉE 1</span></div></div><div class="panel"><div class="section" style="margin-top:0"><h3>Historique</h3><small>Dernières actions</small></div><div class="history" id="history"></div></div></section>
+<section id="game" class="hidden"><div class="gamebar"><div><h2 id="gameTitle">Partie</h2><small id="gameSubtitle" class="muted"></small></div><details class="game-options" id="gameOptions"><summary class="btn secondary smallbtn">⚙ Options de partie</summary><div class="game-options-list"><details class="audio-settings" id="audioSettings"><summary class="btn secondary smallbtn">♫ Réglages audio</summary><div class="audio-settings-panel"><label for="commentaryVolume">Commentaires <strong id="commentaryVolumeValue">100 %</strong></label><input id="commentaryVolume" type="range" min="0" max="100" step="5" value="100"><label for="effectsVolume">Effets sonores <strong id="effectsVolumeValue">100 %</strong></label><input id="effectsVolume" type="range" min="0" max="100" step="5" value="100"><label for="musicVolume">Musique <strong id="musicVolumeValue">100 %</strong></label><input id="musicVolume" type="range" min="0" max="100" step="5" value="100"><small>Réglages indépendants, conservés automatiquement.</small></div></details><details class="chance-settings" id="chanceSettings"><summary class="btn secondary smallbtn">Aléatoire <span id="chanceButtonValue">50 %</span></summary><div class="chance-popover"><label for="scoreEventChance">Chance de jouer les effets : <strong id="scoreEventChanceValue">50 %</strong></label><input id="scoreEventChance" type="range" min="0" max="100" step="5" value="50"><div class="chance-scale"><span>0 %</span><span>100 %</span></div><small class="muted">Uniquement 13, 26, 60, 180 et 1 + 1 + 1.</small></div></details><button class="btn secondary smallbtn" id="gameSoundsBtn" type="button" aria-pressed="true">♫ Effets ON</button><button class="btn secondary smallbtn" id="commentaryBtn" type="button" aria-pressed="true">♫ Compteur ON</button><button class="btn secondary smallbtn" id="matchMusicBtn" type="button">♫ Musique</button></div></details></div><button class="btn danger smallbtn" id="quitGame" type="button">✕ Quitter la partie</button><div id="gameNotice"></div><div id="gameBoard" class="scoregrid"></div><div id="killerPanel" class="killer-panel hidden"></div><div class="panel entry-panel"><button type="button" id="clockStartBtn" class="btn hidden" style="width:100%;min-height:48px;margin:0 0 9px;font-weight:1000">▶ START LE CHRONO</button><p class="muted" id="entryHelp">Choisis Simple, Double ou Triple, puis touche le numéro de la cible. MISS enregistre une fléchette manquée.</p><div class="multiplier" id="multiplier"><button type="button" data-mult="1" class="selected">SIMPLE</button><button type="button" data-mult="2">DOUBLE</button><button type="button" data-mult="3">TRIPLE</button></div><div class="keypad" id="keypad"><button type="button" data-target="1">1</button><button type="button" data-target="2">2</button><button type="button" data-target="3">3</button><button type="button" data-target="4">4</button><button type="button" data-target="5">5</button><button type="button" data-target="6">6</button><button type="button" data-target="7">7</button><button type="button" data-target="8">8</button><button type="button" data-target="9">9</button><button type="button" data-target="10">10</button><button type="button" data-target="11">11</button><button type="button" data-target="12">12</button><button type="button" data-target="13">13</button><button type="button" data-target="14">14</button><button type="button" data-target="15">15</button><button type="button" data-target="16">16</button><button type="button" data-target="17">17</button><button type="button" data-target="18">18</button><button type="button" data-target="19">19</button><button type="button" data-target="20">20</button><button type="button" class="bull" data-target="25">BULL 25 / 50</button><button type="button" class="miss" id="missKey">ZÉRO</button></div><div class="entry-slots" id="entrySlots"><div class="entry-slot">Fléchette 1</div><div class="entry-slot">Fléchette 2</div><div class="entry-slot">Fléchette 3</div></div><div class="dart-selects"><select id="d1" aria-label="Première fléchette"></select><select id="d2" aria-label="Deuxième fléchette"></select><select id="d3" aria-label="Troisième fléchette"></select></div><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Total de la volée : <span id="visitTotal" style="color:var(--lime)">0</span></b><span class="muted" id="dartHint">Saisie automatique après 3 fléchettes</span></div><div class="actions"><button class="btn" id="submitVisit" hidden aria-hidden="true" tabindex="-1">Valider la volée</button><button class="btn secondary" id="eraseDart">⌫ Effacer dernière fléchette</button><button class="btn secondary" id="undo">↶ Retour illimité</button><button class="btn danger" id="bustBtn">BUST</button></div><p class="rules" id="modeHint"></p><div class="row turn-status" style="justify-content:space-between"><b id="turnLabel">Au tour de…</b><span class="badge" id="roundLabel">VOLÉE 1</span></div></div><div class="panel"><div class="section" style="margin-top:0"><h3>Historique</h3><small>Dernières actions</small></div><div class="history" id="history"></div></div></section>
 <section id="info" class="hidden"><div class="gamebar"><h2 id="infoTitle">Informations</h2><button class="btn secondary" id="infoBack">← Accueil</button></div><div class="panel" id="infoContent"></div></section><div class="footer">TRIPLE IMPACT • LA TEAM GROSSE BETEU</div></div>
 <script>
 (()=>{'use strict';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const modes={x01:'X01',cricket:'Cricket',clock:'Autour de l’horloge',countup:'Count-Up',shanghai:'Shanghai',halve:'Halve-It',baseball:'Baseball',killer:'Killer',practice:'Entraînement'};const rules={x01:'Chaque joueur part du score choisi. Les points de chaque volée sont déduits. En cas de dépassement, de score négatif ou de reste 1 en Double Out, la volée est annulée (BUST). Pour gagner, il faut atteindre exactement zéro selon la sortie choisie.',cricket:'Cricket classique : cibles 20, 19, 18, 17, 16, 15 et Bull. Simple = 1 marque, double = 2, triple = 3 ; bull extérieur = 1, bull intérieur = 2. Trois marques ferment une cible. Standard : les marques excédentaires marquent la valeur de la cible uniquement tant qu’au moins un adversaire ne l’a pas fermée. Cut-Throat : ces points sont ajoutés aux adversaires qui n’ont pas fermé la cible ; le plus bas score gagne en ayant fermé toutes les cibles. Sans points : fermer les 7 cibles, sans score.',clock:'Choisis une variante : tout en simples, tout en doubles ou tout en triples. Touche les numéros de 1 à 20 dans l’ordre, puis termine par le Bull. Le chronomètre individuel démarre à la première volée validée et ne compte que pendant tes propres tours.',countup:'Chaque joueur additionne ses points pendant le nombre de volées choisi. Le meilleur total gagne.',shanghai:'À chaque manche, tous les joueurs visent le même numéro. Simple = 1 fois sa valeur, double = 2 fois, triple = 3 fois. Trois fléchettes par joueur. Toucher simple + double + triple du numéro de la manche dans la même volée réalise un SHANGHAI et fait gagner immédiatement. Sinon, après 7 ou 20 manches, le meilleur total gagne.',halve:'Cibles successives : 20, 16, tout double, 17, tout triple, 18 puis Bull. Les zones touchées rapportent leur valeur réelle. Si aucune fléchette ne touche la cible de la manche, le score est divisé par deux, arrondi à l’inférieur.',baseball:'Neuf manches, cibles 1 à 9. Les simples valent 1 point, doubles 2 et triples 3.',killer:'Killer express : chaque joueur reçoit un numéro unique et 3 vies. Sur ton numéro, simple = 1 marque, double = 2, triple = 3. Dès 3 marques, tu deviens Killer immédiatement, même au milieu de ta volée. Ensuite, touche la carte d’un joueur : simple retire 1 vie, double 2 vies, triple 3 vies. Toucher ta propre carte te retire aussi des vies. À 0 vie, tu es éliminé. Le dernier joueur en vie gagne.',practice:'Entraînement libre au total de points, avec suivi des volées et moyennes.'};
@@ -3183,40 +2861,7 @@ baseball:'<h4>But du jeu</h4><p>Faire le plus de points en neuf manches, numéro
 killer:'<h4>Attribution et objectif</h4><p>Chaque joueur reçoit au hasard un numéro unique entre 1 et 20 et commence avec le nombre de vies choisi. Les numéros sont affichés sur le tableau.</p><h4>Devenir Killer</h4><p>Il faut toucher le <b>double de son propre numéro</b>. Tant qu’il ne l’a pas fait, le joueur n’est pas Killer.</p><h4>Éliminer les adversaires</h4><ul><li>Une fois Killer, toucher le double du numéro d’un adversaire lui retire une vie.</li><li>Les simples et les triples ne retirent aucune vie.</li><li>À zéro vie, le joueur est éliminé et ses tours sont automatiquement ignorés.</li></ul><p>Le dernier joueur encore en vie gagne. Les vies et éliminations sont restaurées si la dernière action est annulée.</p><p><i>Killer est un jeu de loisir : les règles varient selon les groupes. Cette fiche décrit précisément la variante utilisée dans TRIPLE IMPACT.</i></p>',
 practice:'<h4>Entraînement libre</h4><p>Saisis les points de chaque fléchette pour suivre les volées, le total et les moyennes. Il n’y a pas de condition de victoire ni de règle de compétition : ce mode sert à mesurer les scores à l’entraînement.</p>'
 };
-let baseballEntryDarts=[],shanghaiEntryDarts=[],killerMultiplier=1,mode=null,cfg={},state=null,history=[],undoStack=[],entryMusicPlayed=new Set(),entryPresentationShown=new Set(),firstTurnMusicCompleted=new Set(),scoreEffectsEnabled=true,commentaryEnabled=true,commentaryQueue=[],commentarySpeaking=false,stats=load('ti_stats',{games:0,wins:{},recent:[],detailGames:[]}),savedNames=load('ti_players',[]);stats.draws=stats.draws||0;stats.recent=stats.recent||[];stats.detailGames=stats.detailGames||[];function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(error){console.error('Sauvegarde '+k+' impossible',error);if(k==='ti_stats')alert('Les statistiques n’ont pas pu être sauvegardées sur cet appareil : '+(error?.message||error));throw error}}const ACTIVE_GAME_KEY='ti_active_game';function refreshResumeGameButton(data){const panel=$('#resumeGamePanel'),info=$('#resumeGameInfo');if(!panel)return;const saved=data||load(ACTIVE_GAME_KEY,null);panel.classList.toggle('hidden',!saved);if(saved&&info)info.textContent=(modes[saved.mode]||saved.mode||'Partie')+' • '+(saved.state?.players?.length||0)+' joueur(s) • sauvegardée automatiquement'}function persistActiveGame(){if(!state||state.done||!mode){try{localStorage.removeItem(ACTIVE_GAME_KEY)}catch{}refreshResumeGameButton(null);return}try{const snapshot=JSON.parse(JSON.stringify(state)),active=snapshot.players?.[snapshot.idx],clockWasRunning=!!active?.clockStartedAt;if(active&&clockWasRunning){active.clockElapsed=(active.clockElapsed||0)+Date.now()-active.clockStartedAt;active.clockStartedAt=null}const data={mode,cfg,state:snapshot,history:history.slice(0,100),undoStack:undoStack.slice(-8),teamMode,scoreEffectsEnabled,commentaryEnabled,pendingDarts:['d1','d2','d3'].map(id=>$('#'+id)?.value||''),clockWasRunning,savedAt:Date.now()};localStorage.setItem(ACTIVE_GAME_KEY,JSON.stringify(data));refreshResumeGameButton(data)}catch(error){console.warn('Sauvegarde automatique impossible :',error);try{const data={mode,cfg,state,history:history.slice(0,60),undoStack:[],teamMode,scoreEffectsEnabled,commentaryEnabled,pendingDarts:['d1','d2','d3'].map(id=>$('#'+id)?.value||''),savedAt:Date.now()};localStorage.setItem(ACTIVE_GAME_KEY,JSON.stringify(data));refreshResumeGameButton(data)}catch(err){console.warn('Espace de sauvegarde insuffisant :',err)}}}function restoreSavedGame(){const data=load(ACTIVE_GAME_KEY,null);if(!data||!data.state||data.state.done)return false;try{mode=data.mode;cfg=data.cfg||{};state=data.state;teamMode=!!data.teamMode;history=data.history||[];undoStack=data.undoStack||[];scoreEffectsEnabled=data.scoreEffectsEnabled!==false;commentaryEnabled=data.commentaryEnabled!==false;entryMusicPlayed=new Set();entryPresentationShown=new Set();firstTurnMusicCompleted=new Set();fillDarts();(data.pendingDarts||[]).forEach((value,i)=>{const input=$('#d'+(i+1));if(input)input.value=value||''});if(data.clockWasRunning&&mode==='clock'&&state.players[state.idx])state.players[state.idx].clockStartedAt=Date.now();$('#gameTitle').textContent=modes[mode]||'Partie';$('#gameSubtitle').textContent=state.players.map(p=>p.name).join(' • ');$('#modeHint').textContent=rules[mode]||'';$('#gameNotice').innerHTML='';show('game',{reset:true});renderGame();updateGameSoundsButton();const commentary=$('#commentaryBtn');if(commentary){commentary.textContent=commentaryEnabled?'♫ Compteur ON':'♫ Compteur OFF';commentary.setAttribute('aria-pressed',commentaryEnabled?'true':'false');commentary.classList.toggle('danger',!commentaryEnabled)}updateTotal();notice('Partie restaurée. Tu peux reprendre là où tu en étais.','gold');persistActiveGame();return true}catch(error){console.error('Restauration de la partie impossible :',error);return false}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}const LANDSCAPE_MODE_KEY='ti_landscape_mode';
-function landscapeModeEnabled(){return localStorage.getItem(LANDSCAPE_MODE_KEY)==='1'}
-async function applyLandscapeMode(enabled){
-  const toggle=$('#landscapeMode'),status=$('#orientationStatus');
-  if(toggle)toggle.checked=!!enabled;
-  localStorage.setItem(LANDSCAPE_MODE_KEY,enabled?'1':'0');
-  if(!enabled){
-    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(error){console.warn('Déverrouillage orientation impossible',error)}
-    if(status)status.textContent='Désactivé : orientation habituelle.';
-    return;
-  }
-  try{
-    if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
-    if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');
-    else throw new Error('Verrouillage non pris en charge');
-    if(status)status.textContent='Mode paysage activé.';
-  }catch(error){
-    if(status)status.textContent='Le navigateur ne permet pas le verrouillage. Essaie depuis l’application installée.';
-    console.warn('Mode paysage indisponible :',error);
-  }
-}
-document.addEventListener('DOMContentLoaded',()=>{
-  const toggle=$('#landscapeMode');
-  if(toggle){toggle.checked=landscapeModeEnabled();toggle.addEventListener('change',()=>applyLandscapeMode(toggle.checked))}
-  const closeDisplayMenus=()=>{
-    if(!window.matchMedia('(orientation: landscape)').matches)return;
-    ['gameOptions','orientationSettings','audioSettings','chanceSettings'].forEach(id=>{
-      const menu=document.getElementById(id);
-      if(menu)menu.open=false;
-    });
-  };
-  window.addEventListener('orientationchange',()=>setTimeout(closeDisplayMenus,250));
-  window.addEventListener('resize',closeDisplayMenus);
-});
+let baseballEntryDarts=[],shanghaiEntryDarts=[],killerMultiplier=1,mode=null,cfg={},state=null,history=[],undoStack=[],entryMusicPlayed=new Set(),entryPresentationShown=new Set(),firstTurnMusicCompleted=new Set(),scoreEffectsEnabled=true,commentaryEnabled=true,commentaryQueue=[],commentarySpeaking=false,stats=load('ti_stats',{games:0,wins:{},recent:[],detailGames:[]}),savedNames=load('ti_players',[]);stats.draws=stats.draws||0;stats.recent=stats.recent||[];stats.detailGames=stats.detailGames||[];function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(error){console.error('Sauvegarde '+k+' impossible',error);if(k==='ti_stats')alert('Les statistiques n’ont pas pu être sauvegardées sur cet appareil : '+(error?.message||error));throw error}}const ACTIVE_GAME_KEY='ti_active_game';function refreshResumeGameButton(data){const panel=$('#resumeGamePanel'),info=$('#resumeGameInfo');if(!panel)return;const saved=data||load(ACTIVE_GAME_KEY,null);panel.classList.toggle('hidden',!saved);if(saved&&info)info.textContent=(modes[saved.mode]||saved.mode||'Partie')+' • '+(saved.state?.players?.length||0)+' joueur(s) • sauvegardée automatiquement'}function persistActiveGame(){if(!state||state.done||!mode){try{localStorage.removeItem(ACTIVE_GAME_KEY)}catch{}refreshResumeGameButton(null);return}try{const snapshot=JSON.parse(JSON.stringify(state)),active=snapshot.players?.[snapshot.idx],clockWasRunning=!!active?.clockStartedAt;if(active&&clockWasRunning){active.clockElapsed=(active.clockElapsed||0)+Date.now()-active.clockStartedAt;active.clockStartedAt=null}const data={mode,cfg,state:snapshot,history:history.slice(0,100),undoStack:undoStack.slice(-8),teamMode,scoreEffectsEnabled,commentaryEnabled,pendingDarts:['d1','d2','d3'].map(id=>$('#'+id)?.value||''),clockWasRunning,savedAt:Date.now()};localStorage.setItem(ACTIVE_GAME_KEY,JSON.stringify(data));refreshResumeGameButton(data)}catch(error){console.warn('Sauvegarde automatique impossible :',error);try{const data={mode,cfg,state,history:history.slice(0,60),undoStack:[],teamMode,scoreEffectsEnabled,commentaryEnabled,pendingDarts:['d1','d2','d3'].map(id=>$('#'+id)?.value||''),savedAt:Date.now()};localStorage.setItem(ACTIVE_GAME_KEY,JSON.stringify(data));refreshResumeGameButton(data)}catch(err){console.warn('Espace de sauvegarde insuffisant :',err)}}}function restoreSavedGame(){const data=load(ACTIVE_GAME_KEY,null);if(!data||!data.state||data.state.done)return false;try{mode=data.mode;cfg=data.cfg||{};state=data.state;teamMode=!!data.teamMode;history=data.history||[];undoStack=data.undoStack||[];scoreEffectsEnabled=data.scoreEffectsEnabled!==false;commentaryEnabled=data.commentaryEnabled!==false;entryMusicPlayed=new Set();entryPresentationShown=new Set();firstTurnMusicCompleted=new Set();fillDarts();(data.pendingDarts||[]).forEach((value,i)=>{const input=$('#d'+(i+1));if(input)input.value=value||''});if(data.clockWasRunning&&mode==='clock'&&state.players[state.idx])state.players[state.idx].clockStartedAt=Date.now();$('#gameTitle').textContent=modes[mode]||'Partie';$('#gameSubtitle').textContent=state.players.map(p=>p.name).join(' • ');$('#modeHint').textContent=rules[mode]||'';$('#gameNotice').innerHTML='';show('game',{reset:true});renderGame();updateGameSoundsButton();const commentary=$('#commentaryBtn');if(commentary){commentary.textContent=commentaryEnabled?'♫ Compteur ON':'♫ Compteur OFF';commentary.setAttribute('aria-pressed',commentaryEnabled?'true':'false');commentary.classList.toggle('danger',!commentaryEnabled)}updateTotal();notice('Partie restaurée. Tu peux reprendre là où tu en étais.','gold');persistActiveGame();return true}catch(error){console.error('Restauration de la partie impossible :',error);return false}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}try{localStorage.removeItem('ti_landscape_mode');if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(error){console.warn('Réinitialisation orientation :',error)}
 let pageStack=[];let navigatingFromPopState=false;function syncBackButton(){const b=$('#globalBackBtn');if(b){b.hidden=pageStack.length===0;b.setAttribute('aria-label','Revenir à la page précédente')}}function show(id,options={}){$('.app').classList.toggle('team-match-active',id==='game'&&teamMode&&mode==='x01');const current=['home','setup','game','info','studio'].find(x=>!$('#'+x).classList.contains('hidden'));if(current===id)return;if(options.reset){pageStack=[]}else if(current){pageStack.push(current)}['home','setup','game','info','studio'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));syncBackButton();if(!navigatingFromPopState&&!options.noBrowserHistory){try{window.history.pushState({tripleImpactPage:id},'','#'+id)}catch(e){}}}function goBack(){const current=['home','setup','game','info','studio'].find(x=>!$('#'+x).classList.contains('hidden'));if(current==='game'&&!confirm('Revenir à la configuration ? La partie en cours restera en mémoire.'))return;if(pageStack.length){const previous=pageStack.pop();navigatingFromPopState=true;['home','setup','game','info','studio'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==previous));navigatingFromPopState=false;syncBackButton();try{window.history.back()}catch(e){}}else{syncBackButton()}}window.addEventListener('popstate',()=>{const current=['home','setup','game','info','studio'].find(x=>!$('#'+x).classList.contains('hidden'));if(current&&pageStack.length){const previous=pageStack.pop();navigatingFromPopState=true;['home','setup','game','info','studio'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==previous));navigatingFromPopState=false;syncBackButton()}});$('#globalBackBtn').addEventListener('click',goBack);function notice(t,type=''){const el=$('#gameNotice');const replay=state&&state.done?'<button class="btn smallbtn" id="replayGameBtn" type="button" style="margin-top:12px">↻ Rejouer</button>':'';el.innerHTML=t?'<div class="notice '+type+'">'+esc(t)+replay+'</div>':''}function setupNotice(t,type='gold'){const el=$('#setupNotice');if(el)el.innerHTML=t?'<div class="notice '+type+'">'+esc(t)+'</div>':''}let lastSpokenText='',lastSpokenAt=0,speechPausedAudios=[],activeSpeechUtterance=null;const audioMix={commentary:Math.max(0,Math.min(1,Number(load('ti_volume_commentary',100))/100)),effects:Math.max(0,Math.min(1,Number(load('ti_volume_effects',100))/100)),music:Math.max(0,Math.min(1,Number(load('ti_volume_music',100))/100))};function audioVolumeFor(kind){return audioMix[kind]??1}function refreshAudioVolumes(){if(matchMusicAudio)matchMusicAudio.volume=matchMusicBaseVolume*audioVolumeFor('music');if(matchEventAudio)matchEventAudio.volume=matchMusicBaseVolume*audioVolumeFor('effects');if(activeSpeechUtterance)activeSpeechUtterance.volume=audioVolumeFor('commentary');speechPausedAudios.forEach(item=>{const key=playerSoundKey('', '');let base=item.audio===matchMusicAudio?matchMusicBaseVolume*audioVolumeFor('music'):item.audio===matchEventAudio?matchMusicBaseVolume*audioVolumeFor('effects'):audioVolumeFor([...playerSoundCache.entries()].find(([k,v])=>(Array.isArray(v)?v:[v]).includes(item.audio))?.[0]?.endsWith('::entry')?'music':'effects');item.volume=base;item.audio.volume=Math.min(base,0.18)});if(typeof playerSoundCache!=='undefined')playerSoundCache.forEach((cached,key)=>{const kind=key.endsWith('::entry')?'music':'effects';(Array.isArray(cached)?cached:[cached]).forEach(audio=>{if(audio&&!audio.paused&&!audio.ended)audio.volume=audioVolumeFor(kind)})});if(activeScoreEventSound&&activeScoreEventSound.audio&&!activeScoreEventSound.audio.paused)activeScoreEventSound.audio.volume=audioVolumeFor('effects')}function pauseMusicForSpeech(){speechPausedAudios=[];const candidates=[matchMusicAudio,matchEventAudio];if(typeof playerSoundCache!=='undefined')playerSoundCache.forEach(cached=>(Array.isArray(cached)?cached:[cached]).forEach(a=>candidates.push(a)));const unique=[...new Set(candidates)].filter(a=>a&&!a.paused&&!a.ended);unique.forEach(audio=>{try{speechPausedAudios.push({audio,volume:audio.volume});audio.volume=Math.min(audio.volume,0.18)}catch(e){}})}function resumeMusicAfterSpeech(){const ducked=speechPausedAudios.splice(0);ducked.forEach(({audio,volume})=>{try{if(audio&&!audio.ended)audio.volume=volume}catch(e){}})}let pendingSpeechQueue=[],scoreAnnouncementDelay=0,commentaryDelayTimer=null;function flushQueuedSpeech(){if(activeScoreEventSound||!pendingSpeechQueue.length)return;const next=pendingSpeechQueue.shift();say(next.text,next.onDone)}function setMusicDucked(active){if(active)pauseMusicForSpeech();else resumeMusicAfterSpeech()}function commentaryBlockedByAudio(){if(typeof activeScoreEventSound!=='undefined'&&activeScoreEventSound)return true;if(typeof matchEventAudio!=='undefined'&&matchEventAudio&&!matchEventAudio.paused&&!matchEventAudio.ended)return true;if(typeof playerSoundCache!=='undefined'){let playing=false;playerSoundCache.forEach(cached=>(Array.isArray(cached)?cached:[cached]).forEach(audio=>{if(audio&&!audio.paused&&!audio.ended)playing=true}));if(playing)return true}return false}function runCommentaryQueue(){if(commentarySpeaking||!commentaryQueue.length||!commentaryEnabled||!('speechSynthesis'in window))return;const item=commentaryQueue[0];if(item.delay>0){if(commentaryDelayTimer)return;commentaryDelayTimer=setTimeout(()=>{commentaryDelayTimer=null;item.delay=0;runCommentaryQueue()},item.delay);return}commentaryQueue.shift();commentarySpeaking=true;try{setMusicDucked(true);const utterance=new SpeechSynthesisUtterance(item.text);activeSpeechUtterance=utterance;utterance.volume=audioVolumeFor('commentary');utterance.lang='fr-FR';utterance.rate=0.82;utterance.pitch=1;utterance.onend=()=>{activeSpeechUtterance=null;commentarySpeaking=false;setMusicDucked(false);if(typeof item.onDone==='function')item.onDone();setTimeout(runCommentaryQueue,500)};utterance.onerror=()=>{activeSpeechUtterance=null;commentarySpeaking=false;setMusicDucked(false);if(typeof item.onDone==='function')item.onDone();setTimeout(runCommentaryQueue,500)};speechSynthesis.speak(utterance)}catch(e){commentarySpeaking=false;setMusicDucked(false);runCommentaryQueue()}}function say(t,onDone,delay=0){if(!commentaryEnabled){if(typeof onDone==='function')onDone();return}if(!('speechSynthesis'in window)){if(typeof onDone==='function')onDone();return}commentaryQueue.push({text:String(t),onDone,delay:Math.max(0,Number(delay)||0)});runCommentaryQueue()}function speakRecoveryPrompt(){if(!commentaryEnabled)return;const recap=state?state.players.map(p=>p.name+' : '+(mode==='x01'?p.score+' points restants':p.score+' points')).join('. '):'';say('180 ! Récapitulatif des scores. '+recap)}function announceNext(onDone){if(!state||state.done||!commentaryEnabled){if(typeof onDone==='function')onDone();return}const p=current();if(teamMode){say(teamName(p.teamId)+'. À '+p.name+' de lancer.',onDone);return}let message='Au tour de '+p.name;if(mode==='x01')message+='. Il te reste '+p.score+' points';say(message+'.',onDone)}
 function showPlayerPresentation(names,autoStart=false){
   const players=(names||[]).filter(Boolean);
@@ -3263,7 +2908,7 @@ function showPlayerPresentation(names,autoStart=false){
   overlay.querySelector('#presentationSkipAll').onclick=finish;
   document.body.appendChild(overlay);
   presentCurrent();
-}function announceX01(points,remaining,delay=0,onScoreSpoken){say(points+' points.',()=>{if(typeof onScoreSpoken==='function')onScoreSpoken()},delay)}function announceVisit(points,delay=0){if(mode!=='x01')say(points+' points dans la volée pour '+current().name+'.',undefined,delay)}function announceScoreRecap(onDone){if(!state||mode!=='x01'){if(typeof onDone==='function')onDone();return}const recap=teamMode?[...new Set(state.players.map(p=>p.teamId))].sort((a,b)=>a-b).map(id=>teamName(id)+' : '+(state.players.find(p=>p.teamId===id)?.score??0)+' points restants').join('. '):state.players.map(p=>p.name+' : '+p.score+' points restants').join('. ');say('Récapitulatif des scores. '+recap,onDone)}let teamMode=false;function openSetup(m){stopPlayerSounds();mode=m;teamMode=false;$('#setupTitle').textContent=modes[m];let f='';if(m==='x01')f='<div class="row"><div class="field"><label>Score de départ</label><select id="start"><option>301</option><option>401</option><option selected>501</option><option>601</option><option>701</option><option>801</option><option>901</option><option>1001</option></select></div><div class="field"><label>Entrée</label><select id="inMode"><option value="straight">Straight In</option><option value="double">Double In</option></select></div><div class="field"><label>Sortie</label><select id="outMode"><option value="double">Double Out</option><option value="straight">Straight Out</option><option value="master">Master Out</option></select></div><div class="field"><label>Format du match</label><select id="legsMode"><option value="bestof" selected>Format classique : meilleur des manches</option><option value="firstto">Premier à X manches gagnantes</option></select></div><div class="field" id="bestOfField"><label>Nombre total de manches</label><select id="legs"><option selected value="3">3 manches (premier à 2)</option><option value="5">5 manches (premier à 3)</option><option value="7">7 manches (premier à 4)</option><option value="9">9 manches (premier à 5)</option></select></div><div class="field" id="firstToField" style="display:none"><label>Manches gagnantes nécessaires</label><select id="legsToWin">'+Array.from({length:10},(_,i)=>'<option value="'+(i+1)+'"'+(i===2?' selected':'')+'>'+(i+1)+' manche'+(i?'s':'')+' gagnante'+(i?'s':'')+'</option>').join('')+'</select></div></div>';else if(m==='cricket')f='<div class="row"><div class="field"><label>Variante</label><select id="type"><option value="standard">Standard</option><option value="cut">Cut-Throat</option><option value="no">Sans points</option></select></div></div>';else if(m==='clock')f='<div class="row"><div class="field"><label>Variante de jeu</label><select id="type"><option value="single">Tout en simples</option><option value="double">Tout en doubles</option><option value="triple">Tout en triples</option></select></div></div>';else if(m==='countup'||m==='practice')f='<div class="row"><div class="field"><label>Nombre de volées</label><select id="rounds"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div></div>';else if(m==='shanghai')f='<div class="row"><div class="field"><label>Nombre de manches</label><select id="rounds"><option>7</option><option selected>20</option></select></div><div class="field"><label>Première cible</label><select id="start">'+Array.from({length:20},(_,i)=>'<option '+(i===0?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select></div></div>';else if(m==='killer')f='<div class="row"><div class="field"><label>Vies par joueur</label><select id="lives"><option selected value="3">3 vies</option><option value="6">6 vies</option><option value="8">8 vies</option></select></div></div>';if(!['clock','killer'].includes(m))f+='<div class="row"><div class="field"><label>Type de partie</label><select id="matchMode"><option value="individual" selected>Individuel</option><option value="teams">Mode équipes</option></select></div><div class="field" id="teamCountField" hidden><label>Nombre d’équipes (2 joueurs par équipe)</label><select id="teamCount">'+Array.from({length:9},(_,i)=>'<option value="'+(i+2)+'"'+(i===0?' selected':'')+'>'+(i+2)+' équipes</option>').join('')+'</select></div></div><div id="teamNameFields" class="team-name-fields" hidden></div>';$('#setupFields').innerHTML=f;const matchModeSelect=$('#matchMode');if(matchModeSelect)matchModeSelect.addEventListener('change',updateTeamSetupFields);const teamCountSelect=$('#teamCount');if(teamCountSelect)teamCountSelect.addEventListener('change',updateTeamSetupFields);updateTeamSetupFields();setupNotice('');$('#setupRules').innerHTML='<strong>En bref :</strong> '+esc(rules[m])+'<details class="rule-details"><summary>📖 Voir la fiche complète des règles</summary><div class="rule-sheet">'+(ruleSheets[m]||'<p>Fiche non disponible.</p>')+'</div></details>';$('#playerInputs').innerHTML='';show('setup')}function teamCountValue(){return Math.max(2,Math.min(10,Number($('#teamCount')?.value)||2))}function updateTeamSetupFields(){const active=val('matchMode','individual')==='teams',field=$('#teamCountField'),names=$('#teamNameFields');if(field)field.style.display=active?'grid':'none';if(names){names.style.display=active?'grid':'none';if(active){const count=teamCountValue(),existing=[...names.querySelectorAll('input')].map(x=>x.value);names.innerHTML=Array.from({length:count},(_,i)=>'<label>Nom équipe '+(i+1)+'<input maxlength="20" data-team-name="'+(i+1)+'" value="'+esc(existing[i]||'Équipe '+(i+1))+'"></label>').join('')}}$$( '#playerInputs [data-team-select]').forEach(select=>{const old=Number(select.value)||1;select.innerHTML=Array.from({length:teamCountValue()},(_,i)=>'<option value="'+(i+1)+'">'+esc($('#teamNameFields [data-team-name="'+(i+1)+'"]')?.value||'Équipe '+(i+1))+'</option>').join('');select.value=String(Math.min(old,teamCountValue()));select.style.display=active?'block':'none'})}function addName(n=''){let d=document.createElement('div');d.className='player';d.dataset.registeredName=n;d.innerHTML='<input maxlength="24" placeholder="Joueur" value="'+esc(n)+'" readonly aria-label="Joueur sélectionné : '+esc(n)+'"><select data-team-select aria-label="Équipe du joueur" style="display:none;max-width:132px;background:#0b120d;color:white;border:1px solid var(--line);border-radius:10px;padding:8px">'+Array.from({length:teamCountValue()},(_,i)=>'<option value="'+(i+1)+'">Équipe '+(i+1)+'</option>').join('')+'</select><span class="player-order"><button class="btn secondary smallbtn" data-move="up" aria-label="Monter">↑</button><button class="btn secondary smallbtn" data-move="down" aria-label="Descendre">↓</button></span><button class="btn danger smallbtn" data-remove="new" aria-label="Retirer ce joueur">×</button>';$('#playerInputs').append(d);const teamSelect=d.querySelector('[data-team-select]');if(teamSelect)teamSelect.style.display=val('matchMode','individual')==='teams'?'block':'none';updateTeamSetupFields()}function val(id,def){return $('#'+id)?.value??def}async function startGame(){teamMode=val('matchMode','individual')==='teams';let names=$$('#playerInputs input').map(x=>x.value.trim()).filter(Boolean);if(!names.length){setupNotice('Ajoute au moins un joueur.');return}if(new Set(names.map(n=>n.toLocaleLowerCase())).size!==names.length){setupNotice('Deux joueurs portent le même nom. Corrige la liste avant de commencer.');return}if(names.length>20){setupNotice('Maximum 20 joueurs par partie. Retire les joueurs en trop.');return}if((mode==='cricket'||mode==='killer')&&names.length<2){setupNotice('Ce mode nécessite au moins 2 joueurs.');return}const teamIds=$$('#playerInputs [data-team-select]').map(x=>Number(x.value)||1);const teamCount=teamMode?teamCountValue():0;if(teamMode){const counts=Array.from({length:teamCount},(_,i)=>teamIds.filter(x=>x===i+1).length);if(counts.some(n=>n!==2)){setupNotice('Chaque équipe doit contenir exactement 2 joueurs. Vérifie la répartition des '+teamCount+' équipes.');return}}setupNotice('');if(landscapeModeEnabled()||(teamMode&&mode==='x01'))await applyLandscapeMode(true);stopPlayerSounds();entryMusicPlayed=new Set();entryPresentationShown=new Set();firstTurnMusicCompleted=new Set();scoreEffectsEnabled=true;updateGameSoundsButton();const preloadPromise=preparePlayerSounds(names);warmupCommentaryAudio();matchScoreEffectsRecordsPromise=getAllMusicRecords().catch(error=>{console.warn('Préchargement des effets de score impossible :',error);return null});cfg={start:+val('start',501),inMode:val('inMode','straight'),outMode:val('outMode','double'),legs:val('legsMode','bestof')==='firstto'?+val('legsToWin',3):Math.ceil(+val('legs',3)/2),rounds:+val('rounds',10),type:val('type','standard'),lives:+val('lives',3)};let killerNumbers=[];if(mode==='killer'){killerNumbers=Array.from({length:20},(_,i)=>i+1);for(let i=killerNumbers.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[killerNumbers[i],killerNumbers[j]]=[killerNumbers[j],killerNumbers[i]];}}state={teamMode,teamNames:teamMode?Object.fromEntries($$('#teamNameFields [data-team-name]').map(x=>[Number(x.dataset.teamName),x.value.trim()||'Équipe '+x.dataset.teamName])):{},players:names.map((name,i)=>({name,teamId:teamMode?(teamIds[i]||1):null,teamLabel:teamMode?($('#teamNameFields [data-team-name="'+(teamIds[i]||1)+'"]')?.value.trim()||'Équipe '+(teamIds[i]||1)):null,score:mode==='x01'?cfg.start:0,legs:0,active:cfg.inMode==='straight',recap100Announced:false,visits:0,darts:0,points:0,target:1,clockElapsed:0,clockStartedAt:null,clockFinishedAt:null,entryPlayed:false,marks:{},innings:[],number:mode==='killer'?killerNumbers[i]:0,killer:false,killerMarks:0,killerTurnStarted:false,lives:cfg.lives,visitLog:[]})),idx:0,round:1,done:false,legStarter:0};history=[];undoStack=[];$('#gameTitle').textContent=modes[mode];$('#gameSubtitle').textContent=names.join(' • ');$('#modeHint').textContent=rules[mode];$('#gameNotice').innerHTML='';fillDarts();renderGame();show('game');preloadPromise.then(soundsReady=>{if(!state||state.done)return;if(!soundsReady)notice('Certains sons ne sont pas prêts. Les présentations restent disponibles ; vérifie les musiques affectées dans la bibliothèque.','gold');showPlayerPresentation(names)}).catch(error=>{console.warn('Préparation audio impossible :',error);if(state&&!state.done){notice('La préparation audio a échoué. Tu peux commencer sans présentation musicale.','gold');showPlayerPresentation(names)}})}function fillDarts(){let opts='<option value="">— Non lancée —</option><option value="0">Manqué (0)</option>';for(let n=1;n<=20;n++)for(let m=1;m<=3;m++)opts+='<option value="'+n+':'+m+'">'+(m===1?'Simple':m===2?'Double':'Triple')+' '+n+' ('+n*m+')</option>';opts+='<option value="25:1">Bull extérieur (25)</option><option value="25:2">Bull intérieur (50)</option>';['d1','d2','d3'].forEach(id=>$('#'+id).innerHTML=opts);updateTotal()}function parseD(s){if(!s)return null;if(s==='0')return{n:0,m:0,pts:0};let[n,m]=s.split(':').map(Number);return{n,m,pts:n===25?(m===2?50:25):n*m}}function dartsSelected(){const values=['d1','d2','d3'].map(id=>$('#'+id).value);const firstEmpty=values.indexOf('');if(firstEmpty!==-1&&values.slice(firstEmpty+1).some(Boolean)){notice('Saisis les fléchettes dans l’ordre, sans laisser de case vide.','gold');return null}return values.filter(Boolean).map(parseD)}function updateTotal(){let ds=dartsSelected();if(ds===null){$('#dartHint').textContent='Ordre de saisie incorrect';persistActiveGame();return}const total=ds.reduce((a,d)=>a+d.pts,0);$('#visitTotal').textContent=total;if(state&&mode==='x01'&&!state.done){const previewPlayer={...current()},preview=ds.length?applyX01(ds,previewPlayer):null,node=document.querySelector('[data-score-player="'+state.idx+'"]');if(node)node.textContent=preview?(preview.bust?'BUST':previewPlayer.score):current().score;}$('#dartHint').textContent=ds.length+' fléchette(s) saisie(s)';$('#entrySlots').innerHTML=[0,1,2].map(i=>{let d=ds[i];return '<div class="entry-slot '+(d?'filled':'')+'">'+(d?(d.n===0?'MISS':d.n===25?(d.m===2?'Bull 50':'Bull 25'):(d.m===1?'S':d.m===2?'D':'T')+d.n):'Fléchette '+(i+1))+'</div>'}).join('');const preview=$('[data-remaining-preview]');if(preview&&mode==='x01'&&state){const left=current().score-total;preview.textContent='Après saisie : '+(left<0?'BUST':left===1&&cfg.outMode!=='straight'?'BUST':left);preview.style.color=(left<0||(left===1&&cfg.outMode!=='straight'))?'var(--red)':'var(--lime)'}persistActiveGame()}function addKeyDart(target){let ids=['d1','d2','d3'],slot=ids.find(id=>!$('#'+id).value);if(!slot){notice('Les trois fléchettes sont déjà saisies. Efface la dernière pour corriger.','gold');return}let m=Number(document.querySelector('[data-mult].selected')?.dataset.mult||1);if(target===25&&m===3){notice('Le Bull ne se joue pas en triple. Choisis Simple ou Double.','gold');return}$('#'+slot).value=target===0?'0':target+':'+m;document.querySelectorAll('[data-mult]').forEach(b=>b.classList.toggle('selected',b.dataset.mult==='1'));if(mode==='killer'&&!current().killer&&target===current().number){const ownMarks=['d1','d2','d3'].map(id=>$('#'+id).value).filter(Boolean).reduce((sum,raw)=>{const d=parseD(raw);return sum+(d&&d.n===current().number?d.m:0)},current().killerMarks||0);if(ownMarks>=3){current().killer=true;notice(current().name+' devient KILLER !','gold')}}updateTotal();if(mode==='killer')renderGame();if(!(mode==='killer'&&current().killer))notice('');if($('#d1').value&&$('#d2').value&&$('#d3').value){const completedState=state,completedIndex=state?.idx;setTimeout(()=>{if(state===completedState&&!state.done&&state.idx===completedIndex&&['d1','d2','d3'].every(id=>$('#'+id).value)){const submit=$('#submitVisit');if(submit&&!submit.disabled)submit.click()}},0)}}function restorePendingKillerAttacks(){if(mode!=='killer'||!state)return;const shooter=current();['d1','d2','d3'].forEach(id=>{const raw=$('#'+id)?.value;if(!raw||raw==='0')return;const d=parseD(raw),target=d&&state.players.find(x=>x.number===d.n);if(shooter.killer&&target&&target!==shooter&&d.m>0)target.lives=Math.min(cfg.lives,target.lives+d.m)});const pendingOwn=['d1','d2','d3'].map(id=>$('#'+id)?.value||'').filter(Boolean).reduce((sum,raw)=>{const d=parseD(raw);return sum+(d&&d.n===shooter.number?d.m:0)},0);if(!shooter.killerTurnStarted&&shooter.killerMarks+pendingOwn<3)shooter.killer=false}function eraseLastDart(){let ids=['d3','d2','d1'];let id=ids.find(x=>$('#'+x).value);if(!id)return;const raw=$('#'+id).value;if(mode==='killer'&&raw){snapshot();const d=parseD(raw),shooter=current(),target=d&&state.players.find(x=>x.number===d.n);if(shooter.killer&&target&&target!==shooter&&d.m>0)target.lives=Math.min(cfg.lives,target.lives+d.m)}$('#'+id).value='';if(mode==='killer'){const shooter=current(),pendingOwn=['d1','d2','d3'].map(x=>$('#'+x).value).filter(Boolean).reduce((sum,v)=>{const d=parseD(v);return sum+(d&&d.n===shooter.number?d.m:0)},0);if(!shooter.killerTurnStarted&&shooter.killerMarks+pendingOwn<3)shooter.killer=false}updateTotal();if(mode==='killer')renderGame();notice('Dernière fléchette retirée. Tu peux la ressaisir.') }function openSetupPlayerPicker(){
+}function announceX01(points,remaining,delay=0,onScoreSpoken){say(points+' points.',()=>{if(typeof onScoreSpoken==='function')onScoreSpoken()},delay)}function announceVisit(points,delay=0){if(mode!=='x01')say(points+' points dans la volée pour '+current().name+'.',undefined,delay)}function announceScoreRecap(onDone){if(!state||mode!=='x01'){if(typeof onDone==='function')onDone();return}const recap=teamMode?[...new Set(state.players.map(p=>p.teamId))].sort((a,b)=>a-b).map(id=>teamName(id)+' : '+(state.players.find(p=>p.teamId===id)?.score??0)+' points restants').join('. '):state.players.map(p=>p.name+' : '+p.score+' points restants').join('. ');say('Récapitulatif des scores. '+recap,onDone)}let teamMode=false;function openSetup(m){stopPlayerSounds();mode=m;teamMode=false;$('#setupTitle').textContent=modes[m];let f='';if(m==='x01')f='<div class="row"><div class="field"><label>Score de départ</label><select id="start"><option>301</option><option>401</option><option selected>501</option><option>601</option><option>701</option><option>801</option><option>901</option><option>1001</option></select></div><div class="field"><label>Entrée</label><select id="inMode"><option value="straight">Straight In</option><option value="double">Double In</option></select></div><div class="field"><label>Sortie</label><select id="outMode"><option value="double">Double Out</option><option value="straight">Straight Out</option><option value="master">Master Out</option></select></div><div class="field"><label>Format du match</label><select id="legsMode"><option value="bestof" selected>Format classique : meilleur des manches</option><option value="firstto">Premier à X manches gagnantes</option></select></div><div class="field" id="bestOfField"><label>Nombre total de manches</label><select id="legs"><option selected value="3">3 manches (premier à 2)</option><option value="5">5 manches (premier à 3)</option><option value="7">7 manches (premier à 4)</option><option value="9">9 manches (premier à 5)</option></select></div><div class="field" id="firstToField" style="display:none"><label>Manches gagnantes nécessaires</label><select id="legsToWin">'+Array.from({length:10},(_,i)=>'<option value="'+(i+1)+'"'+(i===2?' selected':'')+'>'+(i+1)+' manche'+(i?'s':'')+' gagnante'+(i?'s':'')+'</option>').join('')+'</select></div></div>';else if(m==='cricket')f='<div class="row"><div class="field"><label>Variante</label><select id="type"><option value="standard">Standard</option><option value="cut">Cut-Throat</option><option value="no">Sans points</option></select></div></div>';else if(m==='clock')f='<div class="row"><div class="field"><label>Variante de jeu</label><select id="type"><option value="single">Tout en simples</option><option value="double">Tout en doubles</option><option value="triple">Tout en triples</option></select></div></div>';else if(m==='countup'||m==='practice')f='<div class="row"><div class="field"><label>Nombre de volées</label><select id="rounds"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div></div>';else if(m==='shanghai')f='<div class="row"><div class="field"><label>Nombre de manches</label><select id="rounds"><option>7</option><option selected>20</option></select></div><div class="field"><label>Première cible</label><select id="start">'+Array.from({length:20},(_,i)=>'<option '+(i===0?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select></div></div>';else if(m==='killer')f='<div class="row"><div class="field"><label>Vies par joueur</label><select id="lives"><option selected value="3">3 vies</option><option value="6">6 vies</option><option value="8">8 vies</option></select></div></div>';if(!['clock','killer'].includes(m))f+='<div class="row"><div class="field"><label>Type de partie</label><select id="matchMode"><option value="individual" selected>Individuel</option><option value="teams">Mode équipes</option></select></div><div class="field" id="teamCountField" hidden><label>Nombre d’équipes (2 joueurs par équipe)</label><select id="teamCount">'+Array.from({length:9},(_,i)=>'<option value="'+(i+2)+'"'+(i===0?' selected':'')+'>'+(i+2)+' équipes</option>').join('')+'</select></div></div><div id="teamNameFields" class="team-name-fields" hidden></div>';$('#setupFields').innerHTML=f;const matchModeSelect=$('#matchMode');if(matchModeSelect)matchModeSelect.addEventListener('change',updateTeamSetupFields);const teamCountSelect=$('#teamCount');if(teamCountSelect)teamCountSelect.addEventListener('change',updateTeamSetupFields);updateTeamSetupFields();setupNotice('');$('#setupRules').innerHTML='<strong>En bref :</strong> '+esc(rules[m])+'<details class="rule-details"><summary>📖 Voir la fiche complète des règles</summary><div class="rule-sheet">'+(ruleSheets[m]||'<p>Fiche non disponible.</p>')+'</div></details>';$('#playerInputs').innerHTML='';show('setup')}function teamCountValue(){return Math.max(2,Math.min(10,Number($('#teamCount')?.value)||2))}function updateTeamSetupFields(){const active=val('matchMode','individual')==='teams',field=$('#teamCountField'),names=$('#teamNameFields');if(field)field.style.display=active?'grid':'none';if(names){names.style.display=active?'grid':'none';if(active){const count=teamCountValue(),existing=[...names.querySelectorAll('input')].map(x=>x.value);names.innerHTML=Array.from({length:count},(_,i)=>'<label>Nom équipe '+(i+1)+'<input maxlength="20" data-team-name="'+(i+1)+'" value="'+esc(existing[i]||'Équipe '+(i+1))+'"></label>').join('')}}$$( '#playerInputs [data-team-select]').forEach(select=>{const old=Number(select.value)||1;select.innerHTML=Array.from({length:teamCountValue()},(_,i)=>'<option value="'+(i+1)+'">'+esc($('#teamNameFields [data-team-name="'+(i+1)+'"]')?.value||'Équipe '+(i+1))+'</option>').join('');select.value=String(Math.min(old,teamCountValue()));select.style.display=active?'block':'none'})}function addName(n=''){let d=document.createElement('div');d.className='player';d.dataset.registeredName=n;d.innerHTML='<input maxlength="24" placeholder="Joueur" value="'+esc(n)+'" readonly aria-label="Joueur sélectionné : '+esc(n)+'"><select data-team-select aria-label="Équipe du joueur" style="display:none;max-width:132px;background:#0b120d;color:white;border:1px solid var(--line);border-radius:10px;padding:8px">'+Array.from({length:teamCountValue()},(_,i)=>'<option value="'+(i+1)+'">Équipe '+(i+1)+'</option>').join('')+'</select><span class="player-order"><button class="btn secondary smallbtn" data-move="up" aria-label="Monter">↑</button><button class="btn secondary smallbtn" data-move="down" aria-label="Descendre">↓</button></span><button class="btn danger smallbtn" data-remove="new" aria-label="Retirer ce joueur">×</button>';$('#playerInputs').append(d);const teamSelect=d.querySelector('[data-team-select]');if(teamSelect)teamSelect.style.display=val('matchMode','individual')==='teams'?'block':'none';updateTeamSetupFields()}function val(id,def){return $('#'+id)?.value??def}async function startGame(){teamMode=val('matchMode','individual')==='teams';let names=$$('#playerInputs input').map(x=>x.value.trim()).filter(Boolean);if(!names.length){setupNotice('Ajoute au moins un joueur.');return}if(new Set(names.map(n=>n.toLocaleLowerCase())).size!==names.length){setupNotice('Deux joueurs portent le même nom. Corrige la liste avant de commencer.');return}if(names.length>20){setupNotice('Maximum 20 joueurs par partie. Retire les joueurs en trop.');return}if((mode==='cricket'||mode==='killer')&&names.length<2){setupNotice('Ce mode nécessite au moins 2 joueurs.');return}const teamIds=$$('#playerInputs [data-team-select]').map(x=>Number(x.value)||1);const teamCount=teamMode?teamCountValue():0;if(teamMode){const counts=Array.from({length:teamCount},(_,i)=>teamIds.filter(x=>x===i+1).length);if(counts.some(n=>n!==2)){setupNotice('Chaque équipe doit contenir exactement 2 joueurs. Vérifie la répartition des '+teamCount+' équipes.');return}}setupNotice('');try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(error){console.warn('Déverrouillage orientation :',error)}stopPlayerSounds();entryMusicPlayed=new Set();entryPresentationShown=new Set();firstTurnMusicCompleted=new Set();scoreEffectsEnabled=true;updateGameSoundsButton();const preloadPromise=preparePlayerSounds(names);warmupCommentaryAudio();matchScoreEffectsRecordsPromise=getAllMusicRecords().catch(error=>{console.warn('Préchargement des effets de score impossible :',error);return null});cfg={start:+val('start',501),inMode:val('inMode','straight'),outMode:val('outMode','double'),legs:val('legsMode','bestof')==='firstto'?+val('legsToWin',3):Math.ceil(+val('legs',3)/2),rounds:+val('rounds',10),type:val('type','standard'),lives:+val('lives',3)};let killerNumbers=[];if(mode==='killer'){killerNumbers=Array.from({length:20},(_,i)=>i+1);for(let i=killerNumbers.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[killerNumbers[i],killerNumbers[j]]=[killerNumbers[j],killerNumbers[i]];}}state={teamMode,teamNames:teamMode?Object.fromEntries($$('#teamNameFields [data-team-name]').map(x=>[Number(x.dataset.teamName),x.value.trim()||'Équipe '+x.dataset.teamName])):{},players:names.map((name,i)=>({name,teamId:teamMode?(teamIds[i]||1):null,teamLabel:teamMode?($('#teamNameFields [data-team-name="'+(teamIds[i]||1)+'"]')?.value.trim()||'Équipe '+(teamIds[i]||1)):null,score:mode==='x01'?cfg.start:0,legs:0,active:cfg.inMode==='straight',recap100Announced:false,visits:0,darts:0,points:0,target:1,clockElapsed:0,clockStartedAt:null,clockFinishedAt:null,entryPlayed:false,marks:{},innings:[],number:mode==='killer'?killerNumbers[i]:0,killer:false,killerMarks:0,killerTurnStarted:false,lives:cfg.lives,visitLog:[]})),idx:0,round:1,done:false,legStarter:0};history=[];undoStack=[];$('#gameTitle').textContent=modes[mode];$('#gameSubtitle').textContent=names.join(' • ');$('#modeHint').textContent=rules[mode];$('#gameNotice').innerHTML='';fillDarts();renderGame();show('game');preloadPromise.then(soundsReady=>{if(!state||state.done)return;if(!soundsReady)notice('Certains sons ne sont pas prêts. Les présentations restent disponibles ; vérifie les musiques affectées dans la bibliothèque.','gold');showPlayerPresentation(names)}).catch(error=>{console.warn('Préparation audio impossible :',error);if(state&&!state.done){notice('La préparation audio a échoué. Tu peux commencer sans présentation musicale.','gold');showPlayerPresentation(names)}})}function fillDarts(){let opts='<option value="">— Non lancée —</option><option value="0">Manqué (0)</option>';for(let n=1;n<=20;n++)for(let m=1;m<=3;m++)opts+='<option value="'+n+':'+m+'">'+(m===1?'Simple':m===2?'Double':'Triple')+' '+n+' ('+n*m+')</option>';opts+='<option value="25:1">Bull extérieur (25)</option><option value="25:2">Bull intérieur (50)</option>';['d1','d2','d3'].forEach(id=>$('#'+id).innerHTML=opts);updateTotal()}function parseD(s){if(!s)return null;if(s==='0')return{n:0,m:0,pts:0};let[n,m]=s.split(':').map(Number);return{n,m,pts:n===25?(m===2?50:25):n*m}}function dartsSelected(){const values=['d1','d2','d3'].map(id=>$('#'+id).value);const firstEmpty=values.indexOf('');if(firstEmpty!==-1&&values.slice(firstEmpty+1).some(Boolean)){notice('Saisis les fléchettes dans l’ordre, sans laisser de case vide.','gold');return null}return values.filter(Boolean).map(parseD)}function updateTotal(){let ds=dartsSelected();if(ds===null){$('#dartHint').textContent='Ordre de saisie incorrect';persistActiveGame();return}const total=ds.reduce((a,d)=>a+d.pts,0);$('#visitTotal').textContent=total;if(state&&mode==='x01'&&!state.done){const previewPlayer={...current()},preview=ds.length?applyX01(ds,previewPlayer):null,node=document.querySelector('[data-score-player="'+state.idx+'"]');if(node)node.textContent=preview?(preview.bust?'BUST':previewPlayer.score):current().score;}$('#dartHint').textContent=ds.length+' fléchette(s) saisie(s)';$('#entrySlots').innerHTML=[0,1,2].map(i=>{let d=ds[i];return '<div class="entry-slot '+(d?'filled':'')+'">'+(d?(d.n===0?'MISS':d.n===25?(d.m===2?'Bull 50':'Bull 25'):(d.m===1?'S':d.m===2?'D':'T')+d.n):'Fléchette '+(i+1))+'</div>'}).join('');const preview=$('[data-remaining-preview]');if(preview&&mode==='x01'&&state){const left=current().score-total;preview.textContent='Après saisie : '+(left<0?'BUST':left===1&&cfg.outMode!=='straight'?'BUST':left);preview.style.color=(left<0||(left===1&&cfg.outMode!=='straight'))?'var(--red)':'var(--lime)'}persistActiveGame()}function addKeyDart(target){let ids=['d1','d2','d3'],slot=ids.find(id=>!$('#'+id).value);if(!slot){notice('Les trois fléchettes sont déjà saisies. Efface la dernière pour corriger.','gold');return}let m=Number(document.querySelector('[data-mult].selected')?.dataset.mult||1);if(target===25&&m===3){notice('Le Bull ne se joue pas en triple. Choisis Simple ou Double.','gold');return}$('#'+slot).value=target===0?'0':target+':'+m;document.querySelectorAll('[data-mult]').forEach(b=>b.classList.toggle('selected',b.dataset.mult==='1'));if(mode==='killer'&&!current().killer&&target===current().number){const ownMarks=['d1','d2','d3'].map(id=>$('#'+id).value).filter(Boolean).reduce((sum,raw)=>{const d=parseD(raw);return sum+(d&&d.n===current().number?d.m:0)},current().killerMarks||0);if(ownMarks>=3){current().killer=true;notice(current().name+' devient KILLER !','gold')}}updateTotal();if(mode==='killer')renderGame();if(!(mode==='killer'&&current().killer))notice('');if($('#d1').value&&$('#d2').value&&$('#d3').value){const completedState=state,completedIndex=state?.idx;setTimeout(()=>{if(state===completedState&&!state.done&&state.idx===completedIndex&&['d1','d2','d3'].every(id=>$('#'+id).value)){const submit=$('#submitVisit');if(submit&&!submit.disabled)submit.click()}},0)}}function restorePendingKillerAttacks(){if(mode!=='killer'||!state)return;const shooter=current();['d1','d2','d3'].forEach(id=>{const raw=$('#'+id)?.value;if(!raw||raw==='0')return;const d=parseD(raw),target=d&&state.players.find(x=>x.number===d.n);if(shooter.killer&&target&&target!==shooter&&d.m>0)target.lives=Math.min(cfg.lives,target.lives+d.m)});const pendingOwn=['d1','d2','d3'].map(id=>$('#'+id)?.value||'').filter(Boolean).reduce((sum,raw)=>{const d=parseD(raw);return sum+(d&&d.n===shooter.number?d.m:0)},0);if(!shooter.killerTurnStarted&&shooter.killerMarks+pendingOwn<3)shooter.killer=false}function eraseLastDart(){let ids=['d3','d2','d1'];let id=ids.find(x=>$('#'+x).value);if(!id)return;const raw=$('#'+id).value;if(mode==='killer'&&raw){snapshot();const d=parseD(raw),shooter=current(),target=d&&state.players.find(x=>x.number===d.n);if(shooter.killer&&target&&target!==shooter&&d.m>0)target.lives=Math.min(cfg.lives,target.lives+d.m)}$('#'+id).value='';if(mode==='killer'){const shooter=current(),pendingOwn=['d1','d2','d3'].map(x=>$('#'+x).value).filter(Boolean).reduce((sum,v)=>{const d=parseD(v);return sum+(d&&d.n===shooter.number?d.m:0)},0);if(!shooter.killerTurnStarted&&shooter.killerMarks+pendingOwn<3)shooter.killer=false}updateTotal();if(mode==='killer')renderGame();notice('Dernière fléchette retirée. Tu peux la ressaisir.') }function openSetupPlayerPicker(){
  const existing=$('#setupPlayerPicker');if(existing)existing.remove();
  const photoUrls=[];
  const closePicker=()=>{photoUrls.forEach(url=>URL.revokeObjectURL(url));overlay.remove()};
