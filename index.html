@@ -3190,6 +3190,7 @@ $('#multiplier').querySelectorAll('button').forEach(b=>b.disabled=state.done);
 $('#missKey').disabled=state.done;$('#eraseDart').disabled=state.done;
 $$('.dart-selects select').forEach(s=>s.disabled=state.done);
 $('#bustBtn').classList.toggle('hidden',mode!=='x01');
+if(mode==='x01')updateTotal();
 renderGamePlayerPhotos();
 }let gamePhotoRenderToken=0,gamePlayerPhotoCache=new Map();
 async function getCachedGamePlayerPhotoUrl(name){
