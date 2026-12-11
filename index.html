@@ -2909,6 +2909,25 @@ html:has(.app.team-match-active),body:has(.app.team-match-active){
 .app.team-match-active .entry-panel .turn-status{min-height:24px!important;padding-top:4px!important}
 .app.team-match-active .team-match-card header strong.is-live-preview{color:var(--lime)!important;text-shadow:0 0 10px #b8ff4760!important}
 
+
+/* V307 — priorité renforcée contre les anciens conteneurs X01 verrouillés */
+html:has(#game.team-mode-layout.x01-layout:not(.hidden)),
+body:has(#game.team-mode-layout.x01-layout:not(.hidden)){
+ height:auto!important;min-height:100dvh!important;max-height:none!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+}
+.app:has(#game.team-mode-layout.x01-layout:not(.hidden)).team-match-active{
+ height:auto!important;min-height:100dvh!important;max-height:none!important;
+ overflow:visible!important;
+}
+#game.team-mode-layout.x01-layout:not(.hidden){
+ display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+ height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+}
+#game.team-mode-layout.x01-layout:not(.hidden)>.entry-panel{
+ height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./logo.jpg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
