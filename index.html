@@ -3056,6 +3056,59 @@ body:has(#game.hidden){
  .app.team-match-active>#game.team-mode-layout.x01-layout>.entry-panel{grid-column:2!important;grid-row:2!important;min-height:0!important;overflow-y:auto!important}
  .app.team-match-active .team-match-arena{display:none!important}
 }
+
+/* V301 — correction ciblée de la saisie et des cartes équipes sur mobile */
+@media screen and (max-width:700px) and (orientation:portrait){
+ .app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{
+  grid-template-rows:44px auto 58px 52px!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+ }
+ .app.team-match-active .team-match-cards{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(150px,auto)!important;
+  max-height:none!important;overflow:visible!important;
+ }
+ .app.team-match-active .team-match-card{min-height:150px!important;height:auto!important}
+ .app.team-match-active .team-match-vs{min-height:58px!important}
+ .app.team-match-active .team-match-turn{min-height:52px!important}
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.entry-panel{
+  flex:0 0 auto!important;height:auto!important;max-height:none!important;overflow:visible!important;
+ }
+ .app.team-match-active .entry-panel .keypad{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:repeat(5,42px)!important;grid-auto-rows:42px!important;
+  flex:0 0 auto!important;height:auto!important;min-height:210px!important;
+  align-content:start!important;overflow:visible!important;
+ }
+ .app.team-match-active .entry-panel .keypad button{
+  display:grid!important;position:static!important;height:42px!important;min-height:42px!important;
+  max-height:42px!important;align-self:stretch!important;box-sizing:border-box!important;
+ }
+}
+@media screen and (orientation:landscape) and (max-height:1200px){
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar{
+  min-height:42px!important;height:42px!important;overflow:visible!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar h2{font-size:18px!important;line-height:1.1!important;margin:0!important}
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar small{font-size:10px!important;line-height:1.1!important}
+ .app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{
+  grid-template-rows:44px minmax(165px,1fr) 58px 52px!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow:visible!important;
+ }
+ .app.team-match-active .team-match-cards{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(165px,1fr)!important;min-height:165px!important;
+  max-height:none!important;overflow:visible!important;
+ }
+ .app.team-match-active .team-match-card{min-height:165px!important;height:auto!important}
+ .app.team-match-active .team-match-member .game-player-photo{width:30px!important;height:30px!important}
+ .app.team-match-active .team-match-member span{font-size:10px!important}
+ .app.team-match-active .team-match-card footer{font-size:9px!important}
+ .app.team-match-active .team-match-vs{min-height:58px!important}
+ .app.team-match-active .team-match-turn{min-height:52px!important}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./logo.jpg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
