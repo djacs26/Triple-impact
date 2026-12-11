@@ -2835,6 +2835,35 @@ body:has(#game.hidden){
  }
  .app.team-match-active>#game.team-mode-layout.x01-layout>.panel:last-child{display:none!important}
 }
+
+/* V295 — arène équipes complète inspirée de la maquette validée */
+.team-match-arena{display:none;position:relative;min-width:0;min-height:0;border:1px solid #536a56;border-radius:16px;background:radial-gradient(ellipse at center,#1b3322 0%,#0b150e 68%);overflow:hidden}
+.team-arena-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:min(42%,190px)}
+.team-arena-vs{font-size:clamp(9px,1vw,13px);font-weight:950;color:#d9e7d8;text-align:center;white-space:nowrap}
+.team-arena-vs b{color:#c8ff43;font-size:1.35em;padding:0 4px}
+.team-arena-dartboard{display:block;width:100%;height:auto;filter:drop-shadow(0 0 12px #9bff0050)}
+.team-arena-score{position:absolute;display:flex;flex-direction:column;gap:2px;max-width:38%;font-size:clamp(9px,1vw,13px);font-weight:850;color:#eaf3eb;background:#102016c9;border:1px solid #55705a;border-radius:10px;padding:5px 8px;min-width:72px}
+.team-arena-score b{font-size:clamp(20px,3vw,34px);line-height:1;color:#fff}
+.team-arena-score-tl{left:8px;top:8px;text-align:left}.team-arena-score-tr{right:8px;top:8px;text-align:right}.team-arena-score-bl{left:8px;bottom:8px;text-align:left}.team-arena-score-br{right:8px;bottom:8px;text-align:right}
+@media screen and (orientation:portrait) and (max-width:700px){
+ .app.team-match-active>#game.team-mode-layout.x01-layout>#gameBoard{grid-template-rows:auto minmax(0,1fr) auto!important}
+ .app.team-match-active .team-match-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .app.team-match-active .team-match-card{padding:5px 6px!important}
+ .app.team-match-active .team-match-card header{flex-direction:row!important;justify-content:space-between!important;align-items:center!important}
+ .app.team-match-active .team-match-card header b{flex:1 1 auto!important;text-align:left!important;font-size:11px!important}
+ .app.team-match-active .team-match-card header strong{font-size:23px!important}
+ .app.team-match-active .team-match-members{padding:3px 0!important}
+ .app.team-match-active .team-match-member .game-player-photo{width:30px!important;height:30px!important}
+ .app.team-match-active .team-match-member span{font-size:9px!important}
+ .app.team-match-active .team-match-card footer{font-size:8px!important}
+ .app.team-match-active .team-match-arena{display:block!important;min-height:130px!important}
+ .app.team-match-active .team-arena-center{width:min(36%,145px)!important;gap:1px!important}
+ .app.team-match-active .team-arena-score{min-width:64px!important;padding:4px 6px!important;font-size:9px!important}
+ .app.team-match-active .team-arena-score b{font-size:clamp(19px,6vw,27px)!important}
+}
+@media screen and (orientation:landscape) and (max-height:1200px){
+ .app.team-match-active .team-match-arena{display:none!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./logo.jpg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
@@ -3136,7 +3165,7 @@ if(teamMode&&mode==='x01'){
  const teamIds=[...new Set(state.players.map(p=>p.teamId))].sort((a,b)=>a-b);
  const colors=['lime','cyan','gold','pink','violet','orange','blue','red','teal','white'];
  $('#gameBoard').className='scoregrid team-match-grid';
- $('#gameBoard').innerHTML='<div class="team-match-heading"><b>APERÇU DE LA PARTIE</b><span>'+cfg.start+' • '+esc(cfg.outMode==='double'?'DOUBLE OUT':cfg.outMode==='master'?'MASTER OUT':'STRAIGHT OUT')+' • '+cfg.legs+' manches</span></div><div class="team-match-cards">'+teamIds.map((id,index)=>{const members=state.players.map((p,i)=>({p,i})).filter(x=>x.p.teamId===id);const score=members[0]?.p.score??cfg.start;const legs=members[0]?.p.legs??0;return '<article class="team-match-card team-color-'+colors[index%colors.length]+' '+(members.some(x=>x.i===state.idx)?'team-has-turn':'')+'"><header><b>'+esc(teamName(id))+'</b><strong>'+score+'</strong></header><div class="team-match-members">'+members.map(({p,i})=>'<div class="team-match-member '+(i===state.idx?'is-active':'')+'"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden><span>'+esc(p.name)+'</span>'+(i===state.idx?'<small>À TOI DE JOUER</small>':'')+'</div>').join('')+'</div><footer>Manches : '+legs+'/'+cfg.legs+'</footer></article>'}).join('')+'</div><div class="team-match-turn"><span>AU TOUR DE</span><b>'+esc(current().name)+'</b><small>'+esc(teamName(current().teamId))+'</small></div>';
+ $('#gameBoard').innerHTML='<div class="team-match-heading"><b>APERÇU DE LA PARTIE</b><span>'+cfg.start+' • '+esc(cfg.outMode==='double'?'DOUBLE OUT':cfg.outMode==='master'?'MASTER OUT':'STRAIGHT OUT')+' • '+cfg.legs+' manches</span></div><div class="team-match-cards">'+teamIds.map((id,index)=>{const members=state.players.map((p,i)=>({p,i})).filter(x=>x.p.teamId===id);const score=members[0]?.p.score??cfg.start;const legs=members[0]?.p.legs??0;return '<article class="team-match-card team-color-'+colors[index%colors.length]+' '+(members.some(x=>x.i===state.idx)?'team-has-turn':'')+'"><header><b>'+esc(teamName(id))+'</b><strong>'+score+'</strong></header><div class="team-match-members">'+members.map(({p,i})=>'<div class="team-match-member '+(i===state.idx?'is-active':'')+'"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden><span>'+esc(p.name)+'</span>'+(i===state.idx?'<small>À TOI DE JOUER</small>':'')+'</div>').join('')+'</div><footer>Manches : '+legs+'/'+cfg.legs+'</footer></article>'}).join('')+'</div><div class="team-match-arena"><div class="team-arena-score team-arena-score-tl">'+esc(state.players[0]?.name||'')+'<b>'+ (state.players[0]?.score??cfg.start)+'</b></div><div class="team-arena-score team-arena-score-tr">'+esc(state.players[1]?.name||'')+'<b>'+(state.players[1]?.score??cfg.start)+'</b></div><div class="team-arena-score team-arena-score-bl">'+esc(state.players[2]?.name||'')+'<b>'+(state.players[2]?.score??cfg.start)+'</b></div><div class="team-arena-score team-arena-score-br">'+esc(state.players[3]?.name||'')+'<b>'+(state.players[3]?.score??cfg.start)+'</b></div><div class="team-arena-center"><div class="team-arena-vs">'+esc(teamName(teamIds[0]||1))+' <b>VS</b> '+esc(teamName(teamIds[1]||2))+'</div><svg class="team-arena-dartboard" viewBox="0 0 200 200" role="img" aria-label="Cible de fléchettes"><circle cx="100" cy="100" r="94" fill="#111a15" stroke="#d5ded7" stroke-width="3"/><circle cx="100" cy="100" r="84" fill="#b9c3c9" stroke="#263746" stroke-width="2"/><circle cx="100" cy="100" r="70" fill="#17232c" stroke="#d5ded7" stroke-width="2"/><circle cx="100" cy="100" r="52" fill="#b9c3c9" stroke="#263746" stroke-width="2"/><circle cx="100" cy="100" r="34" fill="#17232c" stroke="#d5ded7" stroke-width="2"/><circle cx="100" cy="100" r="19" fill="#b9c3c9" stroke="#263746" stroke-width="2"/><circle cx="100" cy="100" r="10" fill="#d43b48" stroke="#f2d36a" stroke-width="2"/><circle cx="100" cy="100" r="4" fill="#f2d36a"/><path d="M100 6V194M6 100H194M34 34L166 166M166 34L34 166" stroke="#53645a" stroke-width="1.5"/></svg></div></div><div class="team-match-turn"><span>AU TOUR DE</span><b>'+esc(current().name)+'</b><small>'+esc(teamName(current().teamId))+'</small></div>';
 }
 }
 const killerPanel=$('#killerPanel'),sharedEntry=$('#game .entry-panel');if(killerPanel){killerPanel.classList.toggle('hidden',mode!=='killer'||!current().killer||state.done);if(sharedEntry)sharedEntry.classList.toggle('hidden',mode==='killer'&&!!current().killer);const historyPanel=$('#history')?.closest('.panel');if(historyPanel)historyPanel.classList.toggle('hidden',mode==='killer');}
