@@ -3986,7 +3986,8 @@ const studioCategoryGroups=[
  {title:'Présentations des joueurs',description:'Musique d’entrée attribuée individuellement à chaque joueur.',ids:['entry']},
  {title:'Fin de manche et fin de partie',description:'Pistes piochées automatiquement dans ces deux réserves globales.',ids:['leg-end','match-end']},
  {title:'Effets de score',description:'Classement des sons ou musiques selon le résultat de la volée.',ids:['small','medium','good','big']},
- {title:'Effets spéciaux et bonus secrets',description:'180, 60, 26 et 13 servent à classer les pistes. Les deux bibliothèques restent séparées : Chanson secrète et Bibliothèque bonus secrète.',ids:['180','60','26','13','secret','secretBonus','other']}
+ {title:'Effets spéciaux',description:'Classe les pistes selon les événements et scores spéciaux : 180, 60, 26, 13 et autres effets.',ids:['180','60','26','13','other']},
+ {title:'Bibliothèques secrètes',description:'Deux réserves distinctes : Chanson secrète et Bibliothèque bonus secrète. Les pistes peuvent être envoyées ici depuis leurs catégories de classement.',ids:['secret','secretBonus']}
 ];
 function renderStudioCategoryChoices(record){
  const current=Array.isArray(record?.categories)?record.categories:[];
