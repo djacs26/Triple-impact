@@ -4196,4 +4196,15 @@ let appRegistration=null,updateReloadPending=false;const updateBtn=$('#updateBtn
 
 // Réglages audio accessibles avant et pendant la partie.
 [['commentary','commentaryVolume','commentaryVolumeValue'],['effects','effectsVolume','effectsVolumeValue'],['music','musicVolume','musicVolumeValue']].forEach(([kind,id,valueId])=>{const input=$('#'+id),value=$('#'+valueId);if(!input)return;input.value=Math.round(audioVolumeFor(kind)*100);if(value)value.textContent=input.value+' %';input.addEventListener('input',()=>{const level=Number(input.value);audioMix[kind]=level/100;save('ti_volume_'+kind,level);if(value)value.textContent=level+' %';if(kind==='commentary'&&'speechSynthesis'in window&&commentarySpeaking){/* Le volume s'applique à la prochaine annonce. */}refreshAudioVolumes()})});
+
+// Diagnostic de navigation : affiche les erreurs JavaScript qui empêchent l’ouverture des menus.
+window.addEventListener('error',function(event){
+ const status=document.getElementById('updateStatus');
+ if(status){status.textContent='Erreur application : '+(event.message||'erreur JavaScript')+(event.lineno?' · ligne '+event.lineno:'');status.className='update-status show warn'}
+});
+window.addEventListener('unhandledrejection',function(event){
+ const status=document.getElementById('updateStatus');
+ const reason=event.reason&&event.reason.message?event.reason.message:String(event.reason||'erreur inconnue');
+ if(status){status.textContent='Erreur application : '+reason;status.className='update-status show warn'}
+});
 </script></body></html>
