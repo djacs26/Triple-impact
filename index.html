@@ -3267,6 +3267,34 @@ window.tripleImpactCheckUpdates = async function () {
     if (button) button.disabled = false;
   }
 };
+
+window.addEventListener('error', event => {
+  const status = document.getElementById('updateStatus');
+  if (status) {
+    status.textContent = 'ERREUR JAVASCRIPT : ' + (event.message || 'erreur inconnue') + (event.lineno ? ' · ligne ' + event.lineno : '');
+    status.className = 'update-status show warn';
+  }
+});
+window.addEventListener('unhandledrejection', event => {
+  const status = document.getElementById('updateStatus');
+  const reason = event.reason && event.reason.message ? event.reason.message : String(event.reason || 'erreur inconnue');
+  if (status) {
+    status.textContent = 'ERREUR JAVASCRIPT ASYNCHRONE : ' + reason;
+    status.className = 'update-status show warn';
+  }
+});
+document.addEventListener('click', event => {
+  const tile = event.target.closest('[data-mode]');
+  if (!tile) return;
+  setTimeout(() => {
+    const setup = document.getElementById('setup');
+    const status = document.getElementById('updateStatus');
+    if (setup && setup.classList.contains('hidden') && status && !status.textContent.startsWith('ERREUR JAVASCRIPT')) {
+      status.textContent = 'DIAGNOSTIC : le clic sur « ' + tile.dataset.mode + ' » a été reçu, mais la configuration ne s’est pas ouverte.';
+      status.className = 'update-status show warn';
+    }
+  }, 80);
+}, true);
 </script><main id="home">
 <section class="hero"><div class="hero-copy"><div class="eyebrow">DARTS PERFORMANCE · MATCH CENTER</div><h2>TA PARTIE.<br><span>TON IMPACT.</span></h2><p>Prépare ton match, suis chaque volée et retrouve tes performances. Tous tes modes de jeu réunis dans une interface conçue pour la compétition.</p><div class="hero-meta"><span>01&nbsp; PRÉCISION</span><span>02&nbsp; PERFORMANCE</span><span>03&nbsp; COMPÉTITION</span></div></div>
 <div class="hero-visual" aria-label="Aperçu du centre de match"><div class="visual-top"><span>LIVE MATCH CENTER</span><span class="visual-live">● READY</span></div><div class="visual-score"><div><small>JOUEUR ACTIF</small><strong>PLAYER 01</strong></div><b>501</b></div><div class="visual-track"><i></i></div><div class="visual-bottom"><span>VOLÉE <b>01</b></span><span>PRÉCISION <b>—</b></span></div><div class="visual-watermark">TRIPLE IMPACT</div></div></section>
