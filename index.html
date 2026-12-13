@@ -3287,6 +3287,9 @@ document.addEventListener('click', event => {
   const tile = event.target.closest('[data-mode]');
   if (!tile) return;
   setTimeout(() => {
+  // Compatibilité : certains gestionnaires historiques utilisent ces sélecteurs hors de leur module.
+  window.$ = window.$ || (selector => document.querySelector(selector));
+  window.$ = window.$ || (selector => Array.from(document.querySelectorAll(selector)));
     const setup = document.getElementById('setup');
     const status = document.getElementById('updateStatus');
     if (setup && setup.classList.contains('hidden') && status && !status.textContent.startsWith('ERREUR JAVASCRIPT')) {
