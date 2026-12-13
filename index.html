@@ -4120,7 +4120,7 @@ async function renderSavedMusic(){
  }catch(error){box.innerHTML='<div class="music-empty">Impossible de lire la bibliothèque : '+esc(error.message||'erreur de stockage')+'</div>'}
 }
 let musicCutterPreviewAudio=null,musicCutterPreviewEnd=0;
-let studioPreviewAudio=null,studioPreviewUrl=null,studioActiveAudio=null,studioActiveButton=null,studioActiveTab='cut';
+let studioPreviewAudio=null,studioPreviewUrl=null,studioActiveAudio=null,studioActiveButton=null,studioActiveTab='library';
 function studioIsModified(record){return record&&(record.libraryType==='modified'||String(record.id||'').startsWith('cut-')||record.creator==='Extrait découpé'||record.source==='Découpe personnelle')}
 function updateStudioCutRangeLabels(){const start=Number($('#musicCutterStart')?.value||0),end=Number($('#musicCutterEnd')?.value||0),duration=Math.max(0,end-start),a=$('#musicCutterStartLabel'),b=$('#musicCutterEndLabel'),c=$('#musicCutterRangeDuration'),track=$('#musicCutterDualRange');const fmt=n=>Math.max(0,n).toFixed(1).replace('.',',')+' s';if(a)a.textContent=fmt(start);if(b)b.textContent=fmt(end);if(c)c.textContent=fmt(duration)+' sélectionnées';if(track){track.style.setProperty('--range-start',(Number($('#musicCutterStartRange')?.value||0)/10)+'%');track.style.setProperty('--range-end',(Number($('#musicCutterEndRange')?.value||1000)/10)+'%')}}
 function studioSetTab(tab){studioActiveTab=tab;const root=$('#studioContent');if(!root)return;root.querySelectorAll('[data-studio-view]').forEach(el=>el.hidden=el.dataset.studioView!==tab);root.querySelectorAll('[data-studio-tab]').forEach(el=>el.classList.toggle('active',el.dataset.studioTab===tab))}
