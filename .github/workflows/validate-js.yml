@@ -36,19 +36,17 @@ jobs:
             console.log('Checking inline script', i, 'length', script.length);
             if (result.status !== 0) {
               failed = true;
-              const output = (result.stderr || '') + (result.stdout || '');
-              console.log(output.slice(-3000));
-              const lines = script.split(String.fromCharCode(10));
+              const output = ((result.stderr || '') + (result.stdout || '')).replace(/\x1b\[[0-9;]*m/g, '');
               const outLines = output.split(String.fromCharCode(10));
               const fileLine = outLines.find(x => x.includes(file + ':'));
-              if (fileLine) {
-                const lineNo = Number(fileLine.slice(fileLine.indexOf(file + ':') + file.length + 1).split(':')[0]);
-                const caretLine = outLines.find(x => x.trim().startsWith('^'));
-                const column = caretLine ? caretLine.indexOf('^') : 0;
-                const bad = lines[lineNo - 1] || '';
-                console.log('SYNTAX_LOCATION script=' + i + ' line=' + lineNo + ' column=' + column);
-                console.log('CONTEXT=' + bad.slice(Math.max(0,column-180), column+180));
-              }
+              const lineNo = fileLine ? Number(fileLine.slice(fileLine.indexOf(file + ':') + file.length + 1).split(':')[0]) : 0;
+              const caretLine = outLines.find(x => x.includes('^') && /^\s*\^/.test(x));
+              const column = caretLine ? caretLine.indexOf('^') : -1;
+              const bad = script.split(String.fromCharCode(10))[lineNo - 1] || '';
+              console.log('SYNTAX_LOCATION script=' + i + ' line=' + lineNo + ' column=' + column);
+              console.log('SOURCE_LENGTH=' + bad.length);
+              console.log('CONTEXT=' + bad.slice(Math.max(0,column-180), column+180));
+              console.log('ERROR=' + output.slice(-1200));
             }
           });
           if (failed) process.exit(1);
