@@ -11,16 +11,35 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check inline scripts
+      - name: Check inline scripts and report exact syntax location
         run: |
           node - <<'NODE'
           const fs = require('fs');
+          const {spawnSync} = require('child_process');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]);
           if (!scripts.length) throw new Error('No inline scripts found');
+          let failed = false;
           scripts.forEach((script, i) => {
-            fs.writeFileSync('/tmp/triple-script-' + i + '.js', script);
+            const file = '/tmp/triple-script-' + i + '.js';
+            fs.writeFileSync(file, script);
+            const result = spawnSync(process.execPath, ['--check', file], {encoding:'utf8'});
             console.log('Checking inline script', i, 'length', script.length);
+            if (result.status !== 0) {
+              failed = true;
+              const output = (result.stderr || '') + (result.stdout || '');
+              const lineMatch = output.match(/:(\\d+)\\s*\\n/);
+              const lineNo = lineMatch ? Number(lineMatch[1]) : 0;
+              const caretMatch = output.match(/\\n( +)\\^\\n/);
+              const column = caretMatch ? caretMatch[1].length : 0;
+              console.log(output.slice(-3000));
+              if (lineNo) {
+                const lines = script.split('\\n');
+                const bad = lines[lineNo - 1] || '';
+                console.log('SYNTAX_LOCATION script=' + i + ' line=' + lineNo + ' column=' + column);
+                console.log('CONTEXT=' + bad.slice(Math.max(0,column-180), column+180));
+              }
+            }
           });
+          if (failed) process.exit(1);
           NODE
-          for file in /tmp/triple-script-*.js; do node --check "$file"; done
