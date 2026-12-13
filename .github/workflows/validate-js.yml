@@ -16,7 +16,7 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]);
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
           if (!scripts.length) throw new Error('No inline scripts found');
           scripts.forEach((script, i) => {
             fs.writeFileSync('/tmp/triple-script-' + i + '.js', script);
