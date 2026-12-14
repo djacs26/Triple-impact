@@ -3794,6 +3794,17 @@ const SCORE_EFFECT_COUNTERS_KEY='ti_configured_score_effect_counters_v1';
 function configuredScoreEffects(){const x=load(SCORE_EFFECTS_KEY,[]);return Array.isArray(x)?x:[]}
 function saveConfiguredScoreEffects(x){save(SCORE_EFFECTS_KEY,x)}
 function scoreEffectEsc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let scoreTierPreviewAudio=null,scoreTierPreviewUrl=null,scoreTierPreviewId=null,scoreTierPreviewButton=null;
+function stopScoreTierPreview(){if(scoreTierPreviewAudio){scoreTierPreviewAudio.onended=null;scoreTierPreviewAudio.onerror=null;scoreTierPreviewAudio.pause();scoreTierPreviewAudio.currentTime=0;scoreTierPreviewAudio=null}if(scoreTierPreviewUrl){URL.revokeObjectURL(scoreTierPreviewUrl);scoreTierPreviewUrl=null}if(scoreTierPreviewButton){scoreTierPreviewButton.textContent='▶ Écouter';scoreTierPreviewButton.dataset.playing='false'}scoreTierPreviewId=null;scoreTierPreviewButton=null}
+async function toggleScoreTierPreview(button,id){
+ if(scoreTierPreviewId===id&&scoreTierPreviewAudio){if(scoreTierPreviewAudio.paused){try{await scoreTierPreviewAudio.play();button.textContent='Ⅱ Pause';button.dataset.playing='true'}catch(error){button.textContent='▶ Reprendre'}}else{scoreTierPreviewAudio.pause();button.textContent='▶ Reprendre';button.dataset.playing='paused'}return}
+ stopScoreTierPreview();
+ try{const record=await getMusicRecord(id);if(!record||!record.blob)throw new Error('Musique introuvable dans la bibliothèque.');
+ scoreTierPreviewId=id;scoreTierPreviewButton=button;scoreTierPreviewUrl=URL.createObjectURL(record.blob);scoreTierPreviewAudio=new Audio(scoreTierPreviewUrl);scoreTierPreviewAudio.volume=audioVolumeFor('music');
+ const finish=()=>stopScoreTierPreview();scoreTierPreviewAudio.onended=finish;scoreTierPreviewAudio.onerror=finish;
+ await scoreTierPreviewAudio.play();button.textContent='Ⅱ Pause';button.dataset.playing='true';
+ }catch(error){stopScoreTierPreview();const status=$('#updateStatus');if(status){status.textContent='Lecture impossible : '+(error.message||'erreur audio');status.className='update-status show warn'}}
+}
 async function renderConfiguredScoreEffects(){
  const records=(await getAllMusicRecords()).filter(r=>r&&r.blob&&!r.studioPendingImport);
  const stored=configuredScoreEffects(),byScore=new Map(stored.map(rule=>[String(Number(rule.score)),rule]));
@@ -3803,7 +3814,7 @@ async function renderConfiguredScoreEffects(){
   const scoreRecords=records.filter(rec=>Array.isArray(rec.categories)&&rec.categories.includes(scoreId));
   const tiers=tierNames.map((tier,i)=>{
    const selected=(rule.tiers||{})[tier]||[];
-   return '<details class="rule-details"><summary>'+tierLabels[i]+' — '+selected.filter(id=>scoreRecords.some(rec=>rec.id===id)).length+' musique(s)</summary><div class="music-category-target-list">'+(scoreRecords.length?scoreRecords.map(rec=>'<label class="music-effect-chip"><input type="checkbox" data-score-tier="'+scoreId+'" data-score-tier-name="'+tier+'" value="'+scoreEffectEsc(rec.id)+'" '+(selected.includes(rec.id)?'checked':'')+'> '+scoreEffectEsc(rec.title||rec.filename||'Musique')+'</label>').join(''):'<p class="muted">Aucune musique rangée dans la catégorie '+scoreId+'. Ajoute d’abord tes morceaux dans Bibliothèque musicale → Scores 0 à 180 → '+scoreId+'.</p>')+'</div></details>';
+   return '<details class="rule-details"><summary>'+tierLabels[i]+' — '+selected.filter(id=>scoreRecords.some(rec=>rec.id===id)).length+' musique(s)</summary><div class="music-category-target-list">'+(scoreRecords.length?scoreRecords.map(rec=>'<div class="music-effect-chip" style="display:flex;align-items:center;gap:8px"><label style="display:flex;align-items:center;gap:8px;flex:1;min-width:0"><input type="checkbox" data-score-tier="'+scoreId+'" data-score-tier-name="'+tier+'" value="'+scoreEffectEsc(rec.id)+'" '+(selected.includes(rec.id)?'checked':'')+'> <span>'+scoreEffectEsc(rec.title||rec.filename||'Musique')+'</span></label><button type="button" class="btn secondary smallbtn" data-score-tier-preview="'+scoreEffectEsc(rec.id)+'" aria-label="Écouter '+scoreEffectEsc(rec.title||rec.filename||'Musique')+'">▶ Écouter</button></div>').join(''):'<p class="muted">Aucune musique rangée dans la catégorie '+scoreId+'. Ajoute d’abord tes morceaux dans Bibliothèque musicale → Scores 0 à 180 → '+scoreId+'.</p>')+'</div></details>';
   }).join('');
   return '<details class="panel score-library-item" data-score-library="'+scoreId+'" style="margin:8px 0"><summary><strong>Score '+scoreId+'</strong> <span class="muted">· '+scoreRecords.length+' musique(s)</span></summary><div style="padding:10px 0">'+tiers+'<div style="display:grid;gap:7px;margin-top:12px"><button type="button" class="btn" data-score-tier-save="'+scoreId+'">Enregistrer les 3 niveaux</button><small class="muted" data-score-tier-status="'+scoreId+'">Les cases cochées seront enregistrées dans Normal, Intermédiaire et Acharnement.</small></div></div></details>';
  }).join('');
@@ -4403,6 +4414,8 @@ $('#infoContent').addEventListener('click',async e=>{
 });
 $('#rulesBtn').onclick=()=>info('Règles & aide',Object.entries(rules).map(([k,v])=>`<h3>${modes[k]}</h3><p class="rules">${esc(v)}</p><details class="rule-details"><summary>Voir la fiche complète</summary><div class="rule-sheet">${ruleSheets[k]||''}</div></details>`).join('')+'<p class="rules">Les jeux de loisir peuvent avoir des variantes locales. Les fiches décrivent les variantes utilisées par TRIPLE IMPACT. Pour le X01, le 501 Straight In / Double Out est le format de référence WDF ; les autres options sont paramétrables.</p>');function info(t,h){$('#infoTitle').textContent=t;$('#infoContent').innerHTML=h;show('info')}$('#infoBack').onclick=goBack;
 document.addEventListener('click',async e=>{
+ const tierPreview=e.target.closest('[data-score-tier-preview]');if(tierPreview){e.preventDefault();e.stopPropagation();await toggleScoreTierPreview(tierPreview,tierPreview.dataset.scoreTierPreview);return}
+
  const add=e.target.closest('#addScoreEffectRule');if(add){alert('Les 181 bibliothèques de score sont déjà disponibles : ouvre simplement le score souhaité.');return}
  const saveTiers=e.target.closest('[data-score-tier-save]');if(saveTiers){
   const score=String(Number(saveTiers.dataset.scoreTierSave)),panel=saveTiers.closest('[data-score-library]');if(!panel)return;
