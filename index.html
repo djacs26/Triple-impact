@@ -4173,7 +4173,7 @@ function hydrateLazyScoreChoices(details){
 }
 function readMusicCategoryChoices(panel,kind,recordCategories=[]){
  const scoreIds=new Set(scoreMusicCategories.map(item=>item.id)),ordinary=Array.from(panel.querySelectorAll('[data-'+kind+']:checked')).map(input=>input.dataset[kind.replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]).filter(id=>!scoreIds.has(id));
- const lazy=panel.querySelector('[data-lazy-score-choices]'),scores=lazy&&lazy.dataset.loaded==='true'?Array.from(panel.querySelectorAll('[data-music-category-choice]:checked')).map(input=>input.dataset.musicCategoryChoice):recordCategories.filter(id=>scoreIds.has(String(id)));
+ const lazy=panel.querySelector('[data-lazy-score-choices]'),scoreSelector=kind==='effect-choice'?'[data-effect-choice]:checked':'[data-music-category-choice]:checked',scoreField=kind==='effect-choice'?'effectChoice':'musicCategoryChoice',scores=lazy&&lazy.dataset.loaded==='true'?Array.from(panel.querySelectorAll(scoreSelector)).map(input=>input.dataset[scoreField]).filter(id=>scoreIds.has(id)):recordCategories.filter(id=>scoreIds.has(String(id)));
  return [...new Set([...ordinary,...scores])];
 }
 async function renderSavedMusic(){
