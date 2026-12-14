@@ -3793,7 +3793,13 @@ if(collection){const unlocked=bonusData.unlocks||[],owners=[...new Set(unlocked.
 const SCORE_EFFECTS_KEY='ti_configured_score_effects_v1';
 const SCORE_EFFECT_COUNTERS_KEY='ti_configured_score_effect_counters_v1';
 function configuredScoreEffects(){const x=load(SCORE_EFFECTS_KEY,[]);return Array.isArray(x)?x:[]}
-function scoreTierAssignments(){const map=new Map(),tiers=[['classic','Normal','normal'],['intermediate','Intermédiaire','intermediate'],['acharnement','Acharnement','acharnement']];configuredScoreEffects().forEach(rule=>tiers.forEach(([key,label,css])=>((rule.tiers||{})[key]||[]).forEach(id=>{const k=String(id);if(!map.has(k))map.set(k,[]);const list=map.get(k),tag=label+' · score '+Number(rule.score);if(!list.some(item=>item.tag===tag))list.push({label,css,tag})})));return map}
+function scoreTierAssignments(){
+ const map=new Map(),tiers=[['classic','Normal','normal'],['intermediate','Intermédiaire','intermediate'],['acharnement','Acharnement','acharnement']];
+ const add=(id,score,key,label,css)=>{const k=String(id);if(!map.has(k))map.set(k,[]);const list=map.get(k),tag=label+' · score '+Number(score);if(!list.some(item=>item.tag===tag))list.push({label,css,tag})};
+ configuredScoreEffects().forEach(rule=>tiers.forEach(([key,label,css])=>((rule.tiers||{})[key]||[]).forEach(id=>add(id,rule.score,key,label,css))));
+ document.querySelectorAll('[data-score-tier]:checked').forEach(box=>{const tier=tiers.find(item=>item[0]===box.dataset.scoreTierName);if(tier)add(box.value,box.dataset.scoreTier,tier[0],tier[1],tier[2])});
+ return map;
+}
 function scoreTierTrackMarkup(id,map){const entries=(map||scoreTierAssignments()).get(String(id))||[];if(!entries.length)return {badges:'',classes:''};return {badges:'<span class="score-tier-badges">'+entries.map(item=>'<span class="score-tier-badge '+item.css+'">'+item.label+' · '+item.tag.split('·').pop().trim()+'</span>').join('')+'</span>',classes:' score-tier-marked '+[...new Set(entries.map(item=>item.css))].join(' ')}}
 function refreshScoreTierTrackHighlights(id){
  const map=scoreTierAssignments(),targets=[...document.querySelectorAll('[data-score-tier]')].filter(box=>String(box.value)===String(id));
