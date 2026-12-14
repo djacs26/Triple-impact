@@ -3827,7 +3827,6 @@ async function playConfiguredScoreTrack(ids,onFinished){
 }
 async function getScoreCategoryTrackIds(score){const records=await getAllMusicRecords();return records.filter(r=>r&&r.blob&&Array.isArray(r.categories)&&r.categories.includes(String(Number(score)))).map(r=>r.id)}
 function evaluateConfiguredScoreEffect(player,score,onFinished){
- if(typeof onFinished==='function')onFinished();return;
  if(mode!=='x01'||!player||!Number.isFinite(Number(score))){if(typeof onFinished==='function')onFinished();return}
  const matching=configuredScoreEffects().filter(rule=>Number(rule.score)===Number(score));
  if(!matching.length){if(typeof onFinished==='function')onFinished();return}
