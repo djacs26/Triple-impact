@@ -3805,7 +3805,7 @@ async function renderConfiguredScoreEffects(){
    const selected=(rule.tiers||{})[tier]||[];
    return '<details class="rule-details"><summary>'+tierLabels[i]+' — '+selected.filter(id=>scoreRecords.some(rec=>rec.id===id)).length+' musique(s)</summary><div class="music-category-target-list">'+(scoreRecords.length?scoreRecords.map(rec=>'<label class="music-effect-chip"><input type="checkbox" data-score-tier="'+scoreId+'" data-score-tier-name="'+tier+'" value="'+scoreEffectEsc(rec.id)+'" '+(selected.includes(rec.id)?'checked':'')+'> '+scoreEffectEsc(rec.title||rec.filename||'Musique')+'</label>').join(''):'<p class="muted">Aucune musique rangée dans la catégorie '+scoreId+'. Ajoute d’abord tes morceaux dans Bibliothèque musicale → Scores 0 à 180 → '+scoreId+'.</p>')+'</div></details>';
   }).join('');
-  return '<details class="panel score-library-item" style="margin:8px 0"><summary><strong>Score '+scoreId+'</strong> <span class="muted">· '+scoreRecords.length+' musique(s)</span></summary><div style="padding:10px 0">'+tiers+'</div></details>';
+  return '<details class="panel score-library-item" data-score-library="'+scoreId+'" style="margin:8px 0"><summary><strong>Score '+scoreId+'</strong> <span class="muted">· '+scoreRecords.length+' musique(s)</span></summary><div style="padding:10px 0">'+tiers+'<div style="display:grid;gap:7px;margin-top:12px"><button type="button" class="btn" data-score-tier-save="'+scoreId+'">Enregistrer les 3 niveaux</button><small class="muted" data-score-tier-status="'+scoreId+'">Les cases cochées seront enregistrées dans Normal, Intermédiaire et Acharnement.</small></div></div></details>';
  }).join('');
  info('Bibliothèques des effets de score','<p class="rules">Tous les scores de 0 à 180 sont déjà disponibles. Ouvre simplement un score pour retrouver ses trois bibliothèques : Normal, Intermédiaire et Acharnement. Les morceaux proposés proviennent uniquement de la catégorie numérique correspondante. Tu n’as plus rien à créer et tu peux ranger les sons directement dans les trois niveaux.</p><div>'+rows+'</div>');
 }
@@ -4404,6 +4404,18 @@ $('#infoContent').addEventListener('click',async e=>{
 $('#rulesBtn').onclick=()=>info('Règles & aide',Object.entries(rules).map(([k,v])=>`<h3>${modes[k]}</h3><p class="rules">${esc(v)}</p><details class="rule-details"><summary>Voir la fiche complète</summary><div class="rule-sheet">${ruleSheets[k]||''}</div></details>`).join('')+'<p class="rules">Les jeux de loisir peuvent avoir des variantes locales. Les fiches décrivent les variantes utilisées par TRIPLE IMPACT. Pour le X01, le 501 Straight In / Double Out est le format de référence WDF ; les autres options sont paramétrables.</p>');function info(t,h){$('#infoTitle').textContent=t;$('#infoContent').innerHTML=h;show('info')}$('#infoBack').onclick=goBack;
 document.addEventListener('click',async e=>{
  const add=e.target.closest('#addScoreEffectRule');if(add){alert('Les 181 bibliothèques de score sont déjà disponibles : ouvre simplement le score souhaité.');return}
+ const saveTiers=e.target.closest('[data-score-tier-save]');if(saveTiers){
+  const score=String(Number(saveTiers.dataset.scoreTierSave)),panel=saveTiers.closest('[data-score-library]');if(!panel)return;
+  const rules=configuredScoreEffects(),rule=rules.find(item=>Number(item.score)===Number(score))||{id:'score-'+score,score:Number(score),firstMax:3,secondMax:6,tiers:{classic:[],intermediate:[],acharnement:[]}};
+  rule.tiers=rule.tiers||{classic:[],intermediate:[],acharnement:[]};
+  ['classic','intermediate','acharnement'].forEach(tier=>{rule.tiers[tier]=[...panel.querySelectorAll('[data-score-tier][data-score-tier-name="'+tier+'"]:checked')].map(box=>box.value)});
+  const index=rules.findIndex(item=>Number(item.score)===Number(score));if(index>=0)rules[index]=rule;else rules.push(rule);
+  saveConfiguredScoreEffects(rules);
+  const labels={classic:'Normal',intermediate:'Intermédiaire',acharnement:'Acharnement'};
+  ['classic','intermediate','acharnement'].forEach(tier=>{const box=panel.querySelector('[data-score-tier-name="'+tier+'"]'),fold=box&&box.closest('.rule-details');if(fold){const summary=fold.querySelector('summary');if(summary)summary.textContent=labels[tier]+' — '+rule.tiers[tier].length+' musique(s)'}});
+  const status=panel.querySelector('[data-score-tier-status]');if(status)status.textContent='Enregistré : '+rule.tiers.classic.length+' Normal · '+rule.tiers.intermediate.length+' Intermédiaire · '+rule.tiers.acharnement.length+' Acharnement.';
+  saveTiers.textContent='Enregistré ✓';return;
+ }
  const del=e.target.closest('[data-score-effect-delete]');if(del)return;
 });
 document.addEventListener('change',e=>{
