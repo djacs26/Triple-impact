@@ -4034,6 +4034,21 @@ function dartEventMusicEnabled(event){return load('ti_event_music_enabled_'+even
 function toggleDartEventMusicAssignment(event,id){const ids=dartEventMusicIds(event),next=ids.includes(id)?ids.filter(x=>x!==id):ids.concat(id);save('ti_event_music_'+event,next);if(next.length&&!dartEventMusicEnabled(event))save('ti_event_music_enabled_'+event,true);renderSoundMusicBank()}
 function pickDartEventMusic(records,event){if(records.length<2)return records[0];const previous=matchEventLastPlayed[event],choices=records.filter(r=>r.id!==previous);return choices[Math.floor(Math.random()*choices.length)]}
 async function playDartEventMusic(event){if(event!=='entry'||!dartEventMusicEnabled(event))return;const ids=dartEventMusicIds(event);if(!ids.length)return;try{const records=(await Promise.all(ids.map(getMusicRecord))).filter(r=>r&&r.blob);if(!records.length)return;const record=pickDartEventMusic(records,event);matchEventLastPlayed[event]=record.id;if(matchEventAudio){matchEventAudio.pause();matchEventAudio.onended=null;matchEventAudio.removeAttribute('src');matchEventAudio.load()}if(matchEventObjectUrl)URL.revokeObjectURL(matchEventObjectUrl);if(matchMusicAudio&&!matchMusicResumeState){matchMusicResumeState={time:matchMusicAudio.currentTime||0,wasPlaying:!matchMusicAudio.paused};matchMusicAudio.pause()}matchEventObjectUrl=URL.createObjectURL(record.blob);matchEventAudio=new Audio(matchEventObjectUrl);matchEventAudio.volume=matchMusicBaseVolume*audioVolumeFor('effects');matchEventAudio.onended=()=>{resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech()};matchEventAudio.onerror=()=>{resumeMatchPlaylistAfterEvent();runCommentaryQueue();flushQueuedSpeech()};await matchEventAudio.play()}catch(error){console.warn('Musique événementielle indisponible :',error);resumeMatchPlaylistAfterEvent()}}
+// Référentiel central des catégories audio : indispensable avant le rendu du Studio.
+const scoreMusicCategories=Array.from({length:181},(_,score)=>({id:String(score),label:'Score '+score}));
+const centralMusicCategories=[
+ {id:'entry',label:'Entrée / Présentation'},
+ ...scoreMusicCategories,
+ {id:'bust',label:'BUST'},
+ {id:'leg-end',label:'Fin de manche'},
+ {id:'match-end',label:'Fin de partie'}
+];
+const legacyScoreMusicCategories=[
+ {id:'small',label:'Petit score (ancienne catégorie)'},
+ {id:'medium',label:'Moyen score (ancienne catégorie)'},
+ {id:'good',label:'Bon score (ancienne catégorie)'},
+ {id:'big',label:'Gros score (ancienne catégorie)'}
+];
 const genericScoreShuffleBags=new Map(Object.entries(load('ti_score_shuffle_bags',{})));
 const genericScoreLastByCategory=new Map(Object.entries(load('ti_score_last_by_category',{})));
 const genericScorePlayedByCategory=new Map(Object.entries(load('ti_score_played_by_category',{})));
