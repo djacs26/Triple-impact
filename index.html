@@ -4155,7 +4155,7 @@ async function renderSavedMusic(){
  const activeMusicTab=box.querySelector('[data-music-panel]:not([hidden])')?.dataset.musicPanel||'library';
  const openEffectCategories=new Set([...box.querySelectorAll('[data-music-category-menu][open]')].map(el=>el.dataset.musicCategoryMenu));
  try{
-  const records=(await getAllMusicRecords()).filter(r=>!r.studioPendingImport);await migrateLegacyExitCategories(records);musicPreviewRecordCache=new Map(records.map(record=>[String(record.id),record]));const selected=load('ti_selected_music',''),partyIds=load('ti_party_playlist_ids',[]);
+  const records=(await getAllMusicRecords()).filter(r=>!r.studioPendingImport);await migrateLegacyExitCategories(records);musicPreviewRecordCache=new Map(records.map(record=>[String(record.id),record]));records.filter(record=>!Array.isArray(record.categories)||!record.categories.length).forEach(record=>getCachedMusicPreviewAudio(record.id,record));const selected=load('ti_selected_music',''),partyIds=load('ti_party_playlist_ids',[]);
   const trackName=r=>esc(r.title||r.filename||'Musique');
   const renderCategoryMenu=c=>{
    const assigned=records.filter(r=>(Array.isArray(r.categories)?r.categories:[]).includes(c.id));
