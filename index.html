@@ -3815,12 +3815,8 @@ async function playConfiguredScoreTrack(ids,onFinished){
 async function getScoreCategoryTrackIds(score){const records=await getAllMusicRecords();return records.filter(r=>r&&r.blob&&Array.isArray(r.categories)&&r.categories.includes(String(Number(score)))).map(r=>r.id)}
 function evaluateConfiguredScoreEffect(player,score,onFinished){
  if(mode!=='x01'||!player||!Number.isFinite(Number(score))){if(typeof onFinished==='function')onFinished();return}
- const matching=configuredScoreEffects().filter(rule=>Number(rule.score)===Number(score));
- if(!matching.length){if(typeof onFinished==='function')onFinished();return}
- const counters=load(SCORE_EFFECT_COUNTERS_KEY,{}),rule=matching[0],key=scoreEffectCountKey(player,rule),count=(Number(counters[key])||0)+1;counters[key]=count;save(SCORE_EFFECT_COUNTERS_KEY,counters);
- const first=Math.max(1,Number(rule.firstMax)||3),second=Math.max(first+1,Number(rule.secondMax)||6),tier=count<=first?'classic':count<=second?'intermediate':'acharnement',scoreCategory=String(Number(rule.score)),ids=(rule.tiers&&rule.tiers[tier])||[];
- if(!ids.length){if(typeof onFinished==='function')onFinished();return}
- getScoreCategoryTrackIds(score).then(allowed=>playConfiguredScoreTrack(ids.filter(id=>allowed.includes(id)),onFinished)).catch(()=>{if(typeof onFinished==='function')onFinished()});
+ // En X01, jouer une musique de la bibliothèque du score exact, avec rotation aléatoire sans répétition avant épuisement.
+ playMilestoneMusic(String(Number(score)),onFinished).then(played=>{if(!played&&typeof onFinished==='function')onFinished()}).catch(error=>{console.warn('Musique du score '+score+' indisponible :',error);if(typeof onFinished==='function')onFinished()});
 }
 
 const scoreEffectsButton=$('#scoreEffectsBtn');if(scoreEffectsButton)scoreEffectsButton.onclick=()=>renderConfiguredScoreEffects();const otherModesToggle=$('#otherModesToggle'),otherModesGrid=$('#otherModesGrid');if(otherModesToggle&&otherModesGrid)otherModesToggle.addEventListener('click',()=>{const open=otherModesGrid.classList.toggle('hidden')===false;otherModesToggle.setAttribute('aria-expanded',String(open));otherModesToggle.querySelector('.ico').textContent=open?'−':'＋';otherModesToggle.querySelector('small').textContent=open?'Masquer les autres modes de jeu':'Cricket, Autour de l’horloge, Count-Up et 4 autres modes'});
