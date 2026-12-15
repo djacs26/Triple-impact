@@ -4311,6 +4311,27 @@ async function renderStudio(){
 }
 let studioWaveformBuffer=null,studioWaveformTrackId='',studioWaveformDrag=null,studioWaveformZoom=1,studioWaveformViewStart=0,studioWaveformPeaksBuffer=null,studioWaveformPeaks=null;
 function studioWaveformView(buffer){const duration=buffer?.duration||0,visible=duration/Math.max(1,studioWaveformZoom),maxStart=Math.max(0,duration-visible);studioWaveformViewStart=Math.max(0,Math.min(maxStart,studioWaveformViewStart));return{duration,visible,start:studioWaveformViewStart,end:Math.min(duration,studioWaveformViewStart+visible),maxStart}}
+
+function studioWaveformSetZoom(value){
+ const buffer=studioWaveformBuffer;if(!buffer||!Number.isFinite(buffer.duration)||buffer.duration<=0)return;
+ const next=Math.max(1,Math.min(100,Number(value)||1)),duration=buffer.duration,oldView=studioWaveformView(buffer);
+ const start=Number(String(document.getElementById('musicCutterStart')?.value||'0').replace(',','.'))||0;
+ const end=Number(String(document.getElementById('musicCutterEnd')?.value||duration).replace(',','.'))||duration;
+ const anchor=studioCutterAudio&&!studioCutterAudio.paused?studioCutterAudio.currentTime:Math.max(0,Math.min(duration,(start+end)/2));
+ const center=studioWaveformZoom===1?anchor:oldView.start+oldView.visible/2;
+ studioWaveformZoom=next;
+ const visible=duration/next,maxStart=Math.max(0,duration-visible);
+ studioWaveformViewStart=Math.max(0,Math.min(maxStart,center-visible/2));
+ studioRenderWaveform(buffer);
+}
+function studioWaveformSetPan(value){
+ const buffer=studioWaveformBuffer;if(!buffer||!Number.isFinite(buffer.duration)||buffer.duration<=0)return;
+ const duration=buffer.duration,visible=duration/Math.max(1,studioWaveformZoom),maxStart=Math.max(0,duration-visible);
+ const fraction=Math.max(0,Math.min(1000,Number(value)||0))/1000;
+ studioWaveformViewStart=maxStart*fraction;
+ studioRenderWaveform(buffer);
+}
+
 function studioBuildWaveformPeaks(buffer){if(studioWaveformPeaksBuffer===buffer&&studioWaveformPeaks)return studioWaveformPeaks;const data=buffer.getChannelData(0),bins=Math.max(1200,Math.min(30000,Math.ceil(buffer.duration*50))),peaks=new Float32Array(bins);for(let i=0;i<bins;i++){const from=Math.floor(i*data.length/bins),to=Math.max(from+1,Math.floor((i+1)*data.length/bins)),stride=Math.max(1,Math.floor((to-from)/32));let peak=0;for(let j=from;j<to;j+=stride){const v=Math.abs(data[j]);if(v>peak)peak=v}peaks[i]=peak}studioWaveformPeaksBuffer=buffer;studioWaveformPeaks=peaks;return peaks}
 
 function studioRenderWaveform(buffer){
