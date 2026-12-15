@@ -1299,7 +1299,7 @@ body{background:radial-gradient(ellipse at 78% -12%,#29445b 0,transparent 42%),r
 #studioContent .studio-waveform-wrap canvas{pointer-events:none!important;touch-action:pan-y!important}
 
 
-#studioContent #studioWaveformPlayhead{position:absolute;z-index:8;top:27px;bottom:36px;left:10px;width:3px;background:#fff;box-shadow:0 0 0 1px #101810,0 0 9px rgba(255,255,255,.9);border-radius:3px;pointer-events:none;display:none}
+#studioContent #studioWaveformPlayhead{position:absolute;z-index:8;top:27px;bottom:36px;left:10px;width:3px;background:#fff;box-shadow:0 0 0 1px #101810,0 0 9px rgba(255,255,255,.9);border-radius:3px;pointer-events:none;display:none;transition:left .2s linear;will-change:left}
 #studioContent #studioWaveformPlayhead:before{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#c8ff35;border:2px solid #101810}
 #studioContent #studioWaveformTime{position:absolute;z-index:9;top:3px;left:10px;transform:translateX(-50%);padding:3px 7px;border:1px solid #c8ff35;border-radius:7px;background:#071009;color:#d7ff8b;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;display:none;box-shadow:0 2px 8px rgba(0,0,0,.65)}
 
@@ -4256,6 +4256,7 @@ async function renderStudio(){
     if(e.target.id!=='musicCutterSource')return;
     const select=e.target,id=select.value,status=root.querySelector('#studioWaveformStatus'),canvas=root.querySelector('#studioWaveform');
     const selectedTitle=root.querySelector('#studioCutSelectedTitle'),endField=root.querySelector('#musicCutterEnd'),startField=root.querySelector('#musicCutterStart'),startRange=root.querySelector('#musicCutterStartRange'),endRange=root.querySelector('#musicCutterEndRange');
+    studioReleaseCutterAudio();studioReleaseCutPreview();
     if(!id){
      studioWaveformBuffer=null;studioWaveformTrackId='';studioWaveformPeaksBuffer=null;studioWaveformPeaks=null;
      if(selectedTitle)selectedTitle.textContent='Choisis un morceau pour commencer';
@@ -4266,7 +4267,6 @@ async function renderStudio(){
      if(status)status.textContent='En attente du morceau';
      updateStudioCutRangeLabels();return;
     }
-    studioReleaseCutterAudio();studioReleaseCutPreview();
     if(status)status.textContent='Analyse du morceau…';
     try{
      const record=await getMusicRecord(id);
