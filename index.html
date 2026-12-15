@@ -4368,14 +4368,14 @@ window.studioWaveformSetZoom=function(value){
  studioWaveformZoom=next;
  const visible=duration/next,maxStart=Math.max(0,duration-visible);
  studioWaveformViewStart=Math.max(0,Math.min(maxStart,center-visible/2));
- studioRenderWaveform(buffer);
+ studioRenderWaveform(buffer);updateStudioCutRangeLabels();
 };
 window.studioWaveformSetPan=function(value){
  const buffer=studioWaveformBuffer;if(!buffer||!Number.isFinite(buffer.duration)||buffer.duration<=0)return;
  const duration=buffer.duration,visible=duration/Math.max(1,studioWaveformZoom),maxStart=Math.max(0,duration-visible);
  const fraction=Math.max(0,Math.min(1000,Number(value)||0))/1000;
  studioWaveformViewStart=maxStart*fraction;
- studioRenderWaveform(buffer);
+ studioRenderWaveform(buffer);updateStudioCutRangeLabels();
 };
 
 function studioBuildWaveformPeaks(buffer){if(studioWaveformPeaksBuffer===buffer&&studioWaveformPeaks)return studioWaveformPeaks;const data=buffer.getChannelData(0),bins=Math.max(1200,Math.min(30000,Math.ceil(buffer.duration*50))),peaks=new Float32Array(bins);for(let i=0;i<bins;i++){const from=Math.floor(i*data.length/bins),to=Math.max(from+1,Math.floor((i+1)*data.length/bins)),stride=Math.max(1,Math.floor((to-from)/32));let peak=0;for(let j=from;j<to;j+=stride){const v=Math.abs(data[j]);if(v>peak)peak=v}peaks[i]=peak}studioWaveformPeaksBuffer=buffer;studioWaveformPeaks=peaks;return peaks}
