@@ -4312,47 +4312,39 @@ async function renderStudio(){
  }catch(error){root.innerHTML='<p class="muted">Impossible de charger le Studio Audio : '+esc(error.message||'erreur')+'</p>'}
 }
 function studioInstallFineNudgeButtons(root){
- if(!root||root.dataset.fineNudgesInstalled==='1')return;
- root.dataset.fineNudgesInstalled='1';
+ if(!root)return;
  const configs=[
-  {id:'studioWaveformSeek',field:'musicCutterStart',label:'Début'},
-  {id:'studioWaveformEndSeek',field:'musicCutterEnd',label:'Fin'}
+  {id:'studioWaveformSeek',field:'musicCutterStart',label:'début'},
+  {id:'studioWaveformEndSeek',field:'musicCutterEnd',label:'fin'}
  ];
  configs.forEach(config=>{
   const slider=root.querySelector('#'+config.id),field=root.querySelector('#'+config.field);
-  if(!slider||!field)return;
+  if(!slider||!field||slider.nextElementSibling?.classList.contains('studio-fine-nudge-controls'))return;
   const controls=document.createElement('div');
   controls.className='studio-fine-nudge-controls';
   controls.style.cssText='display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 4px;';
-  const makeButton=(direction,text)=>{
+  const makeButton=(direction,label)=>{
    const button=document.createElement('button');
    button.type='button';button.className='btn studio-fine-nudge';
-   button.textContent=text;button.setAttribute('aria-label',(direction<0?'Reculer':'Avancer')+' le repère '+config.label+' de 0,05 seconde');
-   button.style.cssText='background:#b9ef6a!important;color:#10200c!important;border:1px solid #d5ff91!important;min-width:118px;padding:9px 12px;font-weight:800;touch-action:none;';
-   let repeat=null;
-   const move=()=>{
+   button.textContent=label;
+   button.setAttribute('aria-label',(direction<0?'Reculer':'Avancer')+' le repère '+config.label+' de 1 seconde');
+   button.style.cssText='background:#b9ef6a!important;color:#10200c!important;border:1px solid #d5ff91!important;min-width:118px;padding:9px 12px;font-weight:800;touch-action:manipulation;';
+   button.addEventListener('click',event=>{
+    event.preventDefault();
     const duration=Number(root.querySelector('#musicCutterEnd')?.dataset.duration||studioWaveformBuffer?.duration||0);
     if(!duration)return;
     const current=Number(String(field.value||'0').replace(',','.'))||0;
     const startField=root.querySelector('#musicCutterStart'),endField=root.querySelector('#musicCutterEnd');
-    let next=current+direction*0.05;
+    let next=current+direction;
     if(config.field==='musicCutterStart')next=Math.max(0,Math.min(next,(Number(String(endField?.value||duration).replace(',','.'))||duration)-0.1));
     else next=Math.max((Number(String(startField?.value||'0').replace(',','.'))||0)+0.1,Math.min(duration,next));
     field.value=next.toFixed(2);
     updateStudioCutRangeLabels();
     if(studioWaveformBuffer)studioRenderWaveform(studioWaveformBuffer);
-   };
-   const stop=()=>{if(repeat!==null){clearInterval(repeat);repeat=null}};
-   button.addEventListener('pointerdown',event=>{
-    event.preventDefault();move();stop();
-    repeat=setInterval(move,140);
-    try{button.setPointerCapture(event.pointerId)}catch(_){}
    });
-   ['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(name=>button.addEventListener(name,stop));
-   button.addEventListener('click',event=>event.preventDefault());
    return button;
   };
-  controls.append(makeButton(-1,'◀ Reculer 0,05 s'),makeButton(1,'Avancer 0,05 s'));
+  controls.append(makeButton(-1,'◀ −1 seconde'),makeButton(1,'+1 seconde ▶'));
   slider.insertAdjacentElement('afterend',controls);
  });
 }
