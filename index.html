@@ -4319,7 +4319,9 @@ function studioInstallFineNudgeButtons(root){
  ];
  configs.forEach(config=>{
   const slider=root.querySelector('#'+config.id),field=root.querySelector('#'+config.field);
-  if(!slider||!field||slider.nextElementSibling?.classList.contains('studio-fine-nudge-controls'))return;
+  if(!slider||!field)return;
+  const previous=slider.nextElementSibling;
+  if(previous?.classList.contains('studio-fine-nudge-controls'))previous.remove();
   const controls=document.createElement('div');
   controls.className='studio-fine-nudge-controls';
   controls.style.cssText='display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 4px;';
@@ -4344,7 +4346,7 @@ function studioInstallFineNudgeButtons(root){
    });
    return button;
   };
-  controls.append(makeButton(-1,'◀ Reculer 0,01 s'),makeButton(1,'Avancer 0,01 s ▶'));
+  controls.dataset.step='0.01';controls.append(makeButton(-1,'◀ Reculer 0,01 s'),makeButton(1,'Avancer 0,01 s ▶'));
   slider.insertAdjacentElement('afterend',controls);
  });
 }
