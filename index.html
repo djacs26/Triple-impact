@@ -4227,7 +4227,7 @@ async function renderSavedMusic(){
 let musicCutterPreviewAudio=null,musicCutterPreviewEnd=0,musicCutterPreviewObjectUrl=null,studioCutterObjectUrl=null;
 let studioPreviewAudio=null,studioPreviewUrl=null,studioActiveAudio=null,studioActiveButton=null,studioActiveTab='import';
 function studioIsModified(record){return record&&(record.libraryType==='modified'||String(record.id||'').startsWith('cut-')||record.creator==='Extrait découpé'||record.source==='Découpe personnelle')}
-function updateStudioCutRangeLabels(){const start=Number(String($('#musicCutterStart')?.value||'0').replace(',','.'))||0,end=Number(String($('#musicCutterEnd')?.value||'0').replace(',','.'))||0,duration=Math.max(0,end-start),a=$('#musicCutterStartLabel'),b=$('#musicCutterEndLabel'),c=$('#musicCutterRangeDuration'),startSeek=$('#studioWaveformSeek'),endSeek=$('#studioWaveformEndSeek'),total=Number($('#musicCutterEnd')?.dataset.duration||end||0);const fmt=n=>Math.max(0,n).toFixed(2).replace('.',',')+' s';if(a)a.textContent=fmt(start);if(b)b.textContent=fmt(end);if(c)c.textContent=fmt(duration)+' sélectionnées';if(total>0){const view=studioWaveformBuffer?studioWaveformView(studioWaveformBuffer):{start:0,visible:total};const toSlider=value=>String(Math.round(Math.max(0,Math.min(1000,(value-view.start)/Math.max(.0001,view.visible)*1000))));if(startSeek)startSeek.value=toSlider(start);if(endSeek)endSeek.value=toSlider(end)}}
+function updateStudioCutRangeLabels(){const start=Number(String($('#musicCutterStart')?.value||'0').replace(',','.'))||0,end=Number(String($('#musicCutterEnd')?.value||'0').replace(',','.'))||0,duration=Math.max(0,end-start),a=$('#musicCutterStartLabel'),b=$('#musicCutterEndLabel'),c=$('#musicCutterRangeDuration'),startSeek=$('#studioWaveformSeek'),endSeek=$('#studioWaveformEndSeek'),total=Number($('#musicCutterEnd')?.dataset.duration||end||0);const fmt=n=>Math.max(0,n).toFixed(2).replace('.',',')+' s';if(a)a.textContent=fmt(start);if(b)b.textContent=fmt(end);if(c)c.textContent=fmt(duration)+' sélectionnées';if(total>0){const view=studioWaveformBuffer?studioWaveformView(studioWaveformBuffer):{start:0,visible:total};const toSlider=value=>String(Math.round(Math.max(0,Math.min(1000,(value-view.start)/Math.max(.0001,view.visible)*1000))));if(startSeek)startSeek.value=toSlider(start);if(endSeek)endSeek.value=toSlider(end)}const studioRoot=$('#studioContent');if(studioRoot)studioInstallFineNudgeButtons(studioRoot)}
 function studioSetTab(tab){if(tab==='library')tab='import';studioActiveTab=tab;const root=$('#studioContent');if(!root)return;root.querySelectorAll('[data-studio-view]').forEach(el=>el.hidden=el.dataset.studioView!==tab);root.querySelectorAll('[data-studio-tab]').forEach(el=>el.classList.toggle('active',el.dataset.studioTab===tab))}
 let studioVocalEngine=null,studioVocalOutputs=null,studioVocalSourceBlob=null,studioVocalSourceName='Musique',studioVocalSourceId='';
 let studioCutterAudio=null;
@@ -4327,7 +4327,7 @@ function studioInstallFineNudgeButtons(root){
    const button=document.createElement('button');
    button.type='button';button.className='btn studio-fine-nudge';
    button.textContent=label;
-   button.setAttribute('aria-label',(direction<0?'Reculer':'Avancer')+' le repère '+config.label+' de 1 seconde');
+   button.setAttribute('aria-label',(direction<0?'Reculer':'Avancer')+' le repère '+config.label+' de 0,01 seconde');
    button.style.cssText='background:#b9ef6a!important;color:#10200c!important;border:1px solid #d5ff91!important;min-width:118px;padding:9px 12px;font-weight:800;touch-action:manipulation;';
    button.addEventListener('click',event=>{
     event.preventDefault();
@@ -4335,7 +4335,7 @@ function studioInstallFineNudgeButtons(root){
     if(!duration)return;
     const current=Number(String(field.value||'0').replace(',','.'))||0;
     const startField=root.querySelector('#musicCutterStart'),endField=root.querySelector('#musicCutterEnd');
-    let next=current+direction;
+    let next=current+direction*0.01;
     if(config.field==='musicCutterStart')next=Math.max(0,Math.min(next,(Number(String(endField?.value||duration).replace(',','.'))||duration)-0.1));
     else next=Math.max((Number(String(startField?.value||'0').replace(',','.'))||0)+0.1,Math.min(duration,next));
     field.value=next.toFixed(2);
@@ -4344,7 +4344,7 @@ function studioInstallFineNudgeButtons(root){
    });
    return button;
   };
-  controls.append(makeButton(-1,'◀ −1 seconde'),makeButton(1,'+1 seconde ▶'));
+  controls.append(makeButton(-1,'◀ Reculer 0,01 s'),makeButton(1,'Avancer 0,01 s ▶'));
   slider.insertAdjacentElement('afterend',controls);
  });
 }
