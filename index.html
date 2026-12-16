@@ -4362,12 +4362,11 @@ function studioWaveformView(buffer){const duration=buffer?.duration||0,visible=d
 window.studioWaveformSetZoom=function(value){
  const buffer=studioWaveformBuffer;if(!buffer||!Number.isFinite(buffer.duration)||buffer.duration<=0)return;
  const next=Math.max(1,Math.min(100,Number(value)||1)),duration=buffer.duration,oldView=studioWaveformView(buffer);
- const hasPlayhead=studioCutterAudio&&studioCutterAudio.dataset.trackId===studioWaveformTrackId&&Number.isFinite(studioCutterAudio.currentTime);
- const anchor=hasPlayhead?Math.max(0,Math.min(duration,studioCutterAudio.currentTime)):oldView.start+oldView.visible/2;
- const center=anchor;
+ const startMarker=Math.max(0,Math.min(duration,Number(String(document.getElementById('musicCutterStart')?.value||'0').replace(',','.'))||0));
  studioWaveformZoom=next;
  const visible=duration/next,maxStart=Math.max(0,duration-visible);
- studioWaveformViewStart=Math.max(0,Math.min(maxStart,center-visible/2));
+ // Keep the green start marker at 28% of the visible waveform so the following audio remains in view.
+ studioWaveformViewStart=Math.max(0,Math.min(maxStart,startMarker-visible*.28));
  studioRenderWaveform(buffer);updateStudioCutRangeLabels();
 };
 window.studioWaveformSetPan=function(value){
