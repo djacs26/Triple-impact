@@ -3304,6 +3304,21 @@ body:has(#game.team-mode-layout.x01-layout:not(.hidden)){
 #game.x01-layout>.entry-panel .entry-slots .entry-slot.dart-triple{background:#493313!important;border:2px solid #ffbd38!important;color:#fff0c7!important}
 #game.x01-layout>.entry-panel .entry-slots .entry-slot.dart-bull{background:#493313!important;border:2px solid #ffbd38!important;color:#fff0c7!important}
 #game.x01-layout>.entry-panel .entry-slots .entry-slot.dart-miss{background:#4a2028!important;border:2px solid #ff5368!important;color:#ffe1e5!important}
+
+/* V420 — couleurs douces, contrastées et moins agressives pour les cases de saisie */
+#game.x01-layout>.entry-panel .entry-slots .entry-slot.dart-single{
+ background:#203b32!important;border:2px solid #6eae91!important;color:#e0f2e8!important;
+}
+#game.x01-layout>.entry-panel .entry-slots .entry-slot.dart-double{
+ background:#203747!important;border:2px solid #78a9c8!important;color:#e2f0f8!important;
+}
+#game.x01-layout>.entry-panel .entry-slots .entry-slot.dart-triple,
+#game.x01-layout>.entry-panel .entry-slots .entry-slot.dart-bull{
+ background:#443a27!important;border:2px solid #c6a66b!important;color:#f6ecd7!important;
+}
+#game.x01-layout>.entry-panel .entry-slots .entry-slot.dart-miss{
+ background:#432d32!important;border:2px solid #c27e89!important;color:#f7e5e8!important;
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
