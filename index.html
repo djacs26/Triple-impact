@@ -3666,7 +3666,7 @@ const content='<div class="row" style="align-items:end"><label class="studio-fie
 '<h3>Ses moyennes</h3><div class="grid">'+tile(average.toFixed(1),'Points par volée')+tile(average3.toFixed(1),'Moyenne sur 3 fléchettes')+tile(best,'Meilleure volée')+tile(visits.length,'Volées jouées')+'</div>'+
 '<h3>Ses fléchettes</h3><div class="grid">'+tile(darts.length,'Fléchettes lancées')+tile(doubles+' · '+pct(doubles,darts.length),'Doubles')+tile(triples+' · '+pct(triples,darts.length),'Triples')+tile(pct(darts.filter(d=>d.m===1).length,darts.length),'Simples')+tile(finishAttempts,'Occasions de finition')+tile(finishHits,'Finitions réussies')+tile(finishMisses+' · '+pct(finishHits,finishAttempts),'Non converties · réussite')+'</div>'+
 '<h3>Ses habitudes de jeu</h3><div class="grid">'+tile(favorite==='—'?'—':favorite,'Numéro favori')+tile(numbers[0]?.count||0,'Touches sur ce numéro')+tile(busts,'BUST')+tile(checkouts+' · '+pct(checkouts,visits.length),'Manches terminées')+'</div>'+
-'<p class="muted">Les pourcentages de doubles, triples et simples indiquent la part de chaque type parmi toutes les fléchettes enregistrées. Le numéro favori est celui qui a été touché le plus souvent.</p>')))+
+'<p class="muted">Les pourcentages de doubles, triples et simples indiquent la part de chaque type parmi toutes les fléchettes enregistrées. Le numéro favori est celui qui a été touché le plus souvent.</p>'))+
 '<div style="margin-top:16px"><button class="btn danger" type="button" id="statsResetBtn">⟲ Remettre toutes les statistiques à zéro</button></div>';
 info('Fiche joueur',content);
 const root=$('#infoContent');
