@@ -3280,6 +3280,23 @@ body:has(#game.team-mode-layout.x01-layout:not(.hidden)){
 #studioContent .studio-library-card .studio-track-actions .btn{min-width:0;white-space:normal}
 #studioContent .studio-library-card .studio-category-editor{margin-top:4px}
 @media(max-width:430px){#studioContent .studio-library-filters{grid-template-columns:1fr}}
+
+/* V417 — cases de saisie des trois fléchettes plus lisibles */
+#game.x01-layout>.entry-panel .entry-slots .entry-slot{
+  min-height:46px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:7px 3px!important;
+  font-size:clamp(14px,3.8vw,17px)!important;
+  line-height:1.15!important;
+  font-weight:900!important;
+  border-radius:10px!important;
+}
+#game.x01-layout>.entry-panel .entry-slots{
+  gap:7px!important;
+  margin:5px 0!important;
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
