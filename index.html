@@ -3649,25 +3649,34 @@ const darts=visits.flatMap(v=>v.darts||[]);
 const points=visits.reduce((n,v)=>n+(v.bust?0:Number(v.score)||0),0);
 const wins=playerGames.filter(g=>g.result==='win'&&(g.winner===selected||(g.teamMode&&(g.players||[]).some(p=>p.name===selected&&g.winner==='Équipe '+p.teamId)))).length;
 const pct=(n,d)=>d?(n/d*100).toFixed(1)+' %':'—';
-const doubles=darts.filter(d=>d.m===2).length,triples=darts.filter(d=>d.m===3).length;
-const busts=visits.filter(v=>v.bust).length,checkouts=visits.filter(v=>v.checkout).length;const finishDarts=visits.flatMap(v=>v.darts||[]).filter(d=>d.finishOpportunity),finishAttempts=finishDarts.length,finishHits=finishDarts.filter(d=>d.finishMade).length,finishMisses=finishAttempts-finishHits;
+const pctNum=(n,d)=>d?Math.max(0,Math.min(100,n/d*100)):0;
+const doubles=darts.filter(d=>d.m===2).length,triples=darts.filter(d=>d.m===3).length,singles=darts.filter(d=>d.m===1).length;
+const busts=visits.filter(v=>v.bust).length,checkouts=visits.filter(v=>v.checkout).length;
+const finishDarts=visits.flatMap(v=>v.darts||[]).filter(d=>d.finishOpportunity),finishAttempts=finishDarts.length,finishHits=finishDarts.filter(d=>d.finishMade).length;
 const average=visits.length?points/visits.length:0,average3=darts.length?points/darts.length*3:0;
 const best=visits.length?Math.max(...visits.map(v=>v.bust?0:(Number(v.score)||0))):0;
+const bands=[['100 à 139',visits.filter(v=>!v.bust&&v.score>=100&&v.score<140).length],['140 à 179',visits.filter(v=>!v.bust&&v.score>=140&&v.score<180).length],['180',visits.filter(v=>!v.bust&&v.score===180).length]];
 const numbers=Array.from({length:20},(_,i)=>({n:i+1,count:darts.filter(d=>d.n===i+1).length})).sort((a,b)=>b.count-a.count);
 const favorite=numbers[0]&&numbers[0].count?numbers[0].n:'—';
-const tile=(value,label)=>'<div class="tile" style="min-width:105px;flex:1"><b>'+value+'</b><small>'+label+'</small></div>';
 const playerOptions=names.map(n=>'<option value="'+esc(n)+'" '+(selected===n?'selected':'')+'>'+esc(n)+'</option>').join('');
-const hasData=playerRows.length>0;
-const winRate=pct(wins,playerGames.length);
-const content='<div class="row" style="align-items:end"><label class="studio-field" style="flex:1;min-width:180px">Fiche du joueur<select id="statsPlayerFilter">'+playerOptions+'</select></label><button class="btn" type="button" id="statsRefreshBtn">↻ Actualiser</button></div>'+
-(!selected?'<p class="muted">Crée ou sélectionne un joueur pour afficher sa fiche.</p>':
-'<section class="tic-card" style="margin:12px 0;padding:14px"><h2 style="margin:0 0 5px;font-size:23px">'+esc(selected)+'</h2><p class="muted" style="margin:0">Sa fiche de performances</p><div class="grid" style="margin-top:12px">'+tile(playerGames.length,'Parties jouées')+tile(wins,'Victoires')+tile(winRate,'Taux de victoire')+tile(points,'Points marqués')+'</div></section>'+
-(!hasData?'<p class="muted">Pas encore assez de parties détaillées pour calculer ses performances. Les prochaines parties enregistreront automatiquement ses statistiques.</p>':
-'<h3>Ses moyennes</h3><div class="grid">'+tile(average.toFixed(1),'Points par volée')+tile(average3.toFixed(1),'Moyenne sur 3 fléchettes')+tile(best,'Meilleure volée')+tile(visits.length,'Volées jouées')+'</div>'+
-'<h3>Ses fléchettes</h3><div class="grid">'+tile(darts.length,'Fléchettes lancées')+tile(doubles+' · '+pct(doubles,darts.length),'Doubles')+tile(triples+' · '+pct(triples,darts.length),'Triples')+tile(pct(darts.filter(d=>d.m===1).length,darts.length),'Simples')+tile(finishAttempts,'Occasions de finition')+tile(finishHits,'Finitions réussies')+tile(finishMisses+' · '+pct(finishHits,finishAttempts),'Non converties · réussite')+'</div>'+
-'<h3>Ses habitudes de jeu</h3><div class="grid">'+tile(favorite==='—'?'—':favorite,'Numéro favori')+tile(numbers[0]?.count||0,'Touches sur ce numéro')+tile(busts,'BUST')+tile(checkouts+' · '+pct(checkouts,visits.length),'Manches terminées')+'</div>'+
-'<p class="muted">Les pourcentages de doubles, triples et simples indiquent la part de chaque type parmi toutes les fléchettes enregistrées. Le numéro favori est celui qui a été touché le plus souvent.</p>'))+
-'<div style="margin-top:16px"><button class="btn danger" type="button" id="statsResetBtn">⟲ Remettre toutes les statistiques à zéro</button></div>';
+const hasData=playerRows.length>0,winRate=pct(wins,playerGames.length);
+const line=(label,value,percent=null)=>'<div class="stats-line" style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:14px">'+label+'</span><strong style="font-size:15px;white-space:nowrap">'+value+'</strong></div>'+(percent===null?'':'<div style="height:5px;border-radius:8px;background:var(--panel2);overflow:hidden;margin-top:6px"><div style="height:100%;width:'+Math.max(0,Math.min(100,percent))+'%;background:var(--lime);border-radius:8px"></div></div>')+'</div>';
+const section=(title,body)=>'<section style="margin:18px 0"><h3 style="font-size:15px;margin:0 0 3px;padding-bottom:7px;border-bottom:2px solid var(--line)">'+title+'</h3>'+body+'</section>';
+let body='';
+if(!selected)body='<p class="muted">Crée ou sélectionne un joueur pour afficher sa fiche.</p>';
+else{
+body='<div style="margin:12px 0 18px"><h2 style="font-size:24px;margin:0">'+esc(selected)+'</h2><p class="muted" style="margin:3px 0">Fiche de performances</p></div>';
+body+=section('RÉSULTATS',line('Parties jouées',playerGames.length)+line('Victoires',wins)+line('Taux de victoire',winRate,pctNum(wins,playerGames.length))+line('Points marqués',points));
+if(!hasData)body+='<p class="muted">Les statistiques détaillées apparaîtront après ses prochaines parties enregistrées.</p>';
+else{
+body+=section('MOYENNES',line('Moyenne par volée',average.toFixed(1))+line('Moyenne sur 3 fléchettes',average3.toFixed(1))+line('Meilleure volée',best)+line('Volées jouées',visits.length));
+body+=section('RÉPARTITION DES LANCERS',line('Fléchettes lancées',darts.length)+line('Simples',singles+' · '+pct(singles,darts.length),pctNum(singles,darts.length))+line('Doubles',doubles+' · '+pct(doubles,darts.length),pctNum(doubles,darts.length))+line('Triples',triples+' · '+pct(triples,darts.length),pctNum(triples,darts.length)));
+body+=section('GROS SCORES',bands.map(x=>line(x[0],x[1]+' volées',pctNum(x[1],visits.length))).join(''));
+body+=section('FINITIONS',line('Occasions de double enregistrées',finishAttempts)+line('Doubles réussis',finishHits)+line('Taux de réussite',pct(finishHits,finishAttempts),pctNum(finishHits,finishAttempts))+line('Occasions non converties',Math.max(0,finishAttempts-finishHits)));
+body+=section('HABITUDES DE JEU',line('Numéro le plus touché',favorite==='—'?'—':'20?'.replace('20?',String(favorite)))+line('Touches sur ce numéro',numbers[0]?.count||0)+line('BUST',busts)+line('Manches terminées',checkouts));
+body+='<p class="muted" style="font-size:11px">Les pourcentages des simples, doubles et triples représentent leur part parmi les fléchettes enregistrées. Les statistiques de finition sont calculées uniquement sur les occasions de double reconnues par le compteur.</p>';
+}}
+const content='<div class="row" style="align-items:end"><label class="studio-field" style="flex:1;min-width:180px">Fiche du joueur<select id="statsPlayerFilter">'+playerOptions+'</select></label><button class="btn" type="button" id="statsRefreshBtn">↻ Actualiser</button></div><div style="max-width:620px;margin:0 auto">'+body+'</div><div style="margin-top:16px"><button class="btn danger" type="button" id="statsResetBtn">⟲ Remettre toutes les statistiques à zéro</button></div>';
 info('Fiche joueur',content);
 const root=$('#infoContent');
 if(root&&!root.dataset.statsBound){root.dataset.statsBound='1';root.addEventListener('change',e=>{if(e.target.id==='statsPlayerFilter')renderStatsDashboard()});root.addEventListener('click',e=>{if(e.target.closest('#statsRefreshBtn'))renderStatsDashboard();if(e.target.closest('#statsResetBtn')){if(confirm('Remettre toutes les statistiques à zéro ? Les victoires et historiques seront effacés. Les joueurs, musiques et réglages seront conservés.')){stats={games:0,wins:{},draws:0,recent:[],detailGames:[]};save('ti_stats',stats);if(state?.players){state.players.forEach(p=>{p.visitLog=[]});persistActiveGame()}renderStatsDashboard()}}})}
