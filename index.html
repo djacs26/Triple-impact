@@ -3542,6 +3542,36 @@ body:has(#game.team-mode-layout.x01-layout:not(.hidden)){
 .cricket-transposed .cricket-complete .cricket-mark{color:#d4ff9b;text-shadow:0 0 8px #b9f36b55}
 .cricket-transposed .cricket-empty{font-size:18px;color:#617064;font-weight:500}
 @media(max-width:420px){.cricket-table.cricket-transposed{grid-template-columns:minmax(94px,1.1fr) repeat(7,minmax(43px,1fr));min-width:395px}.cricket-transposed .cricket-cell{min-height:59px;padding:6px 3px}.cricket-transposed .cricket-player-score{font-size:18px}.cricket-transposed .cricket-mark{font-size:23px}}
+
+/* Team turn clarity: highlight the active team using its own color */
+.team-match-card.team-color-cyan.team-has-turn{
+ border-color:#19baff!important;
+ background:linear-gradient(145deg,#102b3b,#08131c)!important;
+ box-shadow:0 0 0 2px #19baff66,0 0 20px #19baff55!important;
+}
+.team-match-card.team-color-cyan.team-has-turn .team-match-member.is-active{
+ color:#55caff!important;
+ text-shadow:0 0 8px #19baff66;
+}
+.team-match-card.team-color-cyan.team-has-turn .team-match-member.is-active .game-player-photo{
+ border-color:#19baff!important;
+ box-shadow:0 0 0 2px #19baff55,0 0 10px #19baff66!important;
+}
+.team-match-card.team-color-cyan.team-has-turn .team-match-member.is-active small{
+ color:#55caff!important;
+}
+.team-match-turn.team-turn-cyan{
+ border-color:#19baff!important;
+ background:linear-gradient(100deg,#12354a,#081722)!important;
+ box-shadow:0 0 0 1px #19baff66,0 0 15px #19baff55!important;
+}
+.team-match-turn.team-turn-cyan b,
+.team-match-turn.team-turn-cyan small{color:#55caff!important}
+.team-match-turn.team-turn-lime{
+ border-color:var(--lime)!important;
+ background:linear-gradient(100deg,#152c16,#08120c)!important;
+}
+.team-match-turn.team-turn-lime b{color:var(--lime)!important}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
@@ -3874,7 +3904,7 @@ if(teamMode&&mode==='x01'){
  const teamIds=[...new Set(state.players.map(p=>p.teamId))].sort((a,b)=>a-b);
  const colors=['lime','cyan','gold','pink','violet','orange','blue','red','teal','white'];const arenaGroups=teamIds.map(id=>state.players.filter(p=>p.teamId===id));const arenaPlayers=[0,1].flatMap(slot=>arenaGroups.map(group=>group[slot]).filter(Boolean));
  $('#gameBoard').className='scoregrid team-match-grid';
- $('#gameBoard').innerHTML='<div class="team-match-heading"><b>APERÇU DE LA PARTIE</b><span>'+cfg.start+' • '+esc(cfg.outMode==='double'?'DOUBLE OUT':cfg.outMode==='master'?'MASTER OUT':'STRAIGHT OUT')+' • '+cfg.legs+' manches</span></div><div class="team-match-cards">'+teamIds.map((id,index)=>{const members=state.players.map((p,i)=>({p,i})).filter(x=>x.p.teamId===id);const score=members[0]?.p.score??cfg.start;const legs=members[0]?.p.legs??0;return '<article class="team-match-card team-color-'+colors[index%colors.length]+' '+(members.some(x=>x.i===state.idx)?'team-has-turn':'')+'"><header><b>'+esc(teamName(id))+'</b><strong data-team-score="'+id+'">'+score+'</strong></header><div class="team-match-members">'+members.map(({p,i})=>'<div class="team-match-member '+(i===state.idx?'is-active':'')+'"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden><span>'+esc(p.name)+'</span>'+(i===state.idx?'<small>À TOI DE JOUER</small>':'')+'</div>').join('')+'</div><footer>Manches : '+legs+'/'+cfg.legs+'</footer></article>'}).join('')+'</div><div class="team-match-vs"><span>'+esc(teamName(teamIds[0]||1))+'</span><b>VS</b><span>'+esc(teamName(teamIds[1]||2))+'</span></div>'+'<div class="team-match-turn"><span>AU TOUR DE</span><b>'+esc(current().name)+'</b><small>'+esc(teamName(current().teamId))+'</small></div>';
+ $('#gameBoard').innerHTML='<div class="team-match-heading"><b>APERÇU DE LA PARTIE</b><span>'+cfg.start+' • '+esc(cfg.outMode==='double'?'DOUBLE OUT':cfg.outMode==='master'?'MASTER OUT':'STRAIGHT OUT')+' • '+cfg.legs+' manches</span></div><div class="team-match-cards">'+teamIds.map((id,index)=>{const members=state.players.map((p,i)=>({p,i})).filter(x=>x.p.teamId===id);const score=members[0]?.p.score??cfg.start;const legs=members[0]?.p.legs??0;return '<article class="team-match-card team-color-'+colors[index%colors.length]+' '+(members.some(x=>x.i===state.idx)?'team-has-turn':'')+'"><header><b>'+esc(teamName(id))+'</b><strong data-team-score="'+id+'">'+score+'</strong></header><div class="team-match-members">'+members.map(({p,i})=>'<div class="team-match-member '+(i===state.idx?'is-active':'')+'"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden><span>'+esc(p.name)+'</span>'+(i===state.idx?'<small>À TOI DE JOUER</small>':'')+'</div>').join('')+'</div><footer>Manches : '+legs+'/'+cfg.legs+'</footer></article>'}).join('')+'</div><div class="team-match-vs"><span>'+esc(teamName(teamIds[0]||1))+'</span><b>VS</b><span>'+esc(teamName(teamIds[1]||2))+'</span></div>'+'<div class="team-match-turn team-turn-'+colors[teamIds.indexOf(current().teamId)%colors.length]+'"><span>AU TOUR DE</span><b>'+esc(current().name)+'</b><small>'+esc(teamName(current().teamId))+'</small></div>';
 }
 }
 const killerPanel=$('#killerPanel'),sharedEntry=$('#game .entry-panel');if(killerPanel){killerPanel.classList.toggle('hidden',mode!=='killer'||!current().killer||state.done);if(sharedEntry)sharedEntry.classList.toggle('hidden',mode==='killer'&&!!current().killer);const historyPanel=$('#history')?.closest('.panel');if(historyPanel)historyPanel.classList.toggle('hidden',mode==='killer');}
