@@ -3630,6 +3630,150 @@ body:has(#game.team-mode-layout.x01-layout:not(.hidden)){
  #home .home-menu-content>.grid #studioBtn{grid-column:1/-1!important}
 }
 </style>
+
+<style id="triple-impact-photographic-home">
+/* Premium photographic home screen — one fixed portrait viewport */
+@media screen and (max-width:700px) and (orientation:portrait){
+ html:has(#home:not(.hidden)),body:has(#home:not(.hidden)){
+  width:100%;height:100%;min-height:100%;overflow:hidden!important;
+ }
+ body:has(#home:not(.hidden)){height:100dvh!important;min-height:100dvh!important}
+ .app:has(#home:not(.hidden)){
+  width:100%!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  display:flex!important;flex-direction:column!important;gap:7px!important;
+  overflow:hidden!important;padding:9px 10px max(7px,env(safe-area-inset-bottom))!important;
+  background:linear-gradient(180deg,#06150e 0%,#04120b 100%)!important;
+ }
+ .app:has(#home:not(.hidden))>.top{
+  flex:0 0 68px!important;min-height:68px!important;height:68px!important;
+  margin:0!important;padding:0 0 7px!important;gap:7px!important;
+  border-bottom:1px solid #b18b4d88!important;
+ }
+ .app:has(#home:not(.hidden))>.top .brand{gap:8px!important;min-width:0!important}
+ .app:has(#home:not(.hidden))>.top .logo{
+  width:50px!important;height:50px!important;flex:0 0 50px!important;border-radius:14px!important;
+  border:1px solid #d5ad61!important;box-shadow:0 0 17px #b58b3e55!important;
+ }
+ .app:has(#home:not(.hidden))>.top .brand h1{font-size:clamp(16px,4.7vw,21px)!important;line-height:1!important;letter-spacing:1.2px!important}
+ .app:has(#home:not(.hidden))>.top .brand small{font-size:7px!important;letter-spacing:1.1px!important}
+ .app:has(#home:not(.hidden))>.top .top-actions{max-width:46%!important;gap:5px!important;align-items:flex-end!important}
+ .app:has(#home:not(.hidden))>.top .update-btn{font-size:9px!important;line-height:1.12!important;padding:7px 8px!important;border-radius:14px!important}
+ .app:has(#home:not(.hidden))>.top .pill{font-size:8px!important;padding:5px 8px!important;white-space:nowrap!important}
+ .app:has(#home:not(.hidden))>#updateStatus{
+  flex:0 0 auto!important;min-height:0!important;margin:0!important;padding:7px 10px!important;
+  border:1px solid #b58c4c!important;border-radius:13px!important;
+  background:linear-gradient(110deg,#0d3323ee,#071b13ed)!important;
+  color:#dce9d9!important;font-size:10px!important;line-height:1.25!important;
+ }
+ .app:has(#home:not(.hidden))>#home{
+  position:relative!important;isolation:isolate;
+  flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  gap:12px!important;padding:7px 0 0!important;margin:0!important;
+  overflow:hidden!important;background:transparent!important;
+ }
+ #home>.hero{display:none!important}
+ #home::before{
+  content:"";position:absolute;z-index:-2;pointer-events:none;
+  left:-10px;right:-10px;top:185px;bottom:0;
+  background-image:
+   linear-gradient(180deg,#06170f 0%,rgba(4,22,14,.62) 13%,rgba(3,14,9,.05) 43%,rgba(3,12,8,.28) 100%),
+   url("./triple-impact-photo-background.jpg");
+  background-size:100% 100%,cover;
+  background-position:center,center 48%;
+  background-repeat:no-repeat;
+  opacity:1;
+ }
+ #home::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;left:-10px;right:-10px;bottom:0;height:24%;
+  background:linear-gradient(180deg,transparent,rgba(2,9,6,.45) 65%,#030b07 100%);
+ }
+ #home #resumeGamePanel:not(.hidden){
+  flex:0 0 auto!important;margin:0!important;padding:8px 10px!important;border-radius:13px!important;
+  background:linear-gradient(115deg,#103b28ed,#061c13ed)!important;border:1px solid #c29b59!important;
+ }
+ #home #resumeGamePanel .row{gap:7px!important;align-items:center!important}
+ #home #resumeGamePanel .row>div>b{font-size:10px!important}
+ #home #resumeGamePanel #resumeGameInfo{font-size:8px!important}
+ #home #resumeGameBtn{font-size:8px!important;padding:7px!important}
+ #home #quickGameBtn{
+  position:relative!important;z-index:2!important;
+  flex:0 0 91px!important;min-height:91px!important;height:91px!important;width:100%!important;
+  display:grid!important;grid-template-columns:65px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;align-items:center!important;column-gap:11px!important;
+  margin:0!important;padding:10px 12px!important;border-radius:17px!important;
+  border:1.5px solid #e8c273!important;
+  background:
+   linear-gradient(90deg,rgba(4,31,20,.98) 0%,rgba(4,38,24,.94) 56%,rgba(3,28,19,.68) 100%)!important;
+  box-shadow:0 0 0 1px #8e632b,0 0 15px #e4b85d66,inset 0 1px 2px #fff5!important;
+  backdrop-filter:blur(3px);
+ }
+ #home #quickGameBtn .ico{
+  grid-row:1/3;width:58px!important;height:58px!important;margin:0!important;
+  border-radius:14px!important;display:grid!important;place-items:center!important;
+  color:#ffe09a!important;font-size:22px!important;font-weight:900!important;
+  background:linear-gradient(145deg,#173b29,#07170f)!important;
+  border:1.5px solid #d6a64f!important;box-shadow:inset 0 1px 3px #fff4,0 0 12px #dcae5a44!important;
+ }
+ #home #quickGameBtn b{align-self:end!important;font-size:16px!important;line-height:1.1!important;letter-spacing:.3px!important;color:#fff8e9!important}
+ #home #quickGameBtn small{align-self:start!important;font-size:9px!important;line-height:1.25!important;color:#d4d8c8!important;margin-top:3px!important}
+ #home #homeMenuDetails{
+  position:relative!important;z-index:2!important;display:block!important;flex:0 0 84px!important;
+  min-height:84px!important;width:100%!important;margin:0!important;overflow:hidden!important;
+  border:1.5px solid #d4a95e!important;border-radius:17px!important;
+  background:linear-gradient(105deg,rgba(4,31,20,.97),rgba(4,39,25,.89))!important;
+  box-shadow:0 0 0 1px #8e632b,0 0 15px #d7a94f55,inset 0 1px 2px #fff4!important;
+  backdrop-filter:blur(4px);
+ }
+ #home #homeMenuDetails>.home-menu-summary{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  height:82px!important;min-height:82px!important;padding:10px 12px!important;
+  list-style:none!important;cursor:pointer!important;
+ }
+ #home #homeMenuDetails>.home-menu-summary::-webkit-details-marker{display:none!important}
+ #home .home-menu-icon{
+  flex:0 0 50px!important;width:50px!important;height:50px!important;
+  display:grid!important;place-items:center!important;border:1.5px solid #d6a64f!important;
+  border-radius:13px!important;background:linear-gradient(145deg,#173b29,#07170f)!important;
+  color:#ffdc8a!important;font-size:25px!important;box-shadow:inset 0 1px 2px #fff4!important;
+ }
+ #home .home-menu-label{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-direction:column!important;gap:5px!important}
+ #home .home-menu-label b{font-size:14px!important;line-height:1.1!important;letter-spacing:.4px!important;color:#fff!important}
+ #home .home-menu-label small{font-size:8px!important;line-height:1.3!important;color:#c1d0c4!important}
+ #home .home-menu-chevron{font-size:24px!important;color:#f0c46d!important}
+ #home #homeMenuDetails[open]{
+  flex:1 1 0!important;min-height:0!important;overflow:hidden!important;
+ }
+ #home #homeMenuDetails[open]>.home-menu-summary{height:68px!important;min-height:68px!important}
+ #home .home-menu-content{
+  height:calc(100% - 68px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  padding:0 10px 12px!important;border-top:1px solid #9c784b!important;
+  background:linear-gradient(180deg,rgba(3,22,14,.88),rgba(3,13,9,.94))!important;
+ }
+ #home .home-menu-content>.section{margin:12px 1px 7px!important;align-items:center!important}
+ #home .home-menu-content>.section h3{font-size:14px!important}
+ #home .home-menu-content>.section small{font-size:8px!important}
+ #home .home-menu-content>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ #home .home-menu-content>.grid .tile{min-height:92px!important;padding:9px!important;border-radius:12px!important}
+ #home .home-menu-content>.grid .tile .ico{width:29px!important;height:27px!important;margin:0 0 6px!important}
+ #home .home-menu-content>.grid .tile b{font-size:10px!important;line-height:1.2!important}
+ #home .home-menu-content>.grid .tile small{font-size:8px!important;line-height:1.25!important}
+ #home .home-menu-content>.grid #studioBtn{grid-column:1/-1!important}
+ .app:has(#home:not(.hidden))>.footer{
+  display:block!important;flex:0 0 21px!important;min-height:21px!important;
+  margin:0!important;padding:2px 0 0!important;text-align:center!important;
+  position:relative!important;z-index:3!important;font-size:8px!important;letter-spacing:1px!important;
+  color:#c7c0a6!important;background:linear-gradient(180deg,transparent,#030b07 60%)!important;
+ }
+}
+@media screen and (max-width:700px) and (orientation:portrait) and (max-height:700px){
+ #home::before{top:160px!important}
+ #home #quickGameBtn{flex-basis:78px!important;height:78px!important;min-height:78px!important}
+ #home #quickGameBtn .ico{width:48px!important;height:48px!important}
+ #home #homeMenuDetails{flex-basis:74px!important;height:74px!important;min-height:74px!important}
+ #home #homeMenuDetails>.home-menu-summary{height:72px!important;min-height:72px!important}
+}
+</style>
 </head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
