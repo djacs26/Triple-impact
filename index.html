@@ -3840,7 +3840,8 @@ targets.forEach(n=>{html+='<div class="cricket-cell cricket-target cricket-colum
 state.players.forEach((p,i)=>{
  html+='<div class="cricket-cell cricket-player-label '+(i===state.idx?'cricket-active':'')+'"><span class="cricket-player-name"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden>'+esc(p.name)+(teamMode?'<small style="display:block;color:var(--gold)">'+esc(p.teamLabel)+'</small>':'')+'</span><strong class="cricket-player-score">'+p.score+'</strong>'+(i===state.idx?'<span class="cricket-turn">● À TOI</span>':'')+'</div>';
  targets.forEach(n=>{
-  const marks=Math.min(3,Math.max(0,Number(p.marks[n]||0)));
+  const teamMarks=teamMode?state.players.filter(member=>member.teamId===p.teamId).reduce((best,member)=>Math.max(best,Number(member.marks&&member.marks[n]||0)),0):0;
+  const marks=Math.min(3,Math.max(0,Number(teamMode?teamMarks:(p.marks&&p.marks[n]||0))));
   const symbol=marks===0?'—':marks===1?'/':marks===2?'×':'⊗';
   html+='<div class="cricket-cell cricket-mark-cell '+(i===state.idx?'cricket-active':'')+(marks===3?' cricket-complete':'')+'"><span class="'+(marks?'cricket-mark':'cricket-empty')+'" aria-label="'+marks+' touche(s)">'+symbol+'</span></div>';
  });
