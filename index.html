@@ -3810,19 +3810,22 @@ let autoCheckoutInProgress=false;function updateTotal(){let ds=dartsSelected();i
  overlay.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:12px;overscroll-behavior:contain;touch-action:pan-y;';
  overlay.innerHTML='<div class="panel setup-player-picker-panel"><div class="section"><h3>Choisir les joueurs</h3><button type="button" class="btn secondary smallbtn" data-close-setup-picker>Fermer</button></div><div class="setup-player-picker-tools"><div class="row" style="justify-content:flex-end;margin:0 0 8px"><button type="button" class="btn" data-confirm-setup-players>Ajouter la sélection</button></div><p class="muted" style="margin:0">Sélectionne les joueurs enregistrés. Tu pourras ensuite répartir les équipes.</p><input id="setupPlayerSearch" type="search" placeholder="Rechercher un joueur…" aria-label="Rechercher un joueur" style="width:100%;margin-top:10px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#08120c;color:#fff"></div><div id="setupPlayerChoices" class="setup-player-choice-grid"></div><p class="muted" id="setupPlayerPickerStatus" aria-live="polite"></p></div>';
  const list=overlay.querySelector('#setupPlayerChoices');
- const search=overlay.querySelector('#setupPlayerSearch');if(search)search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase();list.querySelectorAll('.setup-player-choice').forEach(card=>{card.hidden=!card.textContent.toLocaleLowerCase().includes(q)})});
+ const selectionOrder=[];
+ list.addEventListener('change',e=>{const input=e.target.closest('[data-setup-player-check]');if(!input)return;const index=Number(input.dataset.setupPlayerCheck);const oldIndex=selectionOrder.indexOf(index);if(input.checked&&oldIndex<0)selectionOrder.push(index);else if(!input.checked&&oldIndex>=0)selectionOrder.splice(oldIndex,1);const status=overlay.querySelector('#setupPlayerPickerStatus');if(status)status.textContent=selectionOrder.map((n,i)=>(i+1)+'. '+savedNames[n]).join('  ·  ')});
+ const search=$('#setupPlayerSearch');if(search)search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase();list.querySelectorAll('.setup-player-choice').forEach(card=>{card.hidden=!card.textContent.toLocaleLowerCase().includes(q)})});
  if(!savedNames.length)list.innerHTML='<p class="muted">Aucun joueur enregistré. Crée d’abord tes joueurs dans « Joueurs & équipe ».</p>';
  else list.innerHTML=savedNames.map((name,index)=>{const isAdded=already.has(playerPhotoKey(name));return '<label class="setup-player-choice '+(isAdded?'is-added':'')+'"><span class="setup-player-choice-photo"><img data-setup-player-photo="'+index+'" alt="" hidden><b>'+esc(name.slice(0,1).toUpperCase())+'</b></span><strong>'+esc(name)+'</strong><input type="checkbox" data-setup-player-check="'+index+'" value="'+esc(name)+'" '+(isAdded?'checked disabled':'')+'><small>'+(isAdded?'Déjà ajouté':'Sélectionner')+'</small></label>'}).join('');
  savedNames.forEach((name,index)=>getPlayerPhoto(name).then(blob=>{if(!blob||!overlay.isConnected)return;const img=overlay.querySelector('[data-setup-player-photo="'+index+'"]');if(!img)return;const url=URL.createObjectURL(blob);photoUrls.push(url);img.src=url;img.hidden=false;const fallback=img.parentElement.querySelector('b');if(fallback)fallback.hidden=true}).catch(error=>console.warn('Photo joueur indisponible :',name,error)));
  overlay.addEventListener('click',e=>{
   if(e.target.closest('[data-close-setup-picker]')||e.target===overlay){closePicker();return}
   if(!e.target.closest('[data-confirm-setup-players]'))return;
-  const checked=$$('#setupPlayerChoices [data-setup-player-check]:checked:not(:disabled)');
+  const checked=selectionOrder.map(index=>list.querySelector('[data-setup-player-check="'+index+'"]')).filter(input=>input&&input.checked&&!input.disabled);
   const remaining=20-$('#playerInputs').children.length;
   if(checked.length>remaining){const status=$('#setupPlayerPickerStatus');if(status)status.textContent='Tu peux ajouter encore '+remaining+' joueur(s) maximum.';return}
-  if(!checked.length){const status=$('#setupPlayerPickerStatus');if(status)status.textContent='Coche au moins un joueur.';return}
+  if(!checked.length){const status=$('#setupPlayerPickerStatus');if(status)status.textContent='Sélectionne au moins un joueur.';return}
   checked.forEach(input=>addName(input.value));
   closePicker();
+  if(quickStartRequested){const startSelect=$('#start');if(startSelect)startSelect.value='501';const inSelect=$('#inMode');if(inSelect)inSelect.value='straight';const outSelect=$('#outMode');if(outSelect)outSelect.value='double';const legsModeSelect=$('#legsMode');if(legsModeSelect)legsModeSelect.value='bestof';const legsSelect=$('#legs');if(legsSelect)legsSelect.value='3';startGame().catch(error=>{quickStartRequested=false;console.error('Erreur au démarrage du match rapide :',error);setupNotice('Impossible de démarrer le match rapide : '+(error.message||'erreur inconnue'),'red')})}
  });
  document.body.appendChild(overlay);
 }
