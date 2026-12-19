@@ -3601,6 +3601,132 @@ body:has(#game.team-mode-layout.x01-layout:not(.hidden)){
 #quickGameBtn .ico{grid-row:1/3;display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:14px;background:#c8ff43;color:#10200c;font-size:19px;font-weight:1000}
 #quickGameBtn b{font-size:16px;align-self:end}
 #quickGameBtn small{align-self:start;font-size:11px;opacity:.85}
+
+/* TRIPLE IMPACT — identité forêt, bronze et champagne */
+:root{
+ --bg:#07150f;--panel:#10251b;--panel2:#173326;--line:#45634d;
+ --lime:#91c77d;--gold:#d8b77c;--muted:#a9b8ad;--white:#f2f4ed;
+ --red:#d87568;
+}
+html{background:#07150f}
+body{
+ color:var(--white);
+ background:
+  radial-gradient(ellipse at 82% 4%,rgba(45,91,65,.34),transparent 42%),
+  radial-gradient(ellipse at 8% 52%,rgba(25,65,47,.24),transparent 42%),
+  repeating-linear-gradient(132deg,rgba(208,183,128,.018) 0 1px,transparent 1px 7px),
+  linear-gradient(145deg,#07150f 0%,#0a1d15 48%,#07140f 100%);
+}
+.top{border-bottom-color:#3a5542}
+.logo{background:#08160f;border-color:#967344;box-shadow:0 5px 18px #0008,0 0 13px #c59c5b22}
+.brand small{color:#a7b6a8}
+.pill{background:linear-gradient(145deg,#142c20,#0d1d15);border-color:#6d825b;color:#c7dfb4}
+.status-dot{background:#91c77d;box-shadow:0 0 7px #91c77d55}
+.update-btn{background:linear-gradient(145deg,#e7d2a4,#c5a36b);border:1px solid #f0d7a2;color:#1b2117;box-shadow:inset 0 1px #fff8,0 3px 10px #0005}
+.update-btn:hover{filter:brightness(1.04)}
+.update-status{background:linear-gradient(120deg,#102c20,#0d2118);border-color:#7a6845;color:#e8e4d7}
+.update-status.success{border-color:#8caa75;color:#d4e8c5}
+.hero{
+ position:relative;overflow:hidden;
+ border:1px solid #987448;border-radius:25px;
+ background:
+  radial-gradient(circle at 54% 50%,rgba(164,125,65,.16),transparent 31%),
+  linear-gradient(118deg,#173b2b 0%,#102b20 52%,#0b1c14 100%);
+ box-shadow:0 14px 36px #0005,inset 0 1px #f4dfb51a;
+}
+.hero:after{
+ width:220px;height:220px;right:25%;top:50%;transform:translateY(-50%);
+ border:1px solid #c5a36b55;border-radius:50%;
+ background:repeating-conic-gradient(from -8deg,transparent 0deg 28deg,#c7a46a22 29deg 30deg,transparent 31deg 45deg);
+ box-shadow:0 0 0 12px #b58b5120,0 0 0 25px #b58b5114,0 0 0 42px #b58b510b;
+ opacity:.7;
+}
+.hero h2 span{color:#e2c58d}
+.eyebrow{color:#d8bd8c}
+.hero p{color:#c0cec1}
+.hero-meta{color:#a7b8a8}
+.hero-visual{
+ border-color:#8c754e;
+ background:linear-gradient(145deg,#1b3c2c,#0c2118);
+ box-shadow:0 12px 28px #0005,inset 0 1px #f4dfb522;
+}
+.hero-visual:before{border-color:#d6b77c33;box-shadow:0 0 0 20px #d6b77c0c,0 0 0 42px #d6b77c08}
+.visual-top,.visual-bottom{color:#b0c1b2}
+.visual-live{color:#a8d58d}
+.visual-score small{color:#b0c1b2}
+.visual-score>b{color:#f0e9d8}
+.visual-track{background:#334b3d}
+.visual-track i{background:linear-gradient(90deg,#79ad72,#d8bd8c)}
+.visual-watermark{border-top-color:#d6c39b22;color:#9eae9d}
+.section small{color:#a9b8ad}
+.section-tag{color:#d8b77c!important}
+.tile,.panel,.scorecard{
+ color:var(--white);
+ border-color:#45634d;
+ background:linear-gradient(145deg,#173628,#0f241a);
+ box-shadow:0 7px 20px #0003,inset 0 1px #f4dfb50a;
+}
+.tile{transition:transform .18s,border-color .18s,box-shadow .18s}
+.tile:after{background:linear-gradient(120deg,#f3e5c208,transparent 42%)}
+.tile:hover{border-color:#b08b55;box-shadow:0 10px 24px #0004}
+.tile.primary{
+ border-color:#a17d4b;
+ background:linear-gradient(145deg,#214735,#10291d);
+}
+.tile.primary b{color:#e2c58d}
+.tile .ico{
+ border-color:#94754a;background:linear-gradient(145deg,#203f2d,#11251a);
+ color:#e4c891;
+}
+.tile small{color:#b4c1b4}
+.panel{background:linear-gradient(145deg,#173628,#0e2118)}
+.btn{background:linear-gradient(145deg,#e6d1a2,#c7a66e);color:#1b2118;border:1px solid #f0d9a8;box-shadow:inset 0 1px #fff7,0 3px 9px #0003}
+.btn.secondary{background:linear-gradient(145deg,#203b2c,#14271c);color:#e9eadf;border:1px solid #637956;box-shadow:none}
+.btn.gold{background:linear-gradient(145deg,#ead8ae,#caa66d);color:#211b10}
+.field input,.field select,.player input,.killer-number-control select{
+ background:#0b1c13;color:#f2f4ed;border-color:#49644c
+}
+.scorecard{background:linear-gradient(145deg,#173426,#0c1d14)}
+.scorecard.active{border-color:#c3a16b;box-shadow:0 0 0 2px #c3a16b30}
+.scorecard .name,.scorecard .meta{color:#afbdad}
+.scorecard .score{color:#e2c58d}
+.multiplier button,.keypad button{
+ background:#10251a;color:#f2f4ed;border-color:#49644c
+}
+.multiplier button.selected{background:#d8b77c;color:#1c2118;border-color:#e9d2a2}
+.keypad .bull{background:#3a301d;border-color:#987344;color:#f0d9a8}
+.keypad .miss{background:#3a2020;border-color:#80504b;color:#f1c7bd}
+.entry-slot{background:#10251a;border-color:#49644c;color:#b1beb0}
+.entry-slot.filled{border-color:#a88958;color:#f2f4ed}
+.notice{background:#183326;border-color:#54724e;color:#e3eddf}
+.notice.gold{background:#332b1b;border-color:#8e7040;color:#f0d9a8}
+.rules{color:#c4d0c4}.rules strong,.rule-details summary{color:#b9d89d}
+.history div{background:#0d1e15;color:#d8e1d5}
+.badge{background:#30452a;color:#d8e9c9}
+.winner{color:#d8bd8c}
+.cricket-wrap{background:linear-gradient(145deg,#11291d,#0b1b13);border-color:#526b4c}
+.cricket-cell{border-color:#304b38}
+.cricket-head{background:#173628}
+.cricket-target{background:#1c3828;color:#d8b77c;border-color:#8b6c42}
+.cricket-player-score{color:#b8d99a}
+.cricket-active{background:linear-gradient(180deg,#31533a,#1b3828)!important;box-shadow:inset 0 0 0 1px #9bbd83,inset 0 0 14px #9bbd831a!important}
+.cricket-active.cricket-head{box-shadow:inset 0 0 0 2px #c4a16a!important}
+.cricket-active .cricket-player-score{color:#e3c88e;text-shadow:none}
+.cricket-turn{color:#d8bd8c}
+input[type="range"],input[type="checkbox"]{accent-color:#91b879}
+.global-back-btn{background:#203b2c;border-color:#71845e;color:#f0eee3}
+#home{
+ background-image:url('./theme-darts-forest.svg');
+ background-repeat:no-repeat;
+ background-position:right bottom 2px;
+ background-size:min(100%,760px) auto;
+ padding-bottom:clamp(170px,30vw,260px);
+}
+@media(max-width:700px){
+ #home{background-size:100% auto;padding-bottom:clamp(135px,38vw,210px)}
+ .hero:after{right:18%;opacity:.48}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
