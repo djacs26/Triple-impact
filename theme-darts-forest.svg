@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" fill="none">
+<defs>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e5b7"/><stop offset=".22" stop-color="#a77a3d"/><stop offset=".48" stop-color="#f2d59a"/><stop offset=".72" stop-color="#76502a"/><stop offset="1" stop-color="#e2c18a"/></linearGradient>
+ <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#26352e"/><stop offset=".5" stop-color="#d8c49a"/><stop offset="1" stop-color="#17241f"/></linearGradient>
+ <linearGradient id="flight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fbd83"/><stop offset=".5" stop-color="#245b42"/><stop offset="1" stop-color="#0d2b20"/></linearGradient>
+ <radialGradient id="board"><stop stop-color="#d9bd82"/><stop offset=".12" stop-color="#14261e"/><stop offset=".14" stop-color="#d6b77c"/><stop offset=".18" stop-color="#0c1a14"/><stop offset=".55" stop-color="#1b3428"/><stop offset=".57" stop-color="#b68b4d"/><stop offset=".6" stop-color="#101c16"/><stop offset="1" stop-color="#0b1711"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<g opacity=".32" transform="translate(770 215)">
+ <circle r="178" fill="url(#board)" stroke="#b48b50" stroke-width="8"/>
+ <circle r="143" stroke="#d7bb83" stroke-width="3"/><circle r="112" stroke="#d7bb83" stroke-width="2"/>
+ <circle r="80" stroke="#d7bb83" stroke-width="2"/><circle r="42" stroke="#d7bb83" stroke-width="2"/>
+ <path d="M0-178V178M-178 0H178M-126-126L126 126M126-126L-126 126M-68-164L68 164M164-68L-164 68M68-164L-68 164M-164-68L164 68" stroke="#b48b50" stroke-width="2"/>
+</g>
+<g opacity=".25" filter="url(#shadow)"><path d="M45 320L850 320" stroke="#d2a86a" stroke-width="18"/></g>
+<g transform="translate(115 240) rotate(-13)">
+ <path d="M-5 0L70-57L92-51L34 7Z" fill="url(#flight)" stroke="#c6a56d" stroke-width="3"/>
+ <path d="M-5 0L70 57L92 51L34-7Z" fill="url(#flight)" stroke="#c6a56d" stroke-width="3"/>
+ <path d="M0 0L620 0" stroke="url(#shaft)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M74-7L180-7L205-3L205 3L180 7L74 7Z" fill="url(#metal)" stroke="#6b4b2b" stroke-width="2"/>
+ <path d="M180-8L300-8L312-5L312 5L300 8L180 8Z" fill="url(#metal)" stroke="#6b4b2b" stroke-width="2"/>
+ <path d="M312-5L585-3L620 0L585 3L312 5Z" fill="url(#metal)" stroke="#73522e" stroke-width="2"/>
+ <path d="M110-8V8M120-8V8M130-8V8M140-8V8M150-8V8M160-8V8M170-8V8M190-8V8M200-8V8M210-8V8M220-8V8M230-8V8M240-8V8M250-8V8M260-8V8M270-8V8M280-8V8M290-8V8" stroke="#f4ddb0" stroke-width="2" opacity=".8"/>
+ <path d="M620 0L670-3L670 3Z" fill="#d8c39b"/>
+</g>
+<g transform="translate(160 305) rotate(-8) scale(.86)">
+ <path d="M-5 0L70-57L92-51L34 7Z" fill="url(#flight)" stroke="#c6a56d" stroke-width="3"/>
+ <path d="M-5 0L70 57L92 51L34-7Z" fill="url(#flight)" stroke="#c6a56d" stroke-width="3"/>
+ <path d="M0 0L620 0" stroke="url(#shaft)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M74-7L180-7L205-3L205 3L180 7L74 7Z" fill="url(#metal)" stroke="#6b4b2b" stroke-width="2"/>
+ <path d="M180-8L300-8L312-5L312 5L300 8L180 8Z" fill="url(#metal)" stroke="#6b4b2b" stroke-width="2"/>
+ <path d="M312-5L585-3L620 0L585 3L312 5Z" fill="url(#metal)" stroke="#73522e" stroke-width="2"/>
+ <path d="M110-8V8M120-8V8M130-8V8M140-8V8M150-8V8M160-8V8M170-8V8M190-8V8M200-8V8M210-8V8M220-8V8M230-8V8M240-8V8M250-8V8M260-8V8M270-8V8M280-8V8M290-8V8" stroke="#f4ddb0" stroke-width="2" opacity=".8"/>
+ <path d="M620 0L670-3L670 3Z" fill="#d8c39b"/>
+</g>
+<g transform="translate(205 360) rotate(-4) scale(.72)">
+ <path d="M-5 0L70-57L92-51L34 7Z" fill="url(#flight)" stroke="#c6a56d" stroke-width="3"/>
+ <path d="M-5 0L70 57L92 51L34-7Z" fill="url(#flight)" stroke="#c6a56d" stroke-width="3"/>
+ <path d="M0 0L620 0" stroke="url(#shaft)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M74-7L180-7L205-3L205 3L180 7L74 7Z" fill="url(#metal)" stroke="#6b4b2b" stroke-width="2"/>
+ <path d="M180-8L300-8L312-5L312 5L300 8L180 8Z" fill="url(#metal)" stroke="#6b4b2b" stroke-width="2"/>
+ <path d="M312-5L585-3L620 0L585 3L312 5Z" fill="url(#metal)" stroke="#73522e" stroke-width="2"/>
+ <path d="M110-8V8M120-8V8M130-8V8M140-8V8M150-8V8M160-8V8M170-8V8M190-8V8M200-8V8M210-8V8M220-8V8M230-8V8M240-8V8M250-8V8M260-8V8M270-8V8M280-8V8M290-8V8" stroke="#f4ddb0" stroke-width="2" opacity=".8"/>
+ <path d="M620 0L670-3L670 3Z" fill="#d8c39b"/>
+</g>
+</svg>
