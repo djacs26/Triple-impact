@@ -3572,6 +3572,21 @@ body:has(#game.team-mode-layout.x01-layout:not(.hidden)){
  background:linear-gradient(100deg,#152c16,#08120c)!important;
 }
 .team-match-turn.team-turn-lime b{color:var(--lime)!important}
+
+/* V434 — hide redundant round/turn strip on crowded X01 boards (4+ players).
+   The active player is already highlighted in the player cards. */
+@media (max-width:700px){
+ #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(4)) .turn-status{
+  display:none!important;
+ }
+ #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(4)) #roundLabel{
+  display:none!important;
+ }
+ #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(4))>.entry-panel{
+  gap:4px!important;
+  padding-bottom:5px!important;
+ }
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
