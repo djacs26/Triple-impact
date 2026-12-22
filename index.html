@@ -3720,6 +3720,24 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
  #challenge #defiSetup .defi-heading p{font-size:12px}
  #challenge #defiSetup>label{margin-top:12px}
 }
+/* Défi Score — écran de configuration repensé */
+#challenge #defiSetup.defi-panel{padding:18px 16px}
+#challenge #defiSetup .defi-heading{margin:0 0 17px}
+#challenge #defiSetup .defi-heading h2{font-size:27px;margin:8px 0 5px}
+#challenge #defiSetup .defi-heading p{font-size:13px;line-height:1.35;margin:0;color:#aab8ad}
+#challenge .defi-setup-settings{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin-bottom:19px}
+#challenge .defi-setting{min-width:0;padding:10px;background:#0d1710;border:1px solid #34483a;border-radius:12px}
+#challenge .defi-setting label{display:block;font-size:12px;font-weight:800;color:#b9c9b9;margin:0 0 7px}
+#challenge .defi-setting select{width:100%;min-width:0;height:42px;padding:7px 9px;margin:0;border-radius:9px;font-size:14px;box-sizing:border-box}
+#challenge .defi-setup-section{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 1px 9px}
+#challenge .defi-setup-section span{font-size:11px;letter-spacing:1.8px;font-weight:900;color:var(--gold)}
+#challenge .defi-setup-section small{font-size:11px;color:var(--muted)}
+#challenge #defiPlayerNames{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 17px}
+#challenge .defi-name-field{min-width:0;padding:9px;background:#0d1710;border:1px solid #34483a;border-radius:12px}
+#challenge .defi-name-field label{font-size:11px;font-weight:800;margin:0 0 5px 2px;color:#aebcaf}
+#challenge .defi-name-field .field{display:block;width:100%;min-width:0;max-width:100%;height:42px;padding:7px 9px;margin:0;box-sizing:border-box;border-radius:9px;font-size:14px}
+#challenge #defiStartBtn{width:100%;min-height:52px;margin:0;border-radius:12px;font-size:14px}
+@media(max-width:370px){#challenge #defiSetup.defi-panel{padding:14px 12px}#challenge .defi-setup-settings{grid-template-columns:1fr 1fr;gap:7px}#challenge .defi-name-field .field{font-size:13px;padding:6px}}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
@@ -3837,11 +3855,14 @@ document.addEventListener('click', event => {
 <section id="challenge" class="hidden">
  <div class="gamebar"><div><h2>DÉFI SCORE</h2><small class="muted">3 fléchettes · un objectif précis</small></div><button class="btn secondary" id="defiHomeBtn" type="button">← Accueil</button></div>
  <div id="defiSetup" class="panel defi-panel">
-  <div class="defi-heading"><span class="eyebrow">TRIPLE IMPACT · CHALLENGE MODE</span><h2>Choisis tes joueurs</h2><p class="muted">Renseigne les prénoms. À chaque tour, le joueur choisit son niveau puis lance ses 3 fléchettes. Le premier à atteindre le nombre choisi gagne.</p></div>
-  <label for="defiPlayerCount">Nombre de joueurs</label><select class="field" id="defiPlayerCount"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+  <div class="defi-heading"><span class="eyebrow">DÉFI SCORE · CONFIGURATION</span><h2>Prépare la partie</h2><p class="muted">Choisis les joueurs et la condition de victoire.</p></div>
+  <div class="defi-setup-settings">
+   <div class="defi-setting"><label for="defiPlayerCount">Joueurs</label><select class="field" id="defiPlayerCount"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+   <div class="defi-setting"><label for="defiWinTarget">Défis pour gagner</label><select class="field" id="defiWinTarget"><option value="5">5 réussis</option><option value="10">10 réussis</option><option value="15">15 réussis</option><option value="20" selected>20 réussis</option><option value="30">30 réussis</option></select></div>
+  </div>
+  <div class="defi-setup-section"><span>JOUEURS</span><small>Modifie les prénoms ci-dessous</small></div>
   <div id="defiPlayerNames" class="defi-player-names"></div>
-  <label for="defiWinTarget">Pour gagner : nombre de défis réussis</label><select class="field" id="defiWinTarget"><option value="5">5 défis réussis</option><option value="10">10 défis réussis</option><option value="15">15 défis réussis</option><option value="20" selected>20 défis réussis</option><option value="30">30 défis réussis</option></select>
-  <button class="btn primary" id="defiStartBtn" type="button">CHOISIR LES NIVEAUX →</button>
+  <button class="btn primary" id="defiStartBtn" type="button">CONTINUER · CHOIX DU NIVEAU →</button>
  </div>
  <div id="defiMoodSetup" class="panel defi-panel hidden">
   <div class="defi-heading"><span class="eyebrow">CHOIX DU JOUEUR</span><h2 id="defiMoodTitle">Joueur 1</h2><p class="muted">Comment tu te sens pour ce défi ? Choisis ton niveau.</p></div>
