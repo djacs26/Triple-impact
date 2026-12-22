@@ -5074,7 +5074,7 @@ $('#defiMoodBack').addEventListener('click',()=>{if(defiSession){$('#defiMoodSet
   defiRenderInputs();defiSave();
   if(defiSession.throws.every(Boolean)){window.setTimeout(()=>defiValidate(),180)}
  });
-$('#defiEndBtn').addEventListener('click',()=>{if(confirm('Terminer la partie Défi Score ?'))defiEnd()});
+$('#defiEndBtn')?.addEventListener('click',()=>{if(confirm('Terminer la partie Défi Score ?'))defiEnd()});
 
 })();
 
