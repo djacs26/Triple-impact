@@ -3701,6 +3701,25 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
 #challenge #defiPlayerCount,#challenge #defiWinTarget{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:6px 0 14px}
 #challenge #defiSetup>label{display:block;margin-top:12px;font-size:15px;font-weight:700;color:var(--white)}
 #challenge #defiSetup .defi-heading p{font-size:14px;line-height:1.45}
+/* Défi Score — configuration compacte et hiérarchisée */
+#challenge #defiSetup.defi-panel{padding:18px 16px;margin:10px 0;border-radius:18px}
+#challenge #defiSetup .defi-heading{margin-bottom:14px}
+#challenge #defiSetup .defi-heading .eyebrow{font-size:10px;letter-spacing:2px}
+#challenge #defiSetup .defi-heading h2{font-size:26px;line-height:1.12;margin:7px 0 8px}
+#challenge #defiSetup .defi-heading p{font-size:13px;line-height:1.4;margin:0;color:#b9c5ba}
+#challenge #defiSetup>label{font-size:14px;font-weight:800;margin:14px 0 5px}
+#challenge #defiPlayerCount,#challenge #defiWinTarget{height:44px;padding:8px 12px;font-size:15px;margin:0;width:100%;border-radius:11px}
+#challenge #defiPlayerNames{gap:9px;margin:10px 0 4px}
+#challenge .defi-name-field label{font-size:12px;font-weight:700;margin:0 0 4px 2px;color:#aebcaf}
+#challenge .defi-name-field .field{height:44px;padding:8px 12px;font-size:15px;border-radius:11px}
+#challenge #defiWinTarget{margin-bottom:0}
+#challenge #defiStartBtn{min-height:50px;margin-top:18px;border-radius:13px;font-size:15px;letter-spacing:.2px}
+@media(max-width:420px){
+ #challenge #defiSetup.defi-panel{padding:15px 13px}
+ #challenge #defiSetup .defi-heading h2{font-size:24px}
+ #challenge #defiSetup .defi-heading p{font-size:12px}
+ #challenge #defiSetup>label{margin-top:12px}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
