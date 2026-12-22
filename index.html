@@ -3680,6 +3680,20 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
 #challenge .defi-mood-options button b{font-size:16px;letter-spacing:.5px}
 #challenge .defi-mood-options button small{font-size:12px;color:var(--muted)}
 #challenge .defi-mood-options button.selected{border-color:var(--lime);background:#263720}
+/* DÉFI SCORE — couleurs distinctes et meilleure utilisation de l'espace */
+#challenge .defi-zone-picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#challenge .defi-zone-picks button{min-height:48px;font-size:14px}
+#challenge .defi-zone-picks button[data-defi-zone="D"]{border-color:#3b82f6;background:#142b49;color:#bfdbfe}
+#challenge .defi-zone-picks button[data-defi-zone="D"].selected{background:#3b82f6;border-color:#60a5fa;color:#fff}
+#challenge .defi-zone-picks button[data-defi-zone="T"]{border-color:#ef4444;background:#431b20;color:#fecaca}
+#challenge .defi-zone-picks button[data-defi-zone="T"].selected{background:#dc2626;border-color:#f87171;color:#fff}
+#challenge .defi-special-pad button[data-defi-hit="SB"]{border-color:#d6a928;background:#493a12;color:#ffe08a}
+#challenge .defi-special-pad button[data-defi-hit="MISS"]{border-color:#65736a;background:#202923;color:#d4ddd6}
+#challenge .defi-number-pad{gap:8px}
+#challenge .defi-number-pad button{min-height:48px;font-size:17px}
+#challenge .defi-counter{padding:14px}
+#challenge .defi-counter-label{margin:8px 0 6px}
+@media(max-width:420px){#challenge .defi-counter{padding:10px}#challenge .defi-number-pad{gap:6px}#challenge .defi-number-pad button{min-height:44px;font-size:16px}}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
