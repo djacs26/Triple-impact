@@ -3694,6 +3694,13 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
 #challenge .defi-counter{padding:14px}
 #challenge .defi-counter-label{margin:8px 0 6px}
 @media(max-width:420px){#challenge .defi-counter{padding:10px}#challenge .defi-number-pad{gap:6px}#challenge .defi-number-pad button{min-height:44px;font-size:16px}}
+/* Défi Score : configuration lisible sur téléphone */
+#challenge #defiPlayerNames{grid-template-columns:minmax(0,1fr);gap:12px;width:100%}
+#challenge .defi-name-field{width:100%;min-width:0}
+#challenge .defi-name-field .field{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0}
+#challenge #defiPlayerCount,#challenge #defiWinTarget{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:6px 0 14px}
+#challenge #defiSetup>label{display:block;margin-top:12px;font-size:15px;font-weight:700;color:var(--white)}
+#challenge #defiSetup .defi-heading p{font-size:14px;line-height:1.45}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
@@ -3811,10 +3818,10 @@ document.addEventListener('click', event => {
 <section id="challenge" class="hidden">
  <div class="gamebar"><div><h2>DÉFI SCORE</h2><small class="muted">3 fléchettes · un objectif précis</small></div><button class="btn secondary" id="defiHomeBtn" type="button">← Accueil</button></div>
  <div id="defiSetup" class="panel defi-panel">
-  <div class="defi-heading"><span class="eyebrow">TRIPLE IMPACT · CHALLENGE MODE</span><h2>Choisis tes joueurs</h2><p class="muted">Chaque défi doit être réalisé avec exactement trois fléchettes.</p></div>
+  <div class="defi-heading"><span class="eyebrow">TRIPLE IMPACT · CHALLENGE MODE</span><h2>Choisis tes joueurs</h2><p class="muted">Renseigne les prénoms. À chaque tour, le joueur choisit son niveau puis lance ses 3 fléchettes. Le premier à atteindre le nombre choisi gagne.</p></div>
   <label for="defiPlayerCount">Nombre de joueurs</label><select class="field" id="defiPlayerCount"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
   <div id="defiPlayerNames" class="defi-player-names"></div>
-  <label for="defiWinTarget">Victoire : premier joueur à réussir</label><select class="field" id="defiWinTarget"><option value="5">5 défis réussis</option><option value="10">10 défis réussis</option><option value="15">15 défis réussis</option><option value="20" selected>20 défis réussis</option><option value="30">30 défis réussis</option></select>
+  <label for="defiWinTarget">Pour gagner : nombre de défis réussis</label><select class="field" id="defiWinTarget"><option value="5">5 défis réussis</option><option value="10">10 défis réussis</option><option value="15">15 défis réussis</option><option value="20" selected>20 défis réussis</option><option value="30">30 défis réussis</option></select>
   <button class="btn primary" id="defiStartBtn" type="button">CHOISIR LES NIVEAUX →</button>
  </div>
  <div id="defiMoodSetup" class="panel defi-panel hidden">
