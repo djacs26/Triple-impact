@@ -3674,6 +3674,12 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
 \n#challenge .defi-name-field{padding:9px;border:1px solid var(--line);border-radius:11px;background:#0b120d}\n#challenge .defi-name-field select{margin-top:5px}\n
 #challenge .defi-level-control{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:10px;font-weight:800;min-width:145px}
 #challenge .defi-level-control select{padding:7px 9px;border-radius:9px;background:#0b120d;color:var(--white);border:1px solid var(--line);font-size:12px;font-weight:800}
+
+#challenge .defi-mood-options{display:grid;gap:12px;margin:18px 0}
+#challenge .defi-mood-options button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:82px;padding:12px;border:2px solid var(--line);border-radius:15px;background:#0b120d;color:var(--white);cursor:pointer}
+#challenge .defi-mood-options button b{font-size:16px;letter-spacing:.5px}
+#challenge .defi-mood-options button small{font-size:12px;color:var(--muted)}
+#challenge .defi-mood-options button.selected{border-color:var(--lime);background:#263720}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
@@ -3795,7 +3801,16 @@ document.addEventListener('click', event => {
   <label for="defiPlayerCount">Nombre de joueurs</label><select class="field" id="defiPlayerCount"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
   <div id="defiPlayerNames" class="defi-player-names"></div>
   <label for="defiWinTarget">Victoire : premier joueur à réussir</label><select class="field" id="defiWinTarget"><option value="5">5 défis réussis</option><option value="10">10 défis réussis</option><option value="15">15 défis réussis</option><option value="20" selected>20 défis réussis</option><option value="30">30 défis réussis</option></select>
-  <button class="btn primary" id="defiStartBtn" type="button">COMMENCER LES DÉFIS →</button>
+  <button class="btn primary" id="defiStartBtn" type="button">CHOISIR LES NIVEAUX →</button>
+ </div>
+ <div id="defiMoodSetup" class="panel defi-panel hidden">
+  <div class="defi-heading"><span class="eyebrow">CHOIX DU JOUEUR</span><h2 id="defiMoodTitle">Joueur 1</h2><p class="muted">Comment tu te sens pour ce défi ? Choisis ton niveau.</p></div>
+  <div class="defi-mood-options">
+   <button type="button" data-defi-mood="Facile"><b>TRANQUILLE</b><small>Défi facile · 1 point</small></button>
+   <button type="button" data-defi-mood="Moyen"><b>JE SUIS CHAUD !</b><small>Défi moyen · 2 points</small></button>
+   <button type="button" data-defi-mood="Expert"><b>MODE CHAMPION</b><small>Défi expert · 3 points</small></button>
+  </div>
+  <div class="row between"><button class="btn secondary" id="defiMoodBack" type="button">← Retour</button><span class="muted" id="defiMoodProgress">Joueur 1 sur 2</span></div>
  </div>
  <div id="defiPlay" class="hidden">
   <div class="panel defi-panel">
@@ -4983,7 +4998,7 @@ const DEFI_HITS=[];
 for(let n=1;n<=20;n++){DEFI_HITS.push({v:'S'+n,l:'SIMPLE '+n,p:n,z:'S'});DEFI_HITS.push({v:'D'+n,l:'DOUBLE '+n,p:n*2,z:'D'});DEFI_HITS.push({v:'T'+n,l:'TRIPLE '+n,p:n*3,z:'T'});}
 DEFI_HITS.push({v:'SB',l:'BULL 25',p:25,z:'B'}, {v:'DB',l:'DOUBLE BULL 50',p:50,z:'B'}, {v:'MISS',l:'RATÉ 0',p:0,z:'M'});
 const DEFI_HIT_MAP=Object.fromEntries(DEFI_HITS.map(x=>[x.v,x]));
-let defiSession=null,defiUsed=[];
+let defiSession=null,defiUsed=[],defiMoodIndex=0,defiMoodLevels=[];
 function defiShuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function defiPossibleScores(){const set=new Set();for(const a of DEFI_HITS)for(const b of DEFI_HITS)for(const c of DEFI_HITS)set.add(a.p+b.p+c.p);return [...set].filter(n=>n>0).sort((a,b)=>a-b)}
 const DEFI_SCORES=defiPossibleScores();
@@ -5013,8 +5028,10 @@ function defiPool(level){
  return defiShuffle(scores.concat(level==='Facile'?easy:level==='Moyen'?medium:expert));
 }
 function defiNamesHtml(){const count=Number($('#defiPlayerCount').value)||2;const old=Array.from(document.querySelectorAll('[data-defi-name]')).map(x=>x.value);$('#defiPlayerNames').innerHTML=Array.from({length:count},(_,i)=>'<div class="defi-name-field"><label for="defiName'+i+'">Joueur '+(i+1)+'</label><input class="field" id="defiName'+i+'" data-defi-name value="'+esc(old[i]||('Joueur '+(i+1)))+'" maxlength="24"></div>').join('')}
-function defiOpen(){defiSession=null;defiUsed=[];$('#defiSetup').classList.remove('hidden');$('#defiPlay').classList.add('hidden');$('#defiSummary').classList.add('hidden');defiNamesHtml();show('challenge')}
-function defiStart(){const names=Array.from(document.querySelectorAll('[data-defi-name]')).map(x=>x.value.trim());if(!names.length||names.some(x=>!x)){toast('Renseigne le nom de chaque joueur.');return}if(new Set(names.map(x=>x.toLocaleLowerCase('fr'))).size!==names.length){toast('Chaque joueur doit avoir un nom différent.');return}const target=Number($('#defiWinTarget').value)||20;defiSession={target,players:names.map(name=>({name,level:'Moyen',points:0,success:0,attempts:0})),active:0,round:1,challenge:null,finished:false,validated:false,throws:['','',''],activeThrow:0,multiplier:'S'};defiUsed=[];$('#defiSetup').classList.add('hidden');$('#defiPlay').classList.remove('hidden');$('#defiSummary').classList.add('hidden');defiDraw();defiRenderBoard();defiSave();requestAnimationFrame(()=>{const panel=$('#defiPlay .defi-panel');if(panel){const y=panel.getBoundingClientRect().top+window.scrollY+92;window.scrollTo({top:Math.max(0,y),behavior:'instant'})}})}
+function defiOpen(){defiSession=null;defiUsed=[];defiMoodIndex=0;defiMoodLevels=[];$('#defiSetup').classList.remove('hidden');$('#defiMoodSetup').classList.add('hidden');$('#defiPlay').classList.add('hidden');$('#defiSummary').classList.add('hidden');defiNamesHtml();show('challenge')}
+function defiStart(){const names=Array.from(document.querySelectorAll('[data-defi-name]')).map(x=>x.value.trim());if(!names.length||names.some(x=>!x)){toast('Renseigne le nom de chaque joueur.');return}if(new Set(names.map(x=>x.toLocaleLowerCase('fr'))).size!==names.length){toast('Chaque joueur doit avoir un nom différent.');return}defiMoodLevels=names.map(()=>null);defiMoodIndex=0;$('#defiSetup').classList.add('hidden');$('#defiMoodSetup').classList.remove('hidden');defiRenderMoodStep()}
+function defiRenderMoodStep(){const names=Array.from(document.querySelectorAll('[data-defi-name]')).map(x=>x.value.trim());$('#defiMoodTitle').textContent=names[defiMoodIndex]||('Joueur '+(defiMoodIndex+1));$('#defiMoodProgress').textContent='Joueur '+(defiMoodIndex+1)+' sur '+names.length;$('#defiMoodSetup').querySelectorAll('[data-defi-mood]').forEach(b=>b.classList.toggle('selected',b.dataset.defiMood===defiMoodLevels[defiMoodIndex]));}
+function defiFinishMoodSetup(){const names=Array.from(document.querySelectorAll('[data-defi-name]')).map(x=>x.value.trim());const target=Number($('#defiWinTarget').value)||20;defiSession={target,players:names.map((name,i)=>({name,level:defiMoodLevels[i]||'Moyen',points:0,success:0,attempts:0})),active:0,round:1,challenge:null,finished:false,validated:false,throws:['','',''],activeThrow:0,multiplier:'S'};defiUsed=[];$('#defiMoodSetup').classList.add('hidden');$('#defiPlay').classList.remove('hidden');$('#defiSummary').classList.add('hidden');defiDraw();defiRenderBoard();defiSave();requestAnimationFrame(()=>{const panel=$('#defiPlay .defi-panel');if(panel){const y=panel.getBoundingClientRect().top+window.scrollY+92;window.scrollTo({top:Math.max(0,y),behavior:'instant'})}})}
 function defiDraw(){const pool=defiPool(defiSession.players[defiSession.active].level);let next=pool.find(c=>!defiUsed.includes(c.id));if(!next){defiUsed=[];next=pool[Math.floor(Math.random()*pool.length)]}defiUsed.push(next.id);defiSession.challenge=next;defiSession.throws=['','',''];defiSession.activeThrow=0;defiSession.multiplier='S';defiSession.validated=false}
 function defiRenderInputs(){
   const active=defiSession.activeThrow??defiSession.throws.findIndex(v=>!v);
@@ -5038,7 +5055,9 @@ $('#openDefiScoreBtn').addEventListener('click',defiOpen);
 $('#defiHomeBtn').addEventListener('click',()=>show('home'));
 $('#defiPlayerCount').addEventListener('change',defiNamesHtml);
 $('#defiStartBtn').addEventListener('click',defiStart);
-$('#defiLevelSelect').addEventListener('change',e=>{if(!defiSession||defiSession.validated)return;const p=defiSession.players[defiSession.active];if(defiSession.throws.some(Boolean)&&!confirm('Changer de niveau efface les trois fléchettes saisies. Continuer ?')){e.target.value=p.level;return}p.level=e.target.value;defiDraw();defiRenderBoard();defiSave()});
+$('#defiMoodSetup').addEventListener('click',e=>{const b=e.target.closest('[data-defi-mood]');if(!b)return;defiMoodLevels[defiMoodIndex]=b.dataset.defiMood;if(defiMoodIndex<defiMoodLevels.length-1){defiMoodIndex++;defiRenderMoodStep()}else{defiFinishMoodSetup()}});
+$('#defiMoodBack').addEventListener('click',()=>{if(defiMoodIndex>0){defiMoodIndex--;defiRenderMoodStep()}else{$('#defiMoodSetup').classList.add('hidden');$('#defiSetup').classList.remove('hidden')}});
+
  $('#defiDartInputs').addEventListener('click',e=>{
   if(!defiSession||defiSession.validated)return;
   const zone=e.target.closest('[data-defi-zone]');
