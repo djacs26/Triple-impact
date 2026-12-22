@@ -3626,6 +3626,10 @@ body:has(#game.team-mode-layout.x01-layout:not(.hidden)){
 #challenge .defi-dart-slot.is-target{border-color:var(--gold);box-shadow:inset 0 0 0 1px #e8c66c55}
 #challenge .defi-live-check{margin-top:9px;padding:10px;border-radius:10px;background:#1a271e;color:var(--muted);font-size:11px;text-align:center}
 #challenge .defi-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(max-width:650px){
+ #challenge .defi-actions{position:fixed;left:11px;right:11px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:calc(100% - 22px);max-width:628px;margin:0 auto;padding:10px;background:linear-gradient(180deg,#142019f5,#0b120dfc);border:1px solid #405344;border-radius:15px;box-shadow:0 -8px 24px #0009;z-index:120}
+ #challenge #defiPlay>.defi-panel:first-child{padding-bottom:92px}
+}
 #challenge .defi-actions .btn{min-width:0;min-height:46px;white-space:normal;line-height:1.2}
 #challenge .defi-result{margin-top:10px;font-weight:900;text-align:center;font-size:14px}
 #challenge .defi-result.success{color:var(--lime)}
