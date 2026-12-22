@@ -3819,7 +3819,7 @@ document.addEventListener('click', event => {
    <div class="defi-challenge-card"><small id="defiChallengeType">DÉFI SCORE</small><h2 id="defiChallengeTarget">80 POINTS</h2><p id="defiChallengeRule">Réalise exactement 80 points avec tes trois fléchettes.</p><div id="defiChallengeExtra" class="defi-extra"></div></div>
    <div class="defi-entry-head"><b>Saisie des fléchettes</b><span id="defiLiveTotal">Total : 0</span></div>
    <div id="defiDartInputs" class="defi-counter"><div class="defi-counter-slots" id="defiCounterSlots"></div><div class="defi-counter-label">1. CHOISIS LA ZONE</div><div class="defi-zone-picks" id="defiZonePicks"><button type="button" class="selected" data-defi-zone="S">SIMPLE</button><button type="button" data-defi-zone="D">DOUBLE</button><button type="button" data-defi-zone="T">TRIPLE</button></div><div class="defi-counter-label">2. CHOISIS LE NUMÉRO</div><div class="defi-number-pad" id="defiNumberPad"><button type="button" data-defi-number="1">1</button><button type="button" data-defi-number="2">2</button><button type="button" data-defi-number="3">3</button><button type="button" data-defi-number="4">4</button><button type="button" data-defi-number="5">5</button><button type="button" data-defi-number="6">6</button><button type="button" data-defi-number="7">7</button><button type="button" data-defi-number="8">8</button><button type="button" data-defi-number="9">9</button><button type="button" data-defi-number="10">10</button><button type="button" data-defi-number="11">11</button><button type="button" data-defi-number="12">12</button><button type="button" data-defi-number="13">13</button><button type="button" data-defi-number="14">14</button><button type="button" data-defi-number="15">15</button><button type="button" data-defi-number="16">16</button><button type="button" data-defi-number="17">17</button><button type="button" data-defi-number="18">18</button><button type="button" data-defi-number="19">19</button><button type="button" data-defi-number="20">20</button></div><div class="defi-special-pad"><button type="button" data-defi-hit="SB">BULL 25</button><button type="button" data-defi-hit="DB">BULL 50</button><button type="button" data-defi-hit="MISS">RATÉ 0</button></div></div>
-   <div class="defi-actions"><button class="btn primary" id="defiValidateBtn" type="button">VALIDER LE DÉFI</button></div>
+   <div class="defi-actions"></div>
    <div id="defiLiveCheck" class="defi-live-check">Saisis tes trois impacts pour vérifier le défi.</div>
    <div id="defiResult" class="defi-result" aria-live="polite"></div>
   </div>
@@ -5072,6 +5072,7 @@ $('#defiMoodBack').addEventListener('click',()=>{if(defiSession){$('#defiMoodSet
   const next=defiSession.throws.findIndex(v=>!v);
   defiSession.activeThrow=next<0?-1:next;
   defiRenderInputs();defiSave();
+  if(defiSession.throws.every(Boolean)){window.setTimeout(()=>defiValidate(),180)}
  });
 $('#defiValidateBtn').addEventListener('click',defiValidate);
 $('#defiNextBtn').addEventListener('click',defiNext);
