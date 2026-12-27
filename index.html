@@ -3919,6 +3919,174 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   #game.clock-layout .clock-numbers span{min-height:25px!important}
 }
 
+
+/* V83 — Autour de l’horloge : écran complet sans défilement sur mobile */
+@media(max-width:600px) and (orientation:portrait){
+  html:has(#game.clock-layout:not(.hidden)),
+  body:has(#game.clock-layout:not(.hidden)){
+    width:100%!important;height:100dvh!important;min-height:0!important;
+    overflow:hidden!important;
+  }
+  body:has(#game.clock-layout:not(.hidden)) #updateStatus,
+  body:has(#game.clock-layout:not(.hidden)) .top .pill{
+    display:none!important;
+  }
+  .app:has(#game.clock-layout:not(.hidden)){
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+    overflow:hidden!important;box-sizing:border-box!important;
+    padding:3px 8px max(3px,env(safe-area-inset-bottom))!important;
+    gap:3px!important;
+  }
+  .app:has(#game.clock-layout:not(.hidden))>.top{
+    display:flex!important;flex:0 0 34px!important;align-items:center!important;
+    min-height:34px!important;height:34px!important;margin:0!important;padding:0!important;
+    gap:5px!important;overflow:visible!important;
+  }
+  .app:has(#game.clock-layout:not(.hidden))>.top .brand{gap:5px!important;min-width:0!important}
+  .app:has(#game.clock-layout:not(.hidden))>.top .logo{width:30px!important;height:30px!important;flex:0 0 30px!important}
+  .app:has(#game.clock-layout:not(.hidden))>.top .brand h1{font-size:13px!important;letter-spacing:1px!important;line-height:1!important}
+  .app:has(#game.clock-layout:not(.hidden))>.top .brand small{display:none!important}
+  .app:has(#game.clock-layout:not(.hidden))>.top .top-actions{
+    display:flex!important;flex:0 0 auto!important;max-width:none!important;width:auto!important;
+    margin-left:auto!important;gap:4px!important;align-items:center!important;
+  }
+  .app:has(#game.clock-layout:not(.hidden))>.top .update-btn{
+    max-width:none!important;min-height:27px!important;padding:4px 7px!important;
+    font-size:9px!important;white-space:nowrap!important;border-radius:8px!important;
+  }
+  #game.clock-layout:not(.hidden){
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+    max-height:none!important;overflow:hidden!important;gap:4px!important;
+  }
+  #game.clock-layout .gamebar{
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:24px 29px!important;align-items:center!important;
+    flex:0 0 56px!important;min-height:56px!important;height:56px!important;
+    width:100%!important;margin:0!important;padding:0!important;gap:3px 5px!important;
+  }
+  #game.clock-layout .gamebar>div:first-child{grid-column:1!important;grid-row:1!important;min-width:0!important}
+  #game.clock-layout .gamebar h2{font-size:14px!important;line-height:1!important;margin:0!important}
+  #game.clock-layout .gamebar #gameSubtitle{display:none!important}
+  #game.clock-layout .gamebar>.game-options{grid-column:2!important;grid-row:1!important;min-width:0!important}
+  #game.clock-layout .gamebar .game-options>summary{min-height:23px!important;padding:4px 6px!important;font-size:9px!important;white-space:nowrap!important}
+  #game.clock-layout .game-quit-row{
+    grid-column:1 / -1!important;grid-row:2!important;
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;
+    align-items:center!important;gap:5px!important;margin:0!important;padding:0!important;
+    min-height:29px!important;
+  }
+  #game.clock-layout .game-quit-row>#roundLabel{
+    min-width:0!important;height:27px!important;min-height:27px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    padding:3px 6px!important;font-size:10px!important;
+  }
+  #game.clock-layout .game-quit-row>div{display:contents!important}
+  #game.clock-layout .game-quit-row .btn{
+    min-width:0!important;height:27px!important;min-height:27px!important;
+    padding:3px 7px!important;font-size:9px!important;white-space:nowrap!important;
+  }
+  #game.clock-layout .clock-focus{
+    display:grid!important;flex:0 0 auto!important;
+    grid-template-columns:minmax(0,.82fr) minmax(58px,.72fr) minmax(0,1.35fr)!important;
+    grid-template-rows:auto 1fr!important;align-items:center!important;
+    column-gap:5px!important;row-gap:2px!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:132px!important;
+    margin:0!important;padding:6px 7px!important;border-radius:12px!important;
+    overflow:hidden!important;box-sizing:border-box!important;
+  }
+  #game.clock-layout .clock-kicker{grid-column:1!important;grid-row:1!important;font-size:8px!important;line-height:1.1!important;letter-spacing:.5px!important}
+  #game.clock-layout .clock-focus-row{display:contents!important}
+  #game.clock-layout .clock-focus-row>div{grid-column:1!important;grid-row:2!important;min-width:0!important}
+  #game.clock-layout .clock-caption{font-size:7px!important;line-height:1.1!important;letter-spacing:.3px!important}
+  #game.clock-layout .clock-number{font-size:clamp(32px,9vw,42px)!important;line-height:1!important}
+  #game.clock-layout .clock-dartboard{
+    grid-column:2!important;grid-row:1 / span 2!important;
+    display:block!important;position:static!important;width:clamp(54px,17vw,66px)!important;
+    height:auto!important;max-width:66px!important;margin:0 auto!important;transform:none!important;
+  }
+  #game.clock-layout .clock-progress{grid-column:3!important;grid-row:1 / span 2!important;min-width:0!important;margin:0!important}
+  #game.clock-layout .clock-progress-head{font-size:7px!important;line-height:1.1!important;margin-bottom:3px!important}
+  #game.clock-layout .clock-numbers{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
+  #game.clock-layout .clock-numbers span{min-height:17px!important;height:17px!important;padding:0!important;font-size:8px!important;line-height:1!important;border-radius:4px!important}
+  #game.clock-layout .clock-numbers .clock-bull{grid-column:span 5!important}
+  #game.clock-layout .entry-panel{
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;
+    overflow:hidden!important;gap:2px!important;margin:0!important;padding:5px!important;
+    border-radius:12px!important;box-sizing:border-box!important;
+  }
+  #game.clock-layout #clockStartBtn:not(.hidden){
+    display:block!important;flex:0 0 34px!important;width:100%!important;
+    min-height:34px!important;height:34px!important;margin:0 0 2px!important;padding:4px!important;
+    font-size:13px!important;line-height:1!important;border-radius:9px!important;
+  }
+  #game.clock-layout .entry-panel #entryHelp{display:none!important}
+  #game.clock-layout .team-live-strip{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;gap:2px!important;margin:0!important}
+  #game.clock-layout .team-live-remaining{font-size:10px!important;line-height:1.1!important;margin:0!important;padding:1px 2px!important}
+  #game.clock-layout .entry-panel .entry-slots{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:2px 0!important}
+  #game.clock-layout .entry-panel .entry-slot{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    min-width:0!important;min-height:29px!important;height:29px!important;padding:3px 2px!important;
+    font-size:9px!important;line-height:1!important;border-radius:7px!important;
+  }
+  #game.clock-layout .entry-panel .team-visit-total{font-size:9px!important;line-height:1.1!important;margin:1px 0!important}
+  #game.clock-layout .entry-panel #keypad{
+    display:grid!important;flex:0 0 auto!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:repeat(4,29px) 31px 29px 29px!important;
+    grid-auto-flow:row!important;grid-auto-rows:29px!important;
+    align-content:start!important;align-items:stretch!important;gap:3px!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;margin:2px 0!important;
+  }
+  #game.clock-layout .entry-panel #keypad>button[data-target]:not(.bull){
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    position:static!important;width:100%!important;min-width:0!important;
+    min-height:29px!important;height:29px!important;margin:0!important;padding:1px!important;
+    font-size:12px!important;line-height:1!important;border-radius:7px!important;
+  }
+  #game.clock-layout .entry-panel #keypad>#multiplier{
+    display:grid!important;position:static!important;grid-column:1 / -1!important;grid-row:5!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;
+    width:100%!important;height:31px!important;min-height:31px!important;margin:0!important;padding:0!important;
+  }
+  #game.clock-layout .entry-panel #keypad>#multiplier>button{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    min-width:0!important;width:100%!important;height:31px!important;min-height:31px!important;
+    margin:0!important;padding:2px!important;font-size:10px!important;line-height:1!important;
+  }
+  #game.clock-layout .entry-panel #keypad>button.bull,
+  #game.clock-layout .entry-panel #keypad>button.miss{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    position:static!important;grid-column:1 / -1!important;width:100%!important;
+    min-width:0!important;height:29px!important;min-height:29px!important;
+    margin:0!important;padding:2px!important;font-size:10px!important;line-height:1!important;
+  }
+  #game.clock-layout .entry-panel #keypad>button.bull{grid-row:6!important}
+  #game.clock-layout .entry-panel #keypad>button.miss{grid-row:7!important}
+  #game.clock-layout .entry-panel .actions{
+    display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;
+    gap:4px!important;margin:2px 0 0!important;padding:0!important;
+  }
+  #game.clock-layout .entry-panel .actions .btn{
+    flex:1 1 0!important;min-width:0!important;height:30px!important;min-height:30px!important;
+    padding:3px 2px!important;font-size:9px!important;line-height:1!important;
+  }
+  #game.clock-layout .clock-ranking{
+    display:grid!important;flex:0 0 auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:3px!important;width:100%!important;max-height:66px!important;overflow:hidden!important;
+    margin:0!important;padding:4px!important;border-radius:9px!important;
+  }
+  #game.clock-layout .clock-ranking-title{grid-column:1 / -1!important;font-size:7px!important;line-height:1!important;letter-spacing:.4px!important}
+  #game.clock-layout .clock-player{min-width:0!important;min-height:24px!important;height:24px!important;gap:3px!important;padding:2px 4px!important;border-radius:6px!important}
+  #game.clock-layout .clock-rank{width:16px!important;height:16px!important;flex:0 0 16px!important;font-size:9px!important}
+  #game.clock-layout .clock-player-info{min-width:0!important;gap:0!important}
+  #game.clock-layout .clock-player-info b{font-size:8px!important;line-height:1!important}
+  #game.clock-layout .clock-player-info small{font-size:6px!important;line-height:1!important}
+  #game.clock-layout .clock-time{font-size:10px!important}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
