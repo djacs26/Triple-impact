@@ -4972,6 +4972,7 @@ async function openEndMusicLibrary(){
    '</section>';
   }).join('');
   info('Musiques de manche et de victoire','<p class="rules">Retrouve ici uniquement les morceaux affectés à la fin d’une manche ou à la victoire. Appuie sur « Écouter » pour les préécouter.</p>'+sections);
+  const backButton=$('#infoBack');if(backButton)backButton.textContent='← Retour au match';
   window.scrollTo({top:0,left:0,behavior:'instant'});
  }catch(error){notice('Impossible de charger les musiques de manche et de victoire : '+(error.message||'erreur de stockage'),'gold')}
 }
