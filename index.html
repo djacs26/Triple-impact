@@ -4289,6 +4289,45 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   font-size:9px!important;line-height:1.1!important;
  }
 }
+
+/* Dernier ajustement portrait : le curseur du mini-lecteur reste entièrement visible */
+@media(max-width:600px) and (orientation:portrait){
+ #game:not(.hidden)>.gamebar{
+  grid-template-rows:54px!important;
+  height:54px!important;min-height:54px!important;max-height:54px!important;
+  flex:0 0 54px!important;margin-bottom:5px!important;
+ }
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer,
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-inner{
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  overflow:visible!important;
+ }
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-inner{
+  padding:4px 5px!important;align-items:center!important;
+ }
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-info{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  gap:3px!important;min-width:0!important;
+ }
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-info strong{
+  display:block!important;line-height:11px!important;max-height:11px!important;
+ }
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-progress{
+  display:flex!important;align-items:center!important;height:10px!important;
+  min-height:10px!important;max-height:10px!important;margin:0!important;overflow:visible!important;
+ }
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-progress input{
+  display:block!important;height:8px!important;min-height:8px!important;max-height:8px!important;
+  padding:0!important;margin:0!important;box-sizing:border-box!important;
+ }
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-controls .btn{
+  flex:0 0 22px!important;width:22px!important;min-width:22px!important;
+  height:25px!important;min-height:25px!important;max-height:25px!important;
+ }
+ #game:not(.hidden)>.gamebar>#gameOptions>summary{
+  height:40px!important;min-height:40px!important;
+ }
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
