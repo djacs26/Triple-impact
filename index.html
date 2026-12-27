@@ -4048,11 +4048,11 @@ function findX01CheckoutRoutes(score,dartsLeft){
   const found=[];
   function walk(left,depth,path){
    if(depth===1){for(const last of finals)if(last.pts===left)found.push([...path,last]);return}
-   for(const dart of x01CheckoutOptions){if(dart.pts>=left)continue;walk(left-dart.pts,depth-1,[...path,dart]);}
+   for(const dart of x01CheckoutOptions){if(dart.m===2||dart.pts>=left)continue;walk(left-dart.pts,depth-1,[...path,dart]);}
   }
   walk(score,length,[]);
   if(found.length){
-   found.sort((a,b)=>{const fr=rankFinal(a[a.length-1])-rankFinal(b[b.length-1]);if(fr)return fr;const pref=d=>d.m===3?(d.n===20?0:d.n===19?1:2):d.m===1?(d.n===20?4:5):3;for(let i=0;i<Math.min(a.length,b.length);i++){const diff=pref(a[i])-pref(b[i]);if(diff)return diff;}return a.length-b.length;});
+   found.sort((a,b)=>{const fr=rankFinal(a[a.length-1])-rankFinal(b[b.length-1]);if(fr)return fr;const pref=d=>score<=60?(d.m===1?0:d.m===3?1:2):(d.m===3?(d.n===20?0:d.n===19?1:2):d.m===1?4:5);for(let i=0;i<Math.min(a.length,b.length);i++){const diff=pref(a[i])-pref(b[i]);if(diff)return diff;}return a.length-b.length;});
    return found.slice(0,2);
   }
  }
@@ -4065,7 +4065,7 @@ function findX01SetupRoute(points,dartsLeft){
   function walk(left,depth,path){
    if(answer)return;
    if(depth===0){if(left===0)answer=path;return}
-   for(const dart of x01CheckoutOptions){if(dart.pts>left)continue;walk(left-dart.pts,depth-1,[...path,dart]);if(answer)return;}
+   for(const dart of x01CheckoutOptions){if(dart.m===2||dart.pts>left)continue;walk(left-dart.pts,depth-1,[...path,dart]);if(answer)return;}
   }
   walk(points,length,[]);
   if(answer)return answer;
