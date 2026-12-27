@@ -4572,6 +4572,35 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   border:2px solid var(--lime)!important;box-shadow:0 0 0 3px #c8ff4316!important;
  }
 }
+
+/* X01 — photo de profil dans l'espace libre à droite de la même carte */
+@media(max-width:700px) and (orientation:portrait){
+ #game.x01-layout:not(.team-mode-layout) #gameBoard:not(:has(.cricket-wrap))>.scorecard{
+  position:relative!important;
+  padding-right:88px!important;
+ }
+ #game.x01-layout:not(.team-mode-layout) #gameBoard:not(:has(.cricket-wrap))>.scorecard .name{
+  justify-content:flex-start!important;
+  text-align:left!important;
+  padding-right:0!important;
+ }
+ #game.x01-layout:not(.team-mode-layout) #gameBoard:not(:has(.cricket-wrap))>.scorecard .game-player-photo{
+  position:absolute!important;
+  right:14px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:block!important;
+  width:64px!important;
+  height:64px!important;
+  min-width:64px!important;
+  flex:0 0 64px!important;
+  margin:0!important;
+  border-radius:50%!important;
+  object-fit:cover!important;
+  z-index:2!important;
+ }
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
