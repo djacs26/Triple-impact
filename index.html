@@ -4225,6 +4225,51 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
  #game:not(.hidden)>.game-quit-row #replayMatchBtn{grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;margin:0!important;padding:4px!important;font-size:10px!important;white-space:nowrap!important}
  #game:not(.hidden)>.game-quit-row>#quitGame{grid-column:3!important;grid-row:1!important;width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;margin:0!important;padding:4px!important;font-size:10px!important;white-space:nowrap!important}
 }
+
+/* V-next — empêcher physiquement le mini-lecteur de déborder sur la ligne Manche */
+@media(max-width:600px) and (orientation:portrait){
+ #game:not(.hidden)>.gamebar{
+  display:grid!important;
+  grid-template-columns:42px minmax(0,1fr) max-content!important;
+  grid-template-rows:48px!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  flex:0 0 48px!important;
+  overflow:hidden!important;
+  position:relative!important;z-index:2!important;
+  margin:0 0 5px!important;padding:0!important;
+ }
+ #game:not(.hidden)>.gamebar>.gamebar-title{grid-column:1!important;grid-row:1!important}
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer{grid-column:2!important;grid-row:1!important}
+ #game:not(.hidden)>.gamebar>#gameOptions{grid-column:3!important;grid-row:1!important}
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer,
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-inner{
+  display:block!important;width:100%!important;height:40px!important;
+  min-height:40px!important;max-height:40px!important;
+  box-sizing:border-box!important;overflow:hidden!important;margin:0!important;
+ }
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-inner{
+  display:flex!important;align-items:center!important;padding:3px 4px!important;gap:3px!important;
+ }
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-info{min-width:0!important;overflow:hidden!important}
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-info strong{font-size:9px!important;line-height:11px!important}
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-progress{margin:0!important;height:12px!important}
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-progress input{height:9px!important;min-height:9px!important;max-height:9px!important}
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-progress small{font-size:7px!important}
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-controls{gap:2px!important}
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-controls .btn{width:21px!important;min-width:21px!important;height:24px!important;min-height:24px!important;max-height:24px!important;padding:1px!important}
+ #game:not(.hidden)>.gamebar>#gameOptions>summary{height:38px!important;min-height:38px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important}
+ #game:not(.hidden)>.game-quit-row{
+  position:relative!important;z-index:1!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr)!important;
+  grid-template-rows:36px!important;align-items:stretch!important;
+  flex:0 0 36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;
+  overflow:hidden!important;gap:6px!important;margin:0 0 5px!important;padding:0!important;
+ }
+ #game:not(.hidden)>.game-quit-row>#roundLabel{grid-column:1!important;grid-row:1!important;height:36px!important;min-height:36px!important;max-height:36px!important}
+ #game:not(.hidden)>.game-quit-row>div{display:contents!important}
+ #game:not(.hidden)>.game-quit-row #replayMatchBtn{grid-column:2!important;grid-row:1!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:3px!important;font-size:10px!important}
+ #game:not(.hidden)>.game-quit-row>#quitGame{grid-column:3!important;grid-row:1!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:3px!important;font-size:10px!important;white-space:nowrap!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
