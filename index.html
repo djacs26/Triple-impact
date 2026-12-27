@@ -4572,6 +4572,44 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   border:2px solid var(--lime)!important;box-shadow:0 0 0 3px #c8ff4316!important;
  }
 }
+
+/* X01 : cartes joueurs à largeur constante, navigation horizontale */
+#game.x01-layout #gameBoard.scoregrid:not(.team-match-grid){
+ display:flex;
+ flex-wrap:nowrap;
+ align-items:stretch;
+ gap:8px;
+ width:100%;
+ max-width:100%;
+ overflow-x:auto;
+ overflow-y:hidden;
+ overscroll-behavior-x:contain;
+ -webkit-overflow-scrolling:touch;
+ scroll-snap-type:x mandatory;
+ scrollbar-width:none;
+ padding:3px 2px 8px;
+}
+#game.x01-layout #gameBoard.scoregrid:not(.team-match-grid)::-webkit-scrollbar{display:none}
+#game.x01-layout #gameBoard.scoregrid:not(.team-match-grid)>.scorecard{
+ flex:0 0 160px;
+ width:160px;
+ min-width:160px;
+ min-height:104px;
+ padding:11px 12px;
+ scroll-snap-align:start;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+#game.x01-layout #gameBoard.scoregrid:not(.team-match-grid)>.scorecard .name{
+ font-size:13px;
+ min-height:20px;
+}
+#game.x01-layout #gameBoard.scoregrid:not(.team-match-grid)>.scorecard .score{
+ font-size:clamp(28px,8vw,34px);
+ line-height:1.05;
+}
+#game.x01-layout #gameBoard.scoregrid:not(.team-match-grid)>.scorecard .meta{font-size:10px}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
@@ -5001,6 +5039,10 @@ $('#missKey').disabled=state.done;$('#eraseDart').disabled=state.done;
 $$('.dart-selects select').forEach(s=>s.disabled=state.done);
 $('#bustBtn').classList.toggle('hidden',mode!=='x01');
 if(mode==='x01')updateTotal();
+if(mode==='x01'&&!teamMode){
+ const board=$('#gameBoard'),activeCard=board?.children?.[state.idx];
+ if(board&&activeCard)requestAnimationFrame(()=>board.scrollTo({left:activeCard.offsetLeft-board.offsetLeft,behavior:'smooth'}));
+}
 renderGamePlayerPhotos();
 }let gamePhotoRenderToken=0,gamePlayerPhotoCache=new Map();
 async function getCachedGamePlayerPhotoUrl(name){
