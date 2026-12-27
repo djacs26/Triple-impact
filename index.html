@@ -4811,6 +4811,54 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   font-size:12px!important;line-height:1.2!important;white-space:normal!important;
  }
 }
+
+/* V432 — réparation SOLO X01 : revenir à la carte compacte d'origine */
+@media screen and (max-width:700px) and (orientation:portrait){
+ #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid:has(>.scorecard:only-child){
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:210px!important;
+  align-content:start!important;align-items:stretch!important;
+  flex:0 0 210px!important;
+  width:100%!important;height:210px!important;min-height:210px!important;
+  max-height:210px!important;
+  overflow:hidden!important;
+  gap:8px!important;margin:8px 0!important;padding:0!important;
+  scroll-snap-type:none!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid:has(>.scorecard:only-child)>.scorecard{
+  display:flex!important;
+  box-sizing:border-box!important;
+  grid-column:1!important;grid-row:1!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:210px!important;min-height:210px!important;max-height:210px!important;
+  flex:none!important;
+  padding:13px!important;gap:4px!important;
+  flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid:has(>.scorecard:only-child)>.scorecard .name{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  font-size:15px!important;line-height:1.2!important;white-space:normal!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid:has(>.scorecard:only-child)>.scorecard .game-player-photo{
+  display:block!important;width:36px!important;height:36px!important;flex:0 0 36px!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid:has(>.scorecard:only-child)>.scorecard .score{
+  font-size:42px!important;line-height:1.05!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid:has(>.scorecard:only-child)>.scorecard .meta{
+  font-size:12px!important;line-height:1.2!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid:has(>.scorecard:only-child)>.scorecard [data-remaining-preview],
+ #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid:has(>.scorecard:only-child)>.scorecard.active>div:last-child{
+  font-size:12px!important;line-height:1.2!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout):has(#gameBoard .scorecard:only-child)>.entry-panel{
+  flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  margin:0!important;gap:4px!important;padding:7px!important;
+ }
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
