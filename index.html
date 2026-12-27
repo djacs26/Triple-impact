@@ -4135,6 +4135,8 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
 /* V90 — Défi raté disponible dès que l'objectif devient mathématiquement impossible */
 #challenge .defi-actions #defiMarkFail:not(:disabled){opacity:1;filter:none;box-shadow:0 0 0 1px #ff858566}
 /* V91 — Autoriser la validation DÉFI RATÉ dès que l'objectif est impossible */
+/* V92 — Le bouton Défi raté reste toujours disponible avant validation */
+#challenge .defi-actions #defiMarkFail:disabled{opacity:.42}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
@@ -5561,7 +5563,7 @@ function defiRenderInputs(){
   const slotHtml=defiSession.throws.map((v,i)=>{const h=DEFI_HIT_MAP[v];const short=h?h.l.replace('SIMPLE ','S').replace('DOUBLE ','D').replace('TRIPLE ','T').replace('BULL 25','25').replace('DOUBLE BULL 50','50').replace('RATÉ 0','RATÉ'):'—';return '<button type="button" class="defi-counter-slot '+(i===active?'active':'')+'" data-defi-slot="'+i+'"><small>FLÉCHETTE '+(i+1)+'</small><b>'+short+'</b><em>'+(h?h.p+' point(s)':'Appuie pour choisir')+'</em></button>'}).join('');
   $('#defiCounterSlots').innerHTML=slotHtml;
   $('#defiZonePicks').querySelectorAll('[data-defi-zone]').forEach(b=>b.classList.toggle('selected',b.dataset.defiZone===defiSession.multiplier));
-  $('#defiDartInputs').querySelectorAll('[data-defi-number],[data-defi-hit]').forEach(b=>b.disabled=defiSession.validated||active<0);const defiAllThrows=defiSession.throws.every(Boolean),defiImpossible=defiCanNoLongerSucceed();$('#defiMarkFail').disabled=defiSession.validated||(!defiAllThrows&&!defiImpossible);$('#defiMarkSuccess').disabled=defiSession.validated||!defiAllThrows;
+  $('#defiDartInputs').querySelectorAll('[data-defi-number],[data-defi-hit]').forEach(b=>b.disabled=defiSession.validated||active<0);const defiAllThrows=defiSession.throws.every(Boolean),defiImpossible=defiCanNoLongerSucceed();$('#defiMarkFail').disabled=defiSession.validated;$('#defiMarkSuccess').disabled=defiSession.validated||!defiAllThrows;
   $('#defiCounterSlots').querySelectorAll('[data-defi-slot]').forEach(b=>b.addEventListener('click',()=>{if(defiSession.validated)return;defiSession.activeThrow=Number(b.dataset.defiSlot);defiRenderInputs()}));
   defiUpdateLive();
 }
