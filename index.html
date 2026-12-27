@@ -4087,6 +4087,42 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   #game.clock-layout .clock-time{font-size:10px!important}
 }
 
+
+/* V84 — Autour de l’horloge : libérer la hauteur utile et afficher toutes les commandes */
+@media(max-width:600px) and (orientation:portrait){
+  /* Dans une partie, les commandes globales sont remplacées par celles du jeu. */
+  .app:has(#game.clock-layout:not(.hidden))>.top .top-actions{display:none!important}
+  .app:has(#game.clock-layout:not(.hidden))>.top{
+    flex:0 0 32px!important;height:32px!important;min-height:32px!important;
+    margin:0!important;padding:0!important;border:0!important;
+  }
+  .app:has(#game.clock-layout:not(.hidden))>.top .logo{width:29px!important;height:29px!important;flex-basis:29px!important}
+  .app:has(#game.clock-layout:not(.hidden))>.top .brand h1{font-size:13px!important}
+  /* L'historique et le slogan ne sont pas nécessaires pendant la saisie. */
+  .app:has(#game.clock-layout:not(.hidden)) #game>.panel:has(#history){display:none!important}
+  .app:has(#game.clock-layout:not(.hidden))>.footer{display:none!important}
+  .app:has(#game.clock-layout:not(.hidden))>#updateStatus{display:none!important}
+  /* Répartir l'espace récupéré sur la zone de saisie : aucun bouton masqué. */
+  #game.clock-layout .entry-panel{
+    flex:1 1 0!important;min-height:0!important;height:auto!important;
+    overflow:visible!important;
+  }
+  #game.clock-layout .entry-panel #keypad{
+    flex:1 1 auto!important;
+    grid-template-rows:repeat(4,minmax(29px,1fr)) minmax(31px,1fr) minmax(29px,1fr) minmax(29px,1fr)!important;
+  }
+  #game.clock-layout .entry-panel #keypad>button[data-target]:not(.bull),
+  #game.clock-layout .entry-panel #keypad>button.bull,
+  #game.clock-layout .entry-panel #keypad>button.miss{
+    height:100%!important;min-height:0!important;
+  }
+  #game.clock-layout .entry-panel #keypad>#multiplier,
+  #game.clock-layout .entry-panel #keypad>#multiplier>button{
+    height:100%!important;min-height:0!important;
+  }
+  #game.clock-layout .entry-panel .actions{margin-top:auto!important;padding-top:3px!important}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
