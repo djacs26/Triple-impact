@@ -4439,6 +4439,36 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   margin-top:0!important;
  }
 }
+
+/* V433 — dégager le mini-lecteur en haut et supprimer le vide dans la saisie */
+@media screen and (max-width:700px) and (orientation:portrait){
+ #game.x01-layout:not(.hidden)>.gamebar{
+  grid-template-rows:60px!important;
+  height:60px!important;min-height:60px!important;max-height:60px!important;
+  flex:0 0 60px!important;
+  margin:0 0 5px!important;
+  overflow:visible!important;
+  position:relative!important;z-index:3!important;
+ }
+ #game.x01-layout:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer,
+ #game.x01-layout:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer .match-mini-inner{
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  box-sizing:border-box!important;overflow:visible!important;
+ }
+ #game.x01-layout:not(.hidden)>.game-quit-row{
+  position:relative!important;z-index:2!important;
+  margin:0 0 5px!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel{
+  justify-content:flex-start!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>.team-live-strip{
+  margin-top:0!important;margin-bottom:0!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>#keypad{
+  margin-top:0!important;
+ }
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
