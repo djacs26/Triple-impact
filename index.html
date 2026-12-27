@@ -4190,6 +4190,41 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
  #game .match-mini-controls .btn{min-width:21px!important;min-height:25px!important;padding:3px!important;font-size:10px!important}
  #game .match-mini-controls #playlistToggle{min-width:25px!important}
 }
+
+/* V-next — aligner proprement les deux lignes d'en-tête en portrait */
+@media(max-width:600px) and (orientation:portrait){
+ #game:not(.hidden)>.gamebar{
+  grid-template-columns:42px minmax(0,1fr) max-content!important;
+  grid-template-rows:46px!important;
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  flex:0 0 46px!important;
+  align-items:center!important;overflow:visible!important;
+  margin:0 0 5px!important;column-gap:7px!important;
+ }
+ #game:not(.hidden)>.gamebar>.gamebar-title,
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer,
+ #game:not(.hidden)>.gamebar>#gameOptions{min-height:0!important;align-self:center!important}
+ #game:not(.hidden)>.gamebar>.gamebar-title{grid-column:1!important;grid-row:1!important}
+ #game:not(.hidden)>.gamebar>#matchPlaylistMiniPlayer{grid-column:2!important;grid-row:1!important}
+ #game:not(.hidden)>.gamebar>#gameOptions{grid-column:3!important;grid-row:1!important}
+ #game .match-mini-inner{min-height:0!important;height:38px!important;box-sizing:border-box!important;padding:3px 5px!important;gap:4px!important}
+ #game .match-mini-info{min-width:0!important}
+ #game .match-mini-info strong{font-size:9px!important;line-height:1!important}
+ #game .match-mini-progress{margin-top:1px!important;gap:3px!important}
+ #game .match-mini-progress input{height:10px!important;min-height:10px!important;max-height:10px!important;padding:0!important;line-height:10px!important}
+ #game .match-mini-progress small{font-size:7px!important;line-height:1!important}
+ #game .match-mini-controls .btn{min-width:20px!important;width:23px!important;height:24px!important;min-height:24px!important;max-height:24px!important;padding:2px!important}
+ #game .match-mini-controls #playlistToggle{min-width:24px!important;width:24px!important}
+ #game:not(.hidden)>.game-quit-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr)!important;
+  gap:6px!important;align-items:stretch!important;width:100%!important;
+  margin:0 0 5px!important;padding:0!important;min-height:34px!important;
+ }
+ #game:not(.hidden)>.game-quit-row>#roundLabel{grid-column:1!important;grid-row:1!important;width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;margin:0!important}
+ #game:not(.hidden)>.game-quit-row>div{display:contents!important}
+ #game:not(.hidden)>.game-quit-row #replayMatchBtn{grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;margin:0!important;padding:4px!important;font-size:10px!important;white-space:nowrap!important}
+ #game:not(.hidden)>.game-quit-row>#quitGame{grid-column:3!important;grid-row:1!important;width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;margin:0!important;padding:4px!important;font-size:10px!important;white-space:nowrap!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
