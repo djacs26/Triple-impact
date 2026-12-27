@@ -4270,6 +4270,25 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
  #game:not(.hidden)>.game-quit-row #replayMatchBtn{grid-column:2!important;grid-row:1!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:3px!important;font-size:10px!important}
  #game:not(.hidden)>.game-quit-row>#quitGame{grid-column:3!important;grid-row:1!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:3px!important;font-size:10px!important;white-space:nowrap!important}
 }
+
+/* Ajustement léger demandé : réduire les cartes de score, sans toucher à la saisie */
+@media(max-width:600px) and (orientation:portrait){
+ #game.x01-layout:not(.team-mode-layout) #gameBoard .scorecard{
+  padding:6px 8px!important;
+  min-height:0!important;
+ }
+ #game.x01-layout:not(.team-mode-layout) #gameBoard .scorecard .score{
+  font-size:clamp(25px,7vw,36px)!important;
+  line-height:1!important;
+  letter-spacing:-1px!important;
+ }
+ #game.x01-layout:not(.team-mode-layout) #gameBoard .scorecard .name{
+  font-size:11px!important;line-height:1.1!important;
+ }
+ #game.x01-layout:not(.team-mode-layout) #gameBoard .scorecard .meta{
+  font-size:9px!important;line-height:1.1!important;
+ }
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
