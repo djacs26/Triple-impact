@@ -4469,6 +4469,67 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   margin-top:0!important;
  }
 }
+
+/* V434 — X01 portrait : utiliser toute la hauteur disponible jusqu'en bas */
+@media screen and (max-width:700px) and (orientation:portrait){
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  flex:1 1 0!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:hidden!important;
+  gap:7px!important;
+  padding:7px!important;
+  box-sizing:border-box!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>.team-live-strip{
+  flex:0 0 auto!important;
+  margin:0!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>#keypad{
+  display:grid!important;
+  flex:1 1 0!important;
+  align-self:stretch!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:repeat(6,minmax(44px,1fr))!important;
+  grid-auto-rows:minmax(0,1fr)!important;
+  align-content:stretch!important;
+  align-items:stretch!important;
+  gap:6px!important;
+  margin:0!important;
+  padding:0!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>#keypad>button{
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  padding:4px 2px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>#keypad>#multiplier{
+  grid-column:1/-1!important;grid-row:5!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;gap:6px!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>#keypad>#multiplier button{
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>#keypad>.bull,
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>#keypad>.miss{
+  grid-row:6!important;height:100%!important;min-height:0!important;max-height:none!important;
+ }
+ #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>.actions{
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:0!important;
+ }
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
