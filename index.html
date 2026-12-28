@@ -4437,23 +4437,24 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
  }
 }
 
-/* V444 — Photo de profil bien visible dans les cartes X01, sans changer leur gabarit */
+/* V444 — Photo carrée plus grande dans les cartes X01, sans changer leur gabarit */
 @media screen and (max-width:700px) and (orientation:portrait){
  #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard>.scorecard{
   position:relative!important;
-  padding-right:clamp(62px,19vw,82px)!important;
+  padding-right:clamp(88px,24vw,104px)!important;
  }
  #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard>.scorecard .name{
   display:flex!important;justify-content:flex-start!important;align-items:center!important;
   min-width:0!important;padding-right:0!important;
  }
- #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard>.scorecard .game-player-photo{
-  position:absolute!important;right:9px!important;top:50%!important;transform:translateY(-50%)!important;
-  display:block!important;width:clamp(48px,15vw,62px)!important;
-  height:clamp(48px,15vw,62px)!important;min-width:clamp(48px,15vw,62px)!important;
-  flex:0 0 clamp(48px,15vw,62px)!important;margin:0!important;
-  border:2px solid var(--lime)!important;border-radius:50%!important;
-  object-fit:cover!important;box-shadow:0 0 0 4px rgba(198,241,122,.13),0 0 14px rgba(198,241,122,.32)!important;
+ #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard>.scorecard .game-player-photo:not([hidden]){
+  position:absolute!important;right:8px!important;top:50%!important;left:auto!important;transform:translateY(-50%)!important;
+  display:block!important;width:clamp(76px,21vw,88px)!important;
+  height:clamp(76px,21vw,88px)!important;min-width:clamp(76px,21vw,88px)!important;
+  max-width:clamp(76px,21vw,88px)!important;min-height:clamp(76px,21vw,88px)!important;
+  max-height:clamp(76px,21vw,88px)!important;flex:0 0 clamp(76px,21vw,88px)!important;margin:0!important;
+  border:3px solid var(--lime)!important;border-radius:10px!important;
+  object-fit:cover!important;object-position:center!important;box-shadow:0 0 0 4px rgba(198,241,122,.13),0 0 16px rgba(198,241,122,.42)!important;
  }
 }
 </style>
@@ -6082,21 +6083,5 @@ window.addEventListener('unhandledrejection',function(event){
 })();
 </script>
 
-<style id="triple-impact-player-card-refinement-v3">
-/* Toutes les photos de joueurs sont carrées; les cartes X01 gardent leur géométrie. */
-#gameBoard .game-player-photo:not([hidden]),
-#game .team-match-member .game-player-photo:not([hidden]){
- border-radius:10px!important;object-fit:cover!important;object-position:center!important;
-}
-@media screen and (max-width:700px) and (orientation:portrait){
- #game.x01-layout #gameBoard > .scorecard{position:relative!important;padding-right:88px!important}
- #game.x01-layout #gameBoard > .scorecard .game-player-photo:not([hidden]){
-  display:block!important;position:absolute!important;right:8px!important;top:50%!important;left:auto!important;transform:translateY(-50%)!important;
-  width:70px!important;height:70px!important;min-width:70px!important;max-width:70px!important;min-height:70px!important;max-height:70px!important;
-  flex:0 0 70px!important;margin:0!important;padding:0!important;border:3px solid var(--lime)!important;border-radius:10px!important;
-  object-fit:cover!important;object-position:center!important;box-shadow:0 0 0 3px #baff1622,0 0 15px #baff1677!important;
- }
- #game.x01-layout #gameBoard > .scorecard:not(.active) .game-player-photo:not([hidden]){border-color:var(--line)!important;box-shadow:none!important}
-}
-</style>
+
 </body></html>
