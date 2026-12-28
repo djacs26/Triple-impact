@@ -4532,6 +4532,51 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
 }
 
 /* V441 — Les dimensions des cartes X01 sont pilotées après rendu pour éviter les conflits CSS. */
+
+/* V442 — X01 portrait : la zone de saisie occupe tout l'espace jusqu'au bas */
+@media screen and (max-width:700px) and (orientation:portrait){
+ html body #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto auto!important;
+  align-content:stretch!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+  min-height:0!important;
+  height:auto!important;
+  flex:1 1 0!important;
+  gap:7px!important;
+  padding:7px!important;
+  overflow:hidden!important;
+ }
+ html body #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>.team-live-strip{
+  grid-column:1!important;grid-row:1!important;
+  min-height:0!important;margin:0!important;
+ }
+ html body #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>#keypad{
+  grid-column:1!important;grid-row:2!important;
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:repeat(6,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(0,1fr)!important;
+  width:100%!important;height:100%!important;
+  min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;
+  gap:6px!important;align-content:stretch!important;align-items:stretch!important;
+ }
+ html body #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>#keypad>button,
+ html body #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>#keypad>#multiplier button{
+  min-height:0!important;height:100%!important;max-height:none!important;
+ }
+ html body #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>.actions{
+  grid-column:1!important;grid-row:3!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  margin:0!important;gap:6px!important;flex:none!important;
+ }
+ html body #game.x01-layout:not(.hidden):not(.team-mode-layout)>.entry-panel>.turn-status{
+  grid-column:1!important;grid-row:4!important;margin:0!important;
+ }
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
