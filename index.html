@@ -4457,19 +4457,7 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
  }
 }
 </style>
-<style id="triple-impact-player-card-refinement">
-/* Cartes X01 : photo carrée plus visible, sans changer la géométrie des cartes. */
-@media screen and (max-width: 650px) and (orientation: portrait){
- #game.x01-layout:not(.team-mode-layout) #gameBoard .scorecard{position:relative!important;padding-right:clamp(76px,21vw,94px)!important}
- #game.x01-layout:not(.team-mode-layout) #gameBoard .scorecard .game-player-photo{
-  display:block!important;position:absolute!important;right:9px!important;top:50%!important;transform:translateY(-50%)!important;
-  width:clamp(62px,17vw,78px)!important;height:clamp(62px,17vw,78px)!important;flex:0 0 auto!important;
-  margin:0!important;border:3px solid var(--lime)!important;border-radius:14px!important;object-fit:cover!important;
-  box-shadow:0 0 0 3px #baff1622,0 0 13px #baff1666!important;
- }
- #game.x01-layout:not(.team-mode-layout) #gameBoard .scorecard:not(.active) .game-player-photo{border-color:var(--line)!important;box-shadow:none!important}
-}
-</style>
+
 </head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><div class="brand-title-line"><h1>TRIPLE IMPACT</h1><span id="appVersionTag" class="app-version-tag">V28.12.2026 · BUILD 07</span></div><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
@@ -6093,4 +6081,20 @@ window.addEventListener('unhandledrejection',function(event){
  addEventListener('resize',()=>requestAnimationFrame(apply));
 })();
 </script>
+
+<style id="triple-impact-player-card-refinement-v2">
+/* X01 portrait: preserve card geometry; show only loaded player photos as rounded squares. */
+@media screen and (max-width: 700px) and (orientation: portrait){
+ #game.x01-layout:not(.team-mode-layout) #gameBoard > .scorecard{position:relative!important;padding-right:76px!important}
+ #game.x01-layout:not(.team-mode-layout) #gameBoard > .scorecard .game-player-photo:not([hidden]){
+  display:block!important;position:absolute!important;right:9px!important;top:50%!important;left:auto!important;transform:translateY(-50%)!important;
+  width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;min-height:58px!important;max-height:58px!important;
+  flex:0 0 58px!important;margin:0!important;padding:0!important;border:3px solid var(--lime)!important;border-radius:12px!important;
+  object-fit:cover!important;object-position:center!important;box-shadow:0 0 0 3px #baff1622,0 0 13px #baff1666!important;
+ }
+ #game.x01-layout:not(.team-mode-layout) #gameBoard > .scorecard:not(.active) .game-player-photo:not([hidden]){
+  border-color:var(--line)!important;box-shadow:none!important;
+ }
+}
+</style>
 </body></html>
