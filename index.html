@@ -4437,10 +4437,10 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
  }
 }
 </style></head><body><div class="app">
-<header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><div class="brand-title-line"><h1>TRIPLE IMPACT</h1><span id="appVersionTag" class="app-version-tag">V28.12.2026 · BUILD 04</span></div><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
+<header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><div class="brand-title-line"><h1>TRIPLE IMPACT</h1><span id="appVersionTag" class="app-version-tag">V28.12.2026 · BUILD 05</span></div><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
 <script>
-window.TRIPLE_IMPACT_BUILD = '28.12.2026 · BUILD 04';
+window.TRIPLE_IMPACT_BUILD = '28.12.2026 · BUILD 05';
 (function(){
   const tag=document.getElementById('appVersionTag');
   if(tag)tag.textContent='V'+window.TRIPLE_IMPACT_BUILD;
@@ -6027,25 +6027,27 @@ window.addEventListener('unhandledrejection',function(event){
   if(!game||!board)return;
   const on=game.classList.contains('x01-layout')&&!game.classList.contains('hidden')&&!game.classList.contains('team-mode-layout')&&!board.querySelector('.cricket-wrap')&&matchMedia('(max-width:700px) and (orientation:portrait)').matches;
   if(!on)return;
-  let cards=Array.from(board.children).filter(el=>el.classList.contains('scorecard'));
+  const cards=Array.from(board.children).filter(el=>el.classList.contains('scorecard'));
   if(!cards.length)return;
-  // À partir de 3 joueurs, le joueur actif devient toujours la carte de gauche.
-  // Les suivants restent à sa droite dans l'ordre normal de jeu.
-  if(cards.length>=3){
-   const activeCard=cards.find(card=>card.classList.contains('active'));
-   const activeIndex=activeCard?cards.indexOf(activeCard):-1;
-   if(activeIndex>0){
-    const ordered=cards.slice(activeIndex).concat(cards.slice(0,activeIndex));
-    ordered.forEach(card=>board.appendChild(card));
-    board.scrollLeft=0;
-    cards=ordered;
-   }
-  }
   const important=(el,styles)=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,'important'));
   important(board,{display:'flex',flex:'0 0 auto','flex-direction':'row','flex-wrap':'nowrap','justify-content':'flex-start','align-items':'stretch',gap:'8px',width:'100%',height:'105px','min-height':'105px','max-height':'105px','overflow-x':cards.length>1?'auto':'hidden','overflow-y':'hidden',margin:'8px 0',padding:'0 0 2px','scroll-snap-type':'x mandatory','-webkit-overflow-scrolling':'touch','scrollbar-width':'none'});
   cards.forEach(card=>important(card,{display:'flex',flex:'0 0 '+(cards.length===1?'100%':'calc((100% - 8px)/2)'),width:cards.length===1?'100%':'calc((100% - 8px)/2)','min-width':cards.length===1?'100%':'calc((100% - 8px)/2)','max-width':cards.length===1?'100%':'calc((100% - 8px)/2)',height:'105px','min-height':'105px','max-height':'105px','box-sizing':'border-box','scroll-snap-align':'start'}));
   const active=board.querySelector('.scorecard.active');
-  if(active){const b=board.getBoundingClientRect(),a=active.getBoundingClientRect();if(a.left<b.left||a.right>b.right)board.scrollTo({left:board.scrollLeft+(a.left<b.left?a.left-b.left:a.right-b.right),behavior:'smooth'});}
+  if(active&&cards.length>=3){
+   const activeIndex=cards.indexOf(active);
+   if(activeIndex>=0){
+    // Afficher les joueurs par paires fixes : 1-2, puis 3-4, puis 5-6.
+    // On ne déplace jamais les cartes : les joueurs déjà passés restent à leur place.
+    const pairStartIndex=Math.floor(activeIndex/2)*2;
+    const pairStart=cards[pairStartIndex];
+    const boardRect=board.getBoundingClientRect();
+    const cardRect=pairStart.getBoundingClientRect();
+    const targetLeft=board.scrollLeft+(cardRect.left-boardRect.left);
+    if(Math.abs(board.scrollLeft-targetLeft)>3){
+     board.scrollTo({left:targetLeft,behavior:'smooth'});
+    }
+   }
+  }
  };
  const init=()=>{
   const game=document.getElementById('game'),board=document.getElementById('gameBoard');
