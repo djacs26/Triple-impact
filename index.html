@@ -3053,171 +3053,9 @@ body:has(#game.team-mode-layout.x01-layout:not(.hidden)){
 }
 
 
-/* V309 — X01 classique multijoueur : cartes compactes et saisie équilibrée */
-@media(max-width:600px) and (orientation:portrait){
- body:has(#game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3))){overflow:hidden!important}
- .app:has(#game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3))){
-  height:100dvh!important;min-height:0!important;overflow:hidden!important;
-  display:flex!important;flex-direction:column!important;
-  padding:5px 7px max(5px,env(safe-area-inset-bottom))!important;gap:4px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)){
-  flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:hidden!important;gap:5px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .gamebar{
-  flex:0 0 28px!important;min-height:28px!important;margin:0!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) #quitGame{
-  flex:0 0 36px!important;min-height:36px!important;height:36px!important;padding:4px 8px!important;font-size:12px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) #gameNotice:empty{display:none!important}
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) #gameBoard{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  grid-auto-rows:minmax(0,auto)!important;align-content:start!important;align-items:stretch!important;
-  flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;
-  max-height:20dvh!important;overflow-y:auto!important;overflow-x:hidden!important;
-  gap:4px!important;margin:0!important;padding:0!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) #gameBoard .scorecard{
-  display:flex!important;flex-direction:column!important;justify-content:center!important;
-  min-width:0!important;min-height:0!important;height:auto!important;
-  padding:5px 4px!important;border-radius:9px!important;gap:1px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) #gameBoard .scorecard .name{
-  display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
-  white-space:nowrap!important;font-size:10px!important;line-height:1.15!important;text-align:left!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) #gameBoard .scorecard .game-player-photo{display:none!important}
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) #gameBoard .scorecard .score{
-  font-size:clamp(21px,6vw,27px)!important;line-height:1!important;letter-spacing:-1px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) #gameBoard .scorecard .meta{
-  font-size:8px!important;line-height:1.1!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) #gameBoard [data-remaining-preview]{
-  font-size:8px!important;line-height:1.1!important;margin-top:2px!important;white-space:nowrap!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) #gameBoard .scorecard.active>div:last-child{
-  font-size:8px!important;line-height:1.1!important;margin-top:2px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel{
-  flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
-  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
-  display:flex!important;flex-direction:column!important;gap:4px!important;padding:6px!important;margin:0!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel #entryHelp,
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel #modeHint{display:none!important}
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .multiplier{
-  flex:0 0 auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:5px!important;margin:0!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .multiplier button{
-  min-width:0!important;height:35px!important;min-height:35px!important;max-height:35px!important;
-  padding:3px 2px!important;font-size:11px!important;border-radius:8px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .team-live-strip{
-  display:grid!important;position:static!important;top:auto!important;gap:3px!important;
-  flex:0 0 auto!important;padding:5px!important;margin:0!important;border-radius:9px!important;box-shadow:none!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .team-live-remaining{
-  min-height:17px!important;font-size:10px!important;line-height:1.1!important;text-align:center!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .entry-slots{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:0!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .entry-slot{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  min-width:0!important;min-height:27px!important;padding:3px 1px!important;
-  font-size:9px!important;line-height:1.1!important;border-radius:7px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .team-visit-total{
-  display:flex!important;justify-content:space-between!important;gap:4px!important;
-  min-height:15px!important;font-size:9px!important;line-height:1.1!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .team-visit-total .muted{font-size:9px!important}
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .keypad{
-  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  grid-template-rows:repeat(5, minmax(29px,3.8dvh))!important;grid-auto-rows:29px!important;
-  flex:0 0 auto!important;gap:3px!important;width:100%!important;height:auto!important;
-  min-height:0!important;max-height:none!important;margin:0!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .keypad button{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  min-width:0!important;width:100%!important;height:100%!important;min-height:29px!important;max-height:34px!important;
-  padding:2px!important;font-size:12px!important;line-height:1!important;border-radius:7px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .keypad .bull,
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .keypad .miss{
-  min-height:32px!important;font-size:10px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .actions{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  flex:0 0 auto!important;gap:4px!important;position:static!important;
-  padding:0!important;margin:0!important;background:transparent!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .actions .btn{
-  min-width:0!important;width:100%!important;height:34px!important;min-height:34px!important;
-  padding:3px 2px!important;font-size:9px!important;line-height:1.05!important;border-radius:8px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .actions #submitVisit{
-  grid-column:1/-1!important;height:32px!important;min-height:32px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .turn-status{
-  order:10!important;display:flex!important;flex:0 0 auto!important;min-height:19px!important;
-  padding-top:3px!important;margin:0!important;border-top:1px solid var(--line)!important;
-  font-size:9px!important;line-height:1.1!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .turn-status b{font-size:9px!important}
-}
+/* V309/V311 — anciens styles multijoueurs supprimés : le mode 3+ reprend désormais exactement la mise en page X01 standard. */
 
-
-/* V311 — X01 multijoueur : exploiter la hauteur disponible sans défilement */
-@media(max-width:600px) and (orientation:portrait){
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel{
-  justify-content:flex-start!important;
-  gap:6px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .multiplier button{
-  height:40px!important;min-height:40px!important;max-height:40px!important;
-  font-size:12px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .team-live-strip{
-  gap:5px!important;padding:7px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .team-live-remaining{
-  min-height:20px!important;font-size:11px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .entry-slot{
-  min-height:32px!important;padding:5px 2px!important;font-size:10px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .team-visit-total{
-  min-height:19px!important;font-size:10px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .team-visit-total .muted{font-size:10px!important}
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .keypad{
-  flex:0 0 34dvh!important;
-  grid-template-rows:repeat(5,minmax(38px,1fr))!important;
-  grid-auto-rows:minmax(38px,1fr)!important;
-  height:34dvh!important;min-height:210px!important;max-height:440px!important;
-  gap:5px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .keypad button{
-  height:100%!important;min-height:38px!important;max-height:none!important;
-  font-size:clamp(14px,3.8vw,18px)!important;border-radius:9px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .keypad .bull,
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .keypad .miss{
-  min-height:42px!important;font-size:clamp(11px,3vw,14px)!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .actions .btn{
-  height:39px!important;min-height:39px!important;font-size:10px!important;
- }
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(3)) .entry-panel .turn-status{
-  min-height:23px!important;font-size:10px!important;padding-top:5px!important;
- }
-}
-
-\n.music-bulk-select-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.music-bulk-select-actions .btn{flex:1;min-width:130px}/* V312 — X01 mobile : rendre le pavé de saisie toujours visible */
+/* V312 — X01 mobile : rendre le pavé de saisie toujours visible */
 @media screen and (max-width:700px) and (orientation:portrait){
   #game.x01-layout:not(.hidden)>.entry-panel{
     display:flex!important;flex-direction:column!important;
@@ -3601,12 +3439,7 @@ body:has(#game.team-mode-layout.x01-layout:not(.hidden)){
 #game .game-quit-row>#quitGame{font-size:11px;white-space:nowrap}
 #game .turn-status{display:flex!important;min-height:20px;margin:2px 0 0!important;padding-top:3px}
 @media (max-width:700px){
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(4)) .game-quit-row{gap:5px;margin-bottom:4px}
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(4)) .game-quit-row>#roundLabel,
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(4)) .game-quit-row>#quitGame{height:32px;min-height:32px;font-size:10px;padding:4px}
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(4)) #gameBoard .scorecard .name{font-size:12px!important;line-height:1.2!important}
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(4)) #gameBoard .scorecard .score{font-size:clamp(23px,6.2vw,29px)!important}
- #game.x01-layout:not(.team-mode-layout):has(#gameBoard .scorecard:nth-child(4)) .turn-status{display:flex!important}
+ /* Les formats 4+ conservent les mêmes dimensions que le format 2 joueurs. */
 }
 
 /* Quick 501 home shortcut */
@@ -4607,7 +4440,7 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><div class="brand-title-line"><h1>TRIPLE IMPACT</h1><span id="appVersionTag" class="app-version-tag">V28.12.2026 · BUILD 02</span></div><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
 <script>
-window.TRIPLE_IMPACT_BUILD = '28.12.2026 · BUILD 01';
+window.TRIPLE_IMPACT_BUILD = '28.12.2026 · BUILD 03';
 window.tripleImpactCheckUpdates = async function () {
   const button = document.getElementById('updateBtn');
   const status = document.getElementById('updateStatus');
