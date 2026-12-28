@@ -4456,7 +4456,21 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   object-fit:cover!important;box-shadow:0 0 0 4px rgba(198,241,122,.13),0 0 14px rgba(198,241,122,.32)!important;
  }
 }
-</style></head><body><div class="app">
+</style>
+<style id="triple-impact-player-card-refinement">
+/* Cartes X01 : photo carrée plus visible, sans changer la géométrie des cartes. */
+@media screen and (max-width: 650px) and (orientation: portrait){
+ #game.x01-layout:not(.team-mode-layout) #gameBoard .scorecard{position:relative!important;padding-right:clamp(76px,21vw,94px)!important}
+ #game.x01-layout:not(.team-mode-layout) #gameBoard .scorecard .game-player-photo{
+  display:block!important;position:absolute!important;right:9px!important;top:50%!important;transform:translateY(-50%)!important;
+  width:clamp(62px,17vw,78px)!important;height:clamp(62px,17vw,78px)!important;flex:0 0 auto!important;
+  margin:0!important;border:3px solid var(--lime)!important;border-radius:14px!important;object-fit:cover!important;
+  box-shadow:0 0 0 3px #baff1622,0 0 13px #baff1666!important;
+ }
+ #game.x01-layout:not(.team-mode-layout) #gameBoard .scorecard:not(.active) .game-player-photo{border-color:var(--line)!important;box-shadow:none!important}
+}
+</style>
+</head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><div class="brand-title-line"><h1>TRIPLE IMPACT</h1><span id="appVersionTag" class="app-version-tag">V28.12.2026 · BUILD 06</span></div><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
 <div id="updateStatus" class="update-status" role="status" aria-live="polite"></div>
 <script>
@@ -4877,7 +4891,7 @@ let html='<div class="cricket-wrap" id="cricketWrap"><div class="cricket-table c
 html+='<div class="cricket-cell cricket-corner">JOUEUR</div>';
 targets.forEach(n=>{html+='<div class="cricket-cell cricket-target cricket-column-head">'+(n===25?'BULL':n)+'</div>'});
 state.players.forEach((p,i)=>{
- html+='<div class="cricket-cell cricket-player-label '+(i===state.idx?'cricket-active':'')+'"><span class="cricket-player-name"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden>'+esc(p.name)+(teamMode?'<small style="display:block;color:var(--gold)">'+esc(p.teamLabel)+'</small>':'')+'</span><strong class="cricket-player-score">'+p.score+'</strong>'+(i===state.idx?'<span class="cricket-turn">● À TOI</span>':'')+'</div>';
+ html+='<div class="cricket-cell cricket-player-label '+(i===state.idx?'cricket-active':'')+'"><span class="cricket-player-name"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden>'+esc(p.name)+(teamMode?'<small style="display:block;color:var(--gold)">'+esc(p.teamLabel)+'</small>':'')+'</span><strong class="cricket-player-score">'+p.score+'</strong>'+'</div>';
  targets.forEach(n=>{
   const teamMarks=teamMode?state.players.filter(member=>member.teamId===p.teamId).reduce((best,member)=>Math.max(best,Number(member.marks&&member.marks[n]||0)),0):0;
   const marks=Math.min(3,Math.max(0,Number(teamMode?teamMarks:(p.marks&&p.marks[n]||0))));
@@ -4889,12 +4903,12 @@ html+='</div></div>';
 $('#gameBoard').className='';$('#gameBoard').innerHTML=html;
 }else{
 $('#gameBoard').className='scoregrid';
-$('#gameBoard').innerHTML=state.players.map((p,i)=>{let score=mode==='x01'?p.score:mode==='clock'?(p.target>21?'BULL':p.target+'/20'):mode==='killer'?p.lives:p.score;let meta=mode==='x01'?'Legs : '+p.legs+'/'+cfg.legs:mode==='clock'?'Progression : '+(p.target-1)+'/21':mode==='killer'?'N° '+p.number+' • '+(p.killer?'KILLER':'pas encore Killer'):'Volées : '+p.visits;return '<div class="scorecard '+(i===state.idx?'active':'')+'"><div class="name"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden>'+esc(p.name)+(teamMode?'<small style="display:block;color:var(--gold)">'+esc(p.teamLabel)+'</small>':'')+'</div><div class="score" data-score-player="'+i+'">'+score+'</div><div class="meta">'+meta+'</div>'+(mode==='x01'&&i===state.idx?'<div data-remaining-preview style="color:var(--lime);font-size:10px;font-weight:800;margin-top:3px">Après saisie : '+p.score+'</div>':'')+(i===state.idx?'<div style="color:var(--lime);font-size:11px;font-weight:900;margin-top:5px">● À TOI DE JOUER</div>':'')+'</div>'}).join('');
+$('#gameBoard').innerHTML=state.players.map((p,i)=>{let score=mode==='x01'?p.score:mode==='clock'?(p.target>21?'BULL':p.target+'/20'):mode==='killer'?p.lives:p.score;let meta=mode==='x01'?'Legs : '+p.legs+'/'+cfg.legs:mode==='clock'?'Progression : '+(p.target-1)+'/21':mode==='killer'?'N° '+p.number+' • '+(p.killer?'KILLER':'pas encore Killer'):'Volées : '+p.visits;return '<div class="scorecard '+(i===state.idx?'active':'')+'"><div class="name"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden>'+esc(p.name)+(teamMode?'<small style="display:block;color:var(--gold)">'+esc(p.teamLabel)+'</small>':'')+'</div><div class="score" data-score-player="'+i+'">'+score+'</div><div class="meta">'+meta+'</div>'+(mode==='x01'&&i===state.idx?'<div data-remaining-preview style="color:var(--lime);font-size:10px;font-weight:800;margin-top:3px">Après saisie : '+p.score+'</div>':'')+'</div>'}).join('');
 if(teamMode&&mode==='x01'){
  const teamIds=[...new Set(state.players.map(p=>p.teamId))].sort((a,b)=>a-b);
  const colors=['lime','cyan','gold','pink','violet','orange','blue','red','teal','white'];const arenaGroups=teamIds.map(id=>state.players.filter(p=>p.teamId===id));const arenaPlayers=[0,1].flatMap(slot=>arenaGroups.map(group=>group[slot]).filter(Boolean));
  $('#gameBoard').className='scoregrid team-match-grid';
- $('#gameBoard').innerHTML='<div class="team-match-heading"><b>APERÇU DE LA PARTIE</b><span>'+cfg.start+' • '+esc(cfg.outMode==='double'?'DOUBLE OUT':cfg.outMode==='master'?'MASTER OUT':'STRAIGHT OUT')+' • '+cfg.legs+' manches</span></div><div class="team-match-cards">'+teamIds.map((id,index)=>{const members=state.players.map((p,i)=>({p,i})).filter(x=>x.p.teamId===id);const score=members[0]?.p.score??cfg.start;const legs=members[0]?.p.legs??0;return '<article class="team-match-card team-color-'+colors[index%colors.length]+' '+(members.some(x=>x.i===state.idx)?'team-has-turn':'')+'"><header><b>'+esc(teamName(id))+'</b><strong data-team-score="'+id+'">'+score+'</strong></header><div class="team-match-members">'+members.map(({p,i})=>'<div class="team-match-member '+(i===state.idx?'is-active':'')+'"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden><span>'+esc(p.name)+'</span>'+(i===state.idx?'<small>À TOI DE JOUER</small>':'')+'</div>').join('')+'</div><footer>Manches : '+legs+'/'+cfg.legs+'</footer></article>'}).join('')+'</div><div class="team-match-vs"><span>'+esc(teamName(teamIds[0]||1))+'</span><b>VS</b><span>'+esc(teamName(teamIds[1]||2))+'</span></div>'+'<div class="team-match-turn team-turn-'+colors[teamIds.indexOf(current().teamId)%colors.length]+'"><span>AU TOUR DE</span><b>'+esc(current().name)+'</b><small>'+esc(teamName(current().teamId))+'</small></div>';
+ $('#gameBoard').innerHTML='<div class="team-match-heading"><b>APERÇU DE LA PARTIE</b><span>'+cfg.start+' • '+esc(cfg.outMode==='double'?'DOUBLE OUT':cfg.outMode==='master'?'MASTER OUT':'STRAIGHT OUT')+' • '+cfg.legs+' manches</span></div><div class="team-match-cards">'+teamIds.map((id,index)=>{const members=state.players.map((p,i)=>({p,i})).filter(x=>x.p.teamId===id);const score=members[0]?.p.score??cfg.start;const legs=members[0]?.p.legs??0;return '<article class="team-match-card team-color-'+colors[index%colors.length]+' '+(members.some(x=>x.i===state.idx)?'team-has-turn':'')+'"><header><b>'+esc(teamName(id))+'</b><strong data-team-score="'+id+'">'+score+'</strong></header><div class="team-match-members">'+members.map(({p,i})=>'<div class="team-match-member '+(i===state.idx?'is-active':'')+'"><img class="game-player-photo" data-game-player-photo="'+i+'" alt="" hidden><span>'+esc(p.name)+'</span>'+'</div>').join('')+'</div><footer>Manches : '+legs+'/'+cfg.legs+'</footer></article>'}).join('')+'</div><div class="team-match-vs"><span>'+esc(teamName(teamIds[0]||1))+'</span><b>VS</b><span>'+esc(teamName(teamIds[1]||2))+'</span></div>'+'<div class="team-match-turn team-turn-'+colors[teamIds.indexOf(current().teamId)%colors.length]+'"><span>AU TOUR DE</span><b>'+esc(current().name)+'</b><small>'+esc(teamName(current().teamId))+'</small></div>';
 }
 }
 const killerPanel=$('#killerPanel'),sharedEntry=$('#game .entry-panel');if(killerPanel){killerPanel.classList.toggle('hidden',mode!=='killer'||!current().killer||state.done);if(sharedEntry)sharedEntry.classList.toggle('hidden',mode==='killer'&&!!current().killer);const historyPanel=$('#history')?.closest('.panel');if(historyPanel)historyPanel.classList.toggle('hidden',mode==='killer');}
