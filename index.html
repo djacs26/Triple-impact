@@ -4437,6 +4437,8 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
  }
 }
 
+/* Photos des joueurs : coins carrés arrondis dans tous les modes de jeu. */
+#game .game-player-photo:not([hidden]){border-radius:10px!important;object-fit:cover!important;object-position:center!important}
 /* V444 — Photo carrée plus grande dans les cartes X01, sans changer leur gabarit */
 @media screen and (max-width:700px) and (orientation:portrait){
  #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard>.scorecard{
