@@ -4794,20 +4794,19 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
 }
 
 
-/* V439 — X01 mobile : deux cartes pleine largeur, les suivantes en colonnes défilantes */
+/* V440 — X01 : une carte pleine largeur en solo, deux colonnes fixes dès 2 joueurs */
 @media screen and (max-width:700px) and (orientation:portrait){
  html body #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid{
   display:grid!important;
   grid-template-columns:none!important;
   grid-template-rows:minmax(0,1fr)!important;
-  grid-auto-columns:calc((100% - 8px)/2)!important;
-  grid-auto-rows:100%!important;
   grid-auto-flow:column!important;
+  grid-auto-rows:100%!important;
+  grid-auto-columns:calc((100% - 8px)/2)!important;
+  gap:0 8px!important;
   align-items:stretch!important;
   justify-content:start!important;
   align-content:stretch!important;
-  column-gap:8px!important;
-  row-gap:0!important;
   width:100%!important;
   height:clamp(112px,28vw,150px)!important;
   min-height:clamp(112px,28vw,150px)!important;
@@ -4823,19 +4822,23 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   padding:0!important;
   margin:8px 0!important;
  }
+ html body #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid:has(>.scorecard:only-child){
+  grid-auto-columns:100%!important;
+  overflow-x:hidden!important;
+ }
  html body #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid::-webkit-scrollbar{display:none!important}
  html body #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid>.scorecard{
   display:flex!important;
   position:relative!important;
   box-sizing:border-box!important;
-  width:100%!important;
+  width:auto!important;
   min-width:0!important;
   max-width:none!important;
   height:100%!important;
   min-height:0!important;
   max-height:none!important;
   margin:0!important;
-  padding:8px 10px!important;
+  padding:8px 88px 8px 10px!important;
   flex:none!important;
   flex-direction:column!important;
   align-items:flex-start!important;
@@ -4845,18 +4848,16 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   scroll-snap-align:start!important;
  }
  html body #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid>.scorecard .name{
-  width:100%!important;min-width:0!important;font-size:12px!important;
-  line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  display:flex!important;align-items:center!important;
+  width:100%!important;min-width:0!important;
+  font-size:12px!important;line-height:1.15!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
  }
  html body #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid>.scorecard .score{
   font-size:clamp(27px,8vw,36px)!important;line-height:1!important;letter-spacing:-1px!important;
  }
  html body #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid>.scorecard .meta{
   font-size:10px!important;line-height:1.15!important;
- }
- html body #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid>.scorecard [data-remaining-preview],
- html body #game.x01-layout:not(.hidden):not(.team-mode-layout) #gameBoard.scoregrid>.scorecard .game-player-photo{
-  max-width:100%!important;
  }
 }</style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="./icon.svg" alt="Logo TRIPLE IMPACT" width="54" height="54"></div><div><h1>TRIPLE IMPACT</h1><small>DARTS PERFORMANCE SYSTEM</small></div></div><div class="top-actions"><button id="globalBackBtn" class="update-btn global-back-btn" type="button" hidden>← Retour</button><button id="updateBtn" class="update-btn" type="button" onclick="window.tripleImpactCheckUpdates()">↻ Vérifier les mises à jour</button><div class="pill"><span class="status-dot"></span> PRÊT À JOUER</div></div></header>
