@@ -4473,6 +4473,14 @@ window.tripleImpactCheckUpdates = async function () {
       new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 12000))
     ]);
     show('Connexion au serveur de mise à jour…', '');
+    // Écouter avant update() : skipWaiting peut activer le nouveau worker immédiatement.
+    let reloadingForUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloadingForUpdate) return;
+      reloadingForUpdate = true;
+      show('Mise à jour installée · Rechargement…', 'success');
+      location.reload();
+    }, { once: true });
     await Promise.race([
       registration.update(),
       new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 12000))
@@ -4480,7 +4488,7 @@ window.tripleImpactCheckUpdates = async function () {
     if (registration.waiting) {
       show('Mise à jour trouvée : installation…', 'warn');
       const worker = registration.waiting;
-      navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+      reloadingForUpdate = true;
       worker.postMessage({ type: 'SKIP_WAITING' });
       return;
     }
@@ -4498,7 +4506,7 @@ window.tripleImpactCheckUpdates = async function () {
       ]);
       if (registration.waiting) {
         show('Mise à jour téléchargée : installation…', 'warn');
-        navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+        reloadingForUpdate = true;
         registration.waiting.postMessage({ type: 'SKIP_WAITING' });
       } else if (state === 'redundant') {
         show('Le téléchargement a échoué. Vérifie ta connexion et réessaie.', 'warn');
