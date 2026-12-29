@@ -4459,6 +4459,78 @@ body:has(#challenge:not(.hidden)):has(#defiPlay:not(.hidden)) #challenge #defiPl
   object-fit:cover!important;object-position:center!important;box-shadow:0 0 0 4px rgba(198,241,122,.13),0 0 16px rgba(198,241,122,.42)!important;
  }
 }
+
+/* V445 — mode équipes : réserver une seule ligne au lecteur et aux options */
+@media screen and (max-width:700px) and (orientation:portrait){
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar{
+  display:grid!important;
+  grid-template-columns:42px minmax(0,1fr) max-content!important;
+  grid-template-rows:50px!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  column-gap:6px!important;
+  row-gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  height:50px!important;
+  min-height:50px!important;
+  max-height:50px!important;
+  overflow:visible!important;
+  margin:0 0 5px!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>.gamebar-title{
+  grid-column:1!important;grid-row:1!important;min-width:0!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>.gamebar-title h2{
+  font-size:15px!important;line-height:1!important;white-space:nowrap!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#matchPlaylistMiniPlayer{
+  grid-column:2!important;grid-row:1!important;
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  flex:none!important;margin:0!important;overflow:hidden!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#matchPlaylistMiniPlayer .match-mini-inner{
+  display:flex!important;align-items:center!important;gap:4px!important;
+  width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;
+  box-sizing:border-box!important;padding:4px 5px!important;overflow:hidden!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#matchPlaylistMiniPlayer .match-mini-info{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  justify-content:center!important;gap:3px!important;min-width:0!important;overflow:hidden!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#matchPlaylistMiniPlayer .match-mini-info strong{
+  display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  white-space:nowrap!important;font-size:9px!important;line-height:11px!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#matchPlaylistMiniPlayer .match-mini-progress{
+  display:flex!important;align-items:center!important;gap:3px!important;
+  min-width:0!important;height:11px!important;margin:0!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#matchPlaylistMiniPlayer .match-mini-progress input{
+  flex:1 1 auto!important;width:100%!important;min-width:12px!important;height:9px!important;
+  min-height:9px!important;max-height:9px!important;margin:0!important;padding:0!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#matchPlaylistMiniPlayer .match-mini-progress small{
+  display:none!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#matchPlaylistMiniPlayer .match-mini-controls{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:2px!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#matchPlaylistMiniPlayer .match-mini-controls .btn{
+  flex:0 0 22px!important;width:22px!important;min-width:22px!important;
+  height:25px!important;min-height:25px!important;max-height:25px!important;padding:1px!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#gameOptions{
+  grid-column:3!important;grid-row:1!important;justify-self:end!important;
+  width:auto!important;min-width:0!important;margin:0!important;
+ }
+ .app.team-match-active>#game.team-mode-layout.x01-layout>.gamebar>#gameOptions>summary{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;max-width:100%!important;height:40px!important;min-height:40px!important;
+  box-sizing:border-box!important;padding:5px 7px!important;font-size:9px!important;
+  line-height:1.1!important;white-space:nowrap!important;
+ }
+}
 </style>
 
 </head><body><div class="app">
